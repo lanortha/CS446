@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  Workshop: Testing
+  #
+
+In this workshop, we will introduce the fundamentals of software testing, and then demonstrate how to write and run tests in Android (unit tests and UI tests).
+
+  Testing Basics
+  #
+
+Testing or Quality Assurance (QA) is the software development phase where we test software against its requirements and validate whether it meets stakeholders&rsquo; expectations.
+Testing help you identify and fix bugs early, before they are exposed to users and cause more serious issues.
+You should start adding tests as soon as you start coding; some argue that tests should be written before the code is written, as executable specifications of the software requirements (Test-Driven Development).">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/lectures/workshops/testing/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="Testing">
+  <meta property="og:description" content="Workshop: Testing # In this workshop, we will introduce the fundamentals of software testing, and then demonstrate how to write and run tests in Android (unit tests and UI tests).
+Testing Basics # Testing or Quality Assurance (QA) is the software development phase where we test software against its requirements and validate whether it meets stakeholders’ expectations. Testing help you identify and fix bugs early, before they are exposed to users and cause more serious issues. You should start adding tests as soon as you start coding; some argue that tests should be written before the code is written, as executable specifications of the software requirements (Test-Driven Development).">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>Testing | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/lectures/workshops/testing/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="active">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>Testing</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#testing-basics">Testing Basics</a></li>
+    <li><a href="#categories-of-tests">Categories of Tests</a></li>
+    <li><a href="#code-coverage">Code Coverage</a></li>
+    <li><a href="#testing-in-android">Testing in Android</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="workshop-testing">
+  Workshop: Testing
+  <a class="anchor" href="#workshop-testing">#</a>
+</h1>
+<p>In this workshop, we will introduce the fundamentals of software testing, and then demonstrate how to write and run tests in Android (unit tests and UI tests).</p>
+<h2 id="testing-basics">
+  Testing Basics
+  <a class="anchor" href="#testing-basics">#</a>
+</h2>
+<p>Testing or Quality Assurance (QA) is the software development phase where we test software against its requirements and validate whether it meets stakeholders&rsquo; expectations.
+Testing help you identify and fix bugs early, before they are exposed to users and cause more serious issues.
+You should start adding tests as soon as you start coding; some argue that tests should be written before the code is written, as executable specifications of the software requirements (<a href="https://en.wikipedia.org/wiki/Test-driven_development">Test-Driven Development</a>).</p>
+<p>Each test (which is also called a <em>test case</em>) follows three steps:</p>
+<ol>
+<li><strong>Arrange</strong>: prepare the test inputs</li>
+<li><strong>Act</strong>: invoke the code under test</li>
+<li><strong>Assert</strong> (a.k.a. <em>oracles</em>): check the expected outcomes</li>
+</ol>
+<p>A collection of test cases is called a <em>test suite</em>.</p>
+<h2 id="categories-of-tests">
+  Categories of Tests
+  <a class="anchor" href="#categories-of-tests">#</a>
+</h2>
+<p>There are many different kinds of tests that cover different aspects of the software requirements.</p>
+<h3 id="by-granularity">
+  By Granularity
+  <a class="anchor" href="#by-granularity">#</a>
+</h3>
+<ul>
+<li><strong>Unit tests</strong>: smaller tests that verify a single method or class in isolation.</li>
+<li><strong>Integration tests</strong>: medium-sized tests that check the interaction between several components in the system.</li>
+<li><strong>End-to-end (E2E) tests</strong>: larger tests that verify a complete user scenario, usually triggers all components in the system.</li>
+</ul>
+<p><img src="./testing-pyramid.png" alt="Testing Pyramid" /></p>
+<p>The testing pyramid illustrates the granularity of tests. It also suggests that a typical project will have many unit tests, some integration tests, and a few end-to-end tests.</p>
+<h3 id="by-subject">
+  By Subject
+  <a class="anchor" href="#by-subject">#</a>
+</h3>
+<ul>
+<li><strong>Functional tests</strong>: focus on the business logic and functional requirements</li>
+<li><strong>UI tests</strong>: focus on the user interface; usually integration or E2E tests</li>
+<li><strong>Performance tests</strong>: focus on checking whether code runs efficiently</li>
+<li>There are also accessibility tests, compatibility tests, etc. targeting other non-functional requirements.</li>
+</ul>
+<h3 id="by-methodology">
+  By Methodology
+  <a class="anchor" href="#by-methodology">#</a>
+</h3>
+<ul>
+<li><strong>Regression tests</strong> are most common in testing. They are written down in the codebase, and executed upon each code change to make sure existing functionalities are not accidentally broken. For example, consider a tip calculator function:</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#75715e">// v1 code
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">calculate</span>(amount: Double, tipPercent: Double): Double {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> tipPercent / <span style="color:#ae81ff">100</span> * amount
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// v2 code: added roundUp parameter
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">calculate</span>(amount: Double, tipPercent: Double, roundUp: Boolean = <span style="color:#66d9ef">false</span>): Double {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">var</span> tip = tipPercent / <span style="color:#ae81ff">100</span> * amount
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (roundUp) { tip = ceil(tip) }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> tip
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// regression tests
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">@Test</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">testCalculateTip</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">val</span> calculator = TipCalculator()
+</span></span><span style="display:flex;"><span>    calculator.amount = <span style="color:#ae81ff">42.0</span>
+</span></span><span style="display:flex;"><span>    calculator.tipPercent = <span style="color:#ae81ff">10.0</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">val</span> tip = calculator.calculateTip()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    assertEquals(<span style="color:#ae81ff">4.2</span>, tip, <span style="color:#ae81ff">1e-6</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>When <code>v2</code> is released, existing regression tests (e.g., <code>testCalculateTip()</code>) should still pass.
+If they fail, there are two possible reasons:
+the code change introduced some bugs -&gt; fix code;
+the change in the behavior is expected -&gt; update test.
+New regression tests (e.g., <code>testCalculateTipWithRoundUp()</code>) should also be added to cover the new functionality.</p>
+<ul>
+<li><strong>Random tests</strong> (fuzzing): execute the code under test with <em>a lot of</em> random test inputs, where the test oracle is usually not crashing or not violating certain properties/invariants. The goal is to automatically find bugs with less human effort to curate test cases.</li>
+<li><strong>Differential tests</strong>: some software (e.g., compilers) are designed to execute in multiple configurations (e.g., with optimization flags vs. without optimization flags), where the execution results are expected to be same/similar (e.g., the compiled code should have the same functionality despite efficiency differences). A differential test gives the same input to the two configurations and checks whether the results are same/similar.</li>
+<li><strong>Metamorphic tests</strong>: some software (e.g., stop sign detector) has a large space for possible inputs, where small variations in a input (e.g., small noise added to the image) should not cause significant changes in the output (e.g., the stop sign is still detected). A metamorphic test checks relationships between outputs for a set of related inputs; test oracle is a postcondition derived from the relationship between inputs.</li>
+</ul>
+<h2 id="code-coverage">
+  Code Coverage
+  <a class="anchor" href="#code-coverage">#</a>
+</h2>
+<p>Code coverage is a quality metric for your test suites. It measures what percentage of code elements are covered (executed) during tests.
+A high-quality codebase should target 100% coverage.</p>
+<p>There are two types of coverage metrics that are commonly used:</p>
+<ul>
+<li><strong>Line coverage</strong>: the percentage of lines covered.</li>
+<li><strong>Branch coverage</strong>: the percentage of branches (including conditional statements, switch statements, loops, etc.) covered.</li>
+</ul>
+<h2 id="testing-in-android">
+  Testing in Android
+  <a class="anchor" href="#testing-in-android">#</a>
+</h2>
+<p>For the scope of Android app development, the following two types of regression tests are frequently used</p>
+<ul>
+<li>Unit tests
+<ul>
+<li>directory: <code>src/test/java</code></li>
+<li>documentation: <a href="https://developer.android.com/training/testing/local-tests">Build local unit tests</a>, <a href="https://junit.org/junit5/">JUnit 5</a></li>
+</ul>
+</li>
+<li>UI tests (at the E2E tests level)
+<ul>
+<li>directory: <code>src/androidTest/java</code></li>
+<li>documentation: <a href="https://developer.android.com/training/testing/instrumented-tests">Build instrumented tests</a>, <a href="https://developer.android.com/develop/ui/compose/testing/testing-cheatsheet">Jetpack Compose Testing</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="demo">
+  Demo
+  <a class="anchor" href="#demo">#</a>
+</h3>
+<p>The demo we will be following is <a href="https://github.com/pengyunie/cs446-1261-demos/tree/main/TestingDemo">a Tip Calculator app</a>.
+You can clone the code and open it in Android Studio to follow along.</p>
+<p>The code under test is a <code>TipCalculator</code> class that computes the tip for a bill:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">TipCalculator</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">var</span> amount: Double = <span style="color:#ae81ff">0.0</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">var</span> tipPercent: Double = <span style="color:#ae81ff">0.0</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">var</span> roundUp: Boolean = <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">calculateTip</span>(): Double {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> tip = tipPercent / <span style="color:#ae81ff">100</span> * amount
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (roundUp) {
+</span></span><span style="display:flex;"><span>            tip = ceil(tip)
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> tip
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h4 id="writing-and-running-unit-tests">
+  Writing and Running Unit Tests
+  <a class="anchor" href="#writing-and-running-unit-tests">#</a>
+</h4>
+<p>Unit tests live in <code>src/test/java</code>.
+We will write two test suites here (in Java/Kotlin, a class ends with <code>Test</code> is usually considered as a test suite):</p>
+<ul>
+<li><code>TipCalculatorTest</code>: for testing the <code>TipCalculator</code> class, which is the model layer in the MVVM architecture. This test suite checks whether the business logic is correctly implemented.</li>
+<li><code>TipTimeViewModelTest</code>: for testing the <code>TipTimeViewModel</code> class, which is the ViewModel layer in the MVVM architecture. This test suite checks whether the UI state is correctly updated (e.g., here we test if the tip amount is correctly calculated and formatted as string).</li>
+</ul>
+<p>To run the unit tests, create a run configuration in Android Studio (in the background Gradle will be used to run the tests):</p>
+<table><tr>
+<td>
+<p><img src="./unit-test-setup-1.png" alt="Unit Test Setup 1" /></p>
+</td>
+<td>
+<p><img src="./unit-test-setup-2.png" alt="Unit Test Setup 2" /></p>
+</td>
+</tr></table>
+<p>Once you click run, the tests will be executed and the results will be shown in the Run window below.
+You can explore the list of tests that passed and failed (by default only the failed ones are shown in the list, but you can toggle it by clicking the small tick icon &ldquo;Show Passed&rdquo;).</p>
+<p><img src="./unit-test-run.png" alt="Unit Test Run" /></p>
+<p>You can also run unit tests with coverage from the extra menu &ldquo;Run with Coverage&rdquo;.
+This will generate a summary coverage report (to the right), and coverage-based highlights in the code editor to help you identify which lines are not covered.</p>
+<p><img src="./unit-test-coverage.png" alt="Unit Test Run with Coverage" /></p>
+<h4 id="writing-and-running-ui-tests">
+  Writing and Running UI Tests
+  <a class="anchor" href="#writing-and-running-ui-tests">#</a>
+</h4>
+<p>UI tests live in <code>src/androidTest/java</code>.
+They use the Jetpack Compose testing library to interact with UI elements.</p>
+<p>In our demo, the <code>TipTimeUITests</code> suite has one test case <code>calculate_20_percent_tip()</code> that: fills in the text fields with bill amount and tip percentage, and then checks if the tip amount (with labels and formatting) is correctly displayed on the screen.</p>
+<p>To run the UI tests, create a run configuration in Android Studio as &ldquo;Android instrumented tests&rdquo;:</p>
+<table><tr>
+<td>
+<p><img src="./ui-test-setup-1.png" alt="UI Test Setup 1" /></p>
+</td>
+<td>
+<p><img src="./ui-test-setup-2.png" alt="UI Test Setup 2" /></p>
+</td>
+</tr></table>
+<p>UI tests run on a emulator or physical device. You will see the UI interactions being automatically performed by the testing framework.</p>
+<p><img src="./ui-test-run.gif" alt="UI Test Run" /></p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#testing-basics">Testing Basics</a></li>
+    <li><a href="#categories-of-tests">Categories of Tests</a></li>
+    <li><a href="#code-coverage">Code Coverage</a></li>
+    <li><a href="#testing-in-android">Testing in Android</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

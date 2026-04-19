@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  Repository
+  #
+
+Repository (a.k.a. data-centered) style is suitable when the central challenge is establishing, augmenting, and maintaining a shared body of information.
+
+  Topology
+  #
+
+Example component diagram:
+
+
+Component:
+
+Repository: persistent central data store representing the current system state.
+Tools and services: independent components that can read and write the repository, monitor changes, and perform concurrent computations.
+
+
+Connector: data CRUD operations and change notifications.
+
+An example of this style is a code editor: many features interact through a shared document buffer.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/lectures/architectural-styles/repository/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="Repository">
+  <meta property="og:description" content="Repository # Repository (a.k.a. data-centered) style is suitable when the central challenge is establishing, augmenting, and maintaining a shared body of information.
+Topology # Example component diagram:
+Component: Repository: persistent central data store representing the current system state. Tools and services: independent components that can read and write the repository, monitor changes, and perform concurrent computations. Connector: data CRUD operations and change notifications. An example of this style is a code editor: many features interact through a shared document buffer.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>Repository | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/lectures/architectural-styles/repository/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="active">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>Repository</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#topology">Topology</a></li>
+    <li><a href="#pros-and-cons">Pros and cons</a></li>
+    <li><a href="#real-world-examples">Real-world examples</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="repository">
+  Repository
+  <a class="anchor" href="#repository">#</a>
+</h1>
+<p>Repository (a.k.a. data-centered) style is suitable when the central challenge is establishing, augmenting, and maintaining a shared body of information.</p>
+<h2 id="topology">
+  Topology
+  <a class="anchor" href="#topology">#</a>
+</h2>
+<p>Example component diagram:</p>
+<p><img src="topology-minimal.png" alt="Repository topology example" /></p>
+<ul>
+<li>Component:
+<ul>
+<li><strong>Repository</strong>: persistent central data store representing the current system state.</li>
+<li><strong>Tools and services</strong>: independent components that can read and write the repository, monitor changes, and perform concurrent computations.</li>
+</ul>
+</li>
+<li>Connector: data CRUD operations and change notifications.</li>
+</ul>
+<p>An example of this style is a code editor: many features interact through a shared document buffer.</p>
+<p><img src="example-editor-text-buffer.png" alt="Editor text buffer as a repository" /></p>
+<h2 id="pros-and-cons">
+  Pros and cons
+  <a class="anchor" href="#pros-and-cons">#</a>
+</h2>
+<ul>
+<li>Pros
+<ul>
+<li>Maintainability: many features can share the same repository, coordinating through a stable data model.</li>
+<li>Reliability: centralized data management and persistence mechanisms can simplify durability and recovery.</li>
+<li>Efficiency: avoids copying large data across many components.</li>
+</ul>
+</li>
+<li>Cons
+<ul>
+<li>Complexity: requires governance on data schema, consistency, and concurrency control.</li>
+<li>Evolvability: schema changes can affect many components; need to handle migrations and versioning carefully.</li>
+<li>Security, Availability: the repository can become a single point of failure.</li>
+</ul>
+</li>
+</ul>
+<h2 id="real-world-examples">
+  Real-world examples
+  <a class="anchor" href="#real-world-examples">#</a>
+</h2>
+<h3 id="code-editors">
+  Code editors
+  <a class="anchor" href="#code-editors">#</a>
+</h3>
+<p>In editors/IDEs, the text buffer is the shared &ldquo;source of truth&rdquo; for the current document state. Many components (rendering, syntax highlighting, search, refactoring, language servers) coordinate by reading from and writing to the buffer rather than calling each other directly. The connectors are buffer operations (insert/delete/replace, range reads) plus change notifications. Editors often adapt the style with indices, incremental parsing, and specialized data structures to meet performance needs on large files.</p>
+<p>Further reading:</p>
+<ul>
+<li><a href="https://code.visualstudio.com/blogs/2018/03/23/text-buffer-reimplementation">VS Code blog: Text Buffer Reimplementation</a></li>
+<li><a href="https://flight-manual.atom-editor.cc/api/v1.63.1/TextBuffer">Atom API: <code>TextBuffer</code></a></li>
+<li><a href="https://github.com/helix-editor/helix/blob/master/docs/architecture.md">Helix: architecture notes</a></li>
+</ul>
+<h3 id="android-data-layer-repositories-and-data-sources">
+  Android data layer (repositories and data sources)
+  <a class="anchor" href="#android-data-layer-repositories-and-data-sources">#</a>
+</h3>
+<p>Android’s recommended app architecture describes a data layer built around repository classes. In terms of topology, repositories are the “repository components” that other parts of the app depend on, and each repository coordinates one or more data sources (network, database, files). The main connectors are one-shot operations (e.g., fetch/update calls) and change notifications (often represented as reactive streams) that let the rest of the app observe the current state. Compared to the “one big shared repository” version of the style, Android typically uses multiple repositories (one per data type) and emphasizes an explicit source of truth (often a local database) to keep data consistent.</p>
+<p>Further reading: <a href="https://developer.android.com/topic/architecture/data-layer">Android Developers: Data layer</a></p>
+<h3 id="git-object-database">
+  Git object database
+  <a class="anchor" href="#git-object-database">#</a>
+</h3>
+<p>Git can be viewed as a repository-centered system: many commands (commit, checkout, log, diff, gc, fetch) operate on a shared object database (blobs/trees/commits/tags). Here, the repository is the object store, the components are Git &ldquo;porcelain&rdquo; and &ldquo;plumbing&rdquo; commands, and the connectors are repository operations over objects and references. The shared storage format enables tooling reuse, but schema/storage evolution must be handled carefully for compatibility and performance.</p>
+<p>Further reading:</p>
+<ul>
+<li><a href="https://aosabook.org/en/v2/git.html">The Architecture of Open Source Applications: Git</a></li>
+<li><a href="https://git-scm.com/book/en/v2/Git-Internals-Git-Objects">Pro Git: Git Internals – Git Objects</a></li>
+</ul>
+<h3 id="berkeley-db">
+  Berkeley DB
+  <a class="anchor" href="#berkeley-db">#</a>
+</h3>
+<p>Berkeley DB is a reusable repository component embedded into many applications. From a topology perspective, BDB is the repository, embedding applications are the components, and the connectors are library calls for reads/writes and transactions. This arrangement lets many applications reuse the same persistence and concurrency mechanisms without implementing a database from scratch.</p>
+<p>Further reading: <a href="https://aosabook.org/en/v1/bdb.html">The Architecture of Open Source Applications: Berkeley DB</a></p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#topology">Topology</a></li>
+    <li><a href="#pros-and-cons">Pros and cons</a></li>
+    <li><a href="#real-world-examples">Real-world examples</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

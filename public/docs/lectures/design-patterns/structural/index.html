@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  Structural Design Patterns
+  #
+
+Structural patterns concern the composition of classes and objects into larger structures.
+They help ensure that when parts of a system change, the overall structure remains flexible and efficient.
+
+  Adapter
+  #
+
+Motivation: We need to use an existing class whose interface is incompatible with what our code expects, and we cannot (or do not want to) modify that class (e.g., because it lives in a third-party library).">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/lectures/design-patterns/structural/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="Structural Patterns">
+  <meta property="og:description" content="Structural Design Patterns # Structural patterns concern the composition of classes and objects into larger structures. They help ensure that when parts of a system change, the overall structure remains flexible and efficient.
+Adapter # Motivation: We need to use an existing class whose interface is incompatible with what our code expects, and we cannot (or do not want to) modify that class (e.g., because it lives in a third-party library).">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>Structural Patterns | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/lectures/design-patterns/structural/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="active">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>Structural Patterns</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#adapter">Adapter</a></li>
+    <li><a href="#composite">Composite</a></li>
+    <li><a href="#decorator">Decorator</a></li>
+    <li><a href="#facade">Facade</a></li>
+    <li><a href="#bridge">Bridge</a></li>
+    <li><a href="#flyweight">Flyweight</a></li>
+    <li><a href="#proxy">Proxy</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="structural-design-patterns">
+  Structural Design Patterns
+  <a class="anchor" href="#structural-design-patterns">#</a>
+</h1>
+<p>Structural patterns concern the composition of classes and objects into larger structures.
+They help ensure that when parts of a system change, the overall structure remains flexible and efficient.</p>
+<h2 id="adapter">
+  Adapter
+  <a class="anchor" href="#adapter">#</a>
+</h2>
+<p><strong>Motivation</strong>: We need to use an existing class whose interface is incompatible with what our code expects, and we cannot (or do not want to) modify that class (e.g., because it lives in a third-party library).</p>
+<p><strong>Intent</strong>: Convert the interface of a class into another interface that clients expect.</p>
+<p><img src="adapter.png" alt="Adapter class diagram" /></p>
+<p>The adapter wraps the incompatible class behind a stable interface that the rest of the system depends on.
+This isolates third-party or legacy dependencies to a single boundary class. If the external library changes, only the adapter needs updating, not every caller.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">MediaPlayer</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">play</span>(filename: String)
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">VlcPlayer</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">playVlc</span>(filename: String) { <span style="color:#75715e">/* ... */</span> }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">VlcAdapter</span>(<span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> vlcPlayer: VlcPlayer) : MediaPlayer {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">play</span>(filename: String) = vlcPlayer.playVlc(filename)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="composite">
+  Composite
+  <a class="anchor" href="#composite">#</a>
+</h2>
+<p><strong>Motivation</strong>: An application has recursive groupings of primitives and containers (e.g., files and directories, basic shapes and compound shapes), and client code should treat individual elements and compositions uniformly.</p>
+<p><strong>Intent</strong>: Compose objects into tree structures and let clients work with individual objects and compositions through a single interface.</p>
+<p><img src="composite.png" alt="Composite class diagram" /></p>
+<p>Because both <code>Leaf</code> and <code>Composite</code> implement the same <code>Component</code> interface, client code doesn&rsquo;t need to distinguish between a single element and a group of elements.
+It simply calls <code>operation()</code> on any <code>Component</code> without knowing or caring whether that component is a leaf or contains a whole subtree.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">Graphic</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">draw</span>()
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Circle</span> : Graphic {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">draw</span>() { <span style="color:#75715e">/* draw circle */</span> }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">CompositeGraphic</span> : Graphic {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> children = mutableListOf&lt;Graphic&gt;()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">add</span>(g: Graphic) { children.add(g) }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">remove</span>(g: Graphic) { children.remove(g) }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">draw</span>() { children.forEach { <span style="color:#66d9ef">it</span>.draw() } }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="decorator">
+  Decorator
+  <a class="anchor" href="#decorator">#</a>
+</h2>
+<p><strong>Motivation</strong>: We want to add responsibilities to an object dynamically at runtime, rather than statically through inheritance. Subclassing every combination of features would lead to a combinatorial explosion of classes.</p>
+<p><strong>Intent</strong>: Attach additional responsibilities to an object dynamically, providing a flexible alternative to subclassing.</p>
+<p><img src="decorator.png" alt="Decorator class diagram" /></p>
+<p>A decorator wraps a component and forwards calls to it, adding behavior before or after.
+Because decorators and concrete components share the same interface, decorators can be stacked in any combination&mdash;each decorator class stays focused on a single added responsibility, and new combinations don&rsquo;t require new classes.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">Beverage</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">cost</span>(): Double
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">description</span>(): String
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Coffee</span> : Beverage {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">cost</span>() = <span style="color:#ae81ff">1.5</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">description</span>() = <span style="color:#e6db74">&#34;Coffee&#34;</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Tea</span> : Beverage {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">cost</span>() = <span style="color:#ae81ff">1.0</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">description</span>() = <span style="color:#e6db74">&#34;Tea&#34;</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">abstract</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">BeverageDecorator</span>(<span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> beverage: Beverage) : Beverage {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">abstract</span> <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">cost</span>(): Double
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">abstract</span> <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">description</span>(): String
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MilkDecorator</span>(beverage: Beverage) : BeverageDecorator(beverage) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">cost</span>() = <span style="color:#66d9ef">super</span>.cost() + <span style="color:#ae81ff">0.5</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">description</span>() = <span style="color:#66d9ef">super</span>.description() + <span style="color:#e6db74">&#34; + milk&#34;</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">SugarDecorator</span>(beverage: Beverage) : BeverageDecorator(beverage) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">cost</span>() = <span style="color:#66d9ef">super</span>.cost() + <span style="color:#ae81ff">0.2</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">description</span>() = <span style="color:#66d9ef">super</span>.description() + <span style="color:#e6db74">&#34; + sugar&#34;</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Decorators can be composed freely
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> order: Beverage = MilkDecorator(SugarDecorator(Coffee()))
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// -&gt; Coffee + sugar + milk
+</span></span></span></code></pre></div><h2 id="facade">
+  Facade
+  <a class="anchor" href="#facade">#</a>
+</h2>
+<p><strong>Motivation</strong>: A subsystem has grown complex, with many interacting classes, and client code shouldn&rsquo;t need to know about all of them.</p>
+<p><strong>Intent</strong>: Provide a simplified interface to a complex subsystem, reducing the number of dependencies that clients need to manage.</p>
+<p><img src="facade.png" alt="Facade class diagram" /></p>
+<p>The facade doesn&rsquo;t add new functionality&mdash;it just bundles a series of subsystem calls behind a convenient method so that client code remains simple and decoupled from the subsystem internals.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">SmartHomeFacade</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> lights: Lights,
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> thermostat: Thermostat,
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> musicPlayer: MusicPlayer,
+</span></span><span style="display:flex;"><span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">arriveHome</span>() {
+</span></span><span style="display:flex;"><span>        lights.on()
+</span></span><span style="display:flex;"><span>        thermostat.setTemperature(<span style="color:#ae81ff">22</span>)
+</span></span><span style="display:flex;"><span>        musicPlayer.playPlaylist(<span style="color:#e6db74">&#34;Welcome Home&#34;</span>)
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">leaveHome</span>() {
+</span></span><span style="display:flex;"><span>        lights.off()
+</span></span><span style="display:flex;"><span>        thermostat.setTemperature(<span style="color:#ae81ff">16</span>)
+</span></span><span style="display:flex;"><span>        musicPlayer.stop()
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// internal classes not exposed to the client
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Lights</span> { <span style="color:#75715e">/* ... */</span> }
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Thermostat</span> { <span style="color:#75715e">/* ... */</span> }
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MusicPlayer</span> { <span style="color:#75715e">/* ... */</span> }
+</span></span></code></pre></div><h2 id="bridge">
+  Bridge
+  <a class="anchor" href="#bridge">#</a>
+</h2>
+<p><strong>Motivation</strong>: A class has two independent dimensions of variation (e.g., shape and colour), and combining them via inheritance would multiply the number of subclasses.</p>
+<p><strong>Intent</strong>: Separate an abstraction from its implementation so that the two can vary independently.</p>
+<p><img src="bridge.png" alt="Bridge class diagram" /></p>
+<p>Instead of a class hierarchy that mixes both dimensions (e.g., <code>RedCircle</code>, <code>BlueCircle</code>, <code>RedSquare</code>, <code>BlueSquare</code>, &hellip;), the bridge lets each dimension have its own small hierarchy, connected by composition.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">Renderer</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">renderCircle</span>(radius: Double)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">renderSquare</span>(side: Double)
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">VectorRenderer</span> : Renderer {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">renderCircle</span>(radius: Double) { <span style="color:#75715e">/* draw with vectors */</span> }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">renderSquare</span>(side: Double) { <span style="color:#75715e">/* draw with vectors */</span> }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">RasterRenderer</span> : Renderer {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">renderCircle</span>(radius: Double) { <span style="color:#75715e">/* draw with pixels */</span> }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">renderSquare</span>(side: Double) { <span style="color:#75715e">/* draw with pixels */</span> }  
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">abstract</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Shape</span>(<span style="color:#66d9ef">protected</span> <span style="color:#66d9ef">val</span> renderer: Renderer) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">abstract</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">draw</span>()
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Circle</span>(renderer: Renderer, <span style="color:#66d9ef">val</span> radius: Double) : Shape(renderer) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">draw</span>() = renderer.renderCircle(radius)
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Square</span>(renderer: Renderer, <span style="color:#66d9ef">val</span> side: Double) : Shape(renderer) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">draw</span>() = renderer.renderSquare(side)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="flyweight">
+  Flyweight
+  <a class="anchor" href="#flyweight">#</a>
+</h2>
+<p><strong>Motivation</strong>: The application needs a very large number of similar objects (e.g., characters in a text editor, trees in a game world), and storing each one independently would consume too much memory.</p>
+<p><strong>Intent</strong>: Share the common (intrinsic) state among multiple objects, while keeping the varying (extrinsic) state external, to reduce memory usage. A factory is used to create and maintain shared objects with the same intrinsic state.</p>
+<p><img src="flyweight.png" alt="Flyweight class diagram" /></p>
+<p>For example, in a simulation of a forest with millions of trees, the tree type data (name, color, texture) is shared, while each tree&rsquo;s position is stored separately.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">TreeType</span>(<span style="color:#66d9ef">val</span> name: String, <span style="color:#66d9ef">val</span> color: String, <span style="color:#66d9ef">val</span> texture: String)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">TreeFactory</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> types = mutableMapOf&lt;String, TreeType&gt;()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">getTreeType</span>(name: String, color: String, texture: String): TreeType =
+</span></span><span style="display:flex;"><span>        types.getOrPut(<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">$name</span><span style="color:#e6db74">-</span><span style="color:#e6db74">$color</span><span style="color:#e6db74">-</span><span style="color:#e6db74">$texture</span><span style="color:#e6db74">&#34;</span>) {
+</span></span><span style="display:flex;"><span>            TreeType(name, color, texture)
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Tree</span>(<span style="color:#66d9ef">val</span> type: TreeType) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">draw</span>(x: Double, y: Double) { <span style="color:#75715e">/* ... */</span> }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="proxy">
+  Proxy
+  <a class="anchor" href="#proxy">#</a>
+</h2>
+<p><strong>Motivation</strong>: We need to control access to an object&mdash;for example, to defer its creation until it&rsquo;s actually needed (lazy initialization), to check permissions, or to cache results.</p>
+<p><strong>Intent</strong>: Provide a surrogate or placeholder for another object to control access to it.</p>
+<p><img src="proxy.png" alt="Proxy class diagram" /></p>
+<p>The proxy implements the same interface as the real object, so the client doesn&rsquo;t know (or care) whether it&rsquo;s talking to the real thing or the proxy. Common variants include lazy proxies, protection proxies, and caching proxies.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">Image</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">display</span>()
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">RealImage</span>(<span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> filename: String) : Image {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">init</span> { loadFromDisk() }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">loadFromDisk</span>() { <span style="color:#75715e">/* expensive loading... */</span> }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">display</span>() { <span style="color:#75715e">/* render image */</span> }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">LazyImageProxy</span>(<span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> filename: String) : Image {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">var</span> realImage: RealImage? = <span style="color:#66d9ef">null</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">display</span>() {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (realImage <span style="color:#f92672">==</span> <span style="color:#66d9ef">null</span>) realImage = RealImage(filename)
+</span></span><span style="display:flex;"><span>        realImage<span style="color:#f92672">!!</span>.display()
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div></article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#adapter">Adapter</a></li>
+    <li><a href="#composite">Composite</a></li>
+    <li><a href="#decorator">Decorator</a></li>
+    <li><a href="#facade">Facade</a></li>
+    <li><a href="#bridge">Bridge</a></li>
+    <li><a href="#flyweight">Flyweight</a></li>
+    <li><a href="#proxy">Proxy</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

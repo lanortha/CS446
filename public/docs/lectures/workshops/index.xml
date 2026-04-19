@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Project Workshops on CS446/CS646/ECE452 1261</title>
+    <link>http://localhost:1313/cs446-S26/docs/lectures/workshops/</link>
+    <description>Recent content in Project Workshops on CS446/CS646/ECE452 1261</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <atom:link href="http://localhost:1313/cs446-S26/docs/lectures/workshops/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Stakeholder Interviews</title>
+      <link>http://localhost:1313/cs446-S26/docs/lectures/workshops/interview/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/lectures/workshops/interview/</guid>
+      <description>&lt;h1 id=&#34;workshop-stakeholder-interviews&#34;&gt;&#xA;  Workshop: Stakeholder Interviews&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#workshop-stakeholder-interviews&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;At this point, you may have some rough ideas about what kind of mobile app you want to build.&#xA;Well, there are many different features you can try to support, and many non-functional requirements that you can target, but how do you know which ones are actually &lt;em&gt;useful&lt;/em&gt;?&#xA;Meeting with your stakeholders is the best way to find out.&lt;/p&gt;&#xA;&lt;p&gt;In this workshop, we will talk about tips for interviewing stakeholder to discover their needs and constraints.&#xA;We will also run practice interviews with each other.&#xA;The goal is to leave the workshop with (1) a few concrete requirements items of your app, and (2) an actionable procedure for turning your project idea into concrete requirements items.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Android Toolchain</title>
+      <link>http://localhost:1313/cs446-S26/docs/lectures/workshops/android-toolchain/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/lectures/workshops/android-toolchain/</guid>
+      <description>&lt;h1 id=&#34;workshop-android-toolchain&#34;&gt;&#xA;  Workshop: Android Toolchain&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#workshop-android-toolchain&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;In this workshop we will introduce the toolchain for building Android: the IDE, Android Studio; the programming language, Kotlin; and the build system, Gradle.&#xA;We will walk through the steps of setting up a hello-world Android project, meanwhile introducing these tools and providing pointers for further learning.&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/pengyunie/cs446-1261-demos/tree/main/HelloWorld&#34;&gt;Demo code for this topic&lt;/a&gt; is available on GitHub.&lt;/p&gt;&#xA;&lt;h2 id=&#34;android-studio&#34;&gt;&#xA;  Android Studio&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#android-studio&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;h3 id=&#34;install-android-studio&#34;&gt;&#xA;  Install Android Studio&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#install-android-studio&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h3&gt;&#xA;&lt;p&gt;Android Studio is the recommended IDE for building Android apps. It comes with a built-in SDK manager and emulator to help you setup a development environment. It is supported on Windows, Max, Linux, and ChromeOS. The editor experience is based on JetBrains (e.g., IntelliJ IDEA, PyCharm).&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Jetpack Compose</title>
+      <link>http://localhost:1313/cs446-S26/docs/lectures/workshops/jetpack-compose/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/lectures/workshops/jetpack-compose/</guid>
+      <description>&lt;h1 id=&#34;workshop-jetpack-compose&#34;&gt;&#xA;  Workshop: Jetpack Compose&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#workshop-jetpack-compose&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;In this workshop, we will introduce the Jetpack Compose framework used for building Android apps.&#xA;The demo we will be following is &lt;a href=&#34;https://github.com/pengyunie/cs446-1261-demos/tree/main/NotesDemo&#34;&gt;a minimal online Notes app&lt;/a&gt;.&#xA;You can clone this code, follow the &lt;a href=&#34;#setup-firebase&#34;&gt;steps to setup Firebase&lt;/a&gt;, then you should be able to run the app yourself as well.&lt;/p&gt;&#xA;&lt;p&gt;This document will explain several key concepts and steps:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;How to create UI with Jetpack Compose, following the MVVM architecture;&lt;/li&gt;&#xA;&lt;li&gt;How to connect with Firebase, which provides various of backend services including authentication and database.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;h2 id=&#34;jetpack-compose&#34;&gt;&#xA;  Jetpack Compose&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#jetpack-compose&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;h3 id=&#34;ui-composable&#34;&gt;&#xA;  UI (Composable)&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#ui-composable&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h3&gt;&#xA;&lt;p&gt;In Jetpack Compose, each UI element is called a &lt;em&gt;composable&lt;/em&gt;, and creating UI is essentially a top-down process of writing composables that contains smaller composables.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Testing</title>
+      <link>http://localhost:1313/cs446-S26/docs/lectures/workshops/testing/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/lectures/workshops/testing/</guid>
+      <description>&lt;h1 id=&#34;workshop-testing&#34;&gt;&#xA;  Workshop: Testing&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#workshop-testing&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;In this workshop, we will introduce the fundamentals of software testing, and then demonstrate how to write and run tests in Android (unit tests and UI tests).&lt;/p&gt;&#xA;&lt;h2 id=&#34;testing-basics&#34;&gt;&#xA;  Testing Basics&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#testing-basics&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Testing or Quality Assurance (QA) is the software development phase where we test software against its requirements and validate whether it meets stakeholders&amp;rsquo; expectations.&#xA;Testing help you identify and fix bugs early, before they are exposed to users and cause more serious issues.&#xA;You should start adding tests as soon as you start coding; some argue that tests should be written before the code is written, as executable specifications of the software requirements (&lt;a href=&#34;https://en.wikipedia.org/wiki/Test-driven_development&#34;&gt;Test-Driven Development&lt;/a&gt;).&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Continuous Integration</title>
+      <link>http://localhost:1313/cs446-S26/docs/lectures/workshops/continuous-integration/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/lectures/workshops/continuous-integration/</guid>
+      <description>&lt;h1 id=&#34;workshop-continuous-integration&#34;&gt;&#xA;  Workshop: Continuous Integration&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#workshop-continuous-integration&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;In this document, we will introduce continuous integration (CI) and walk through setting up a simple CI pipeline for an Android project using GitHub Actions.&lt;/p&gt;&#xA;&lt;h2 id=&#34;introduction&#34;&gt;&#xA;  Introduction&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#introduction&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Continuous integration means integrating code changes into a shared main branch frequently (often many times per day) and verifying each integration with an automated build and tests.&#xA;Everyone on the team pushes to the same main branch regularly, so changes are visible and conflicts are surfaced early.&#xA;The goal is to avoid the pain of a long, chaotic integration phase at the end of a release; instead, each integration is small and easier to debug.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Release Engineering</title>
+      <link>http://localhost:1313/cs446-S26/docs/lectures/workshops/release-engineering/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/lectures/workshops/release-engineering/</guid>
+      <description>&lt;h1 id=&#34;workshop-release-engineering&#34;&gt;&#xA;  Workshop: Release Engineering&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#workshop-release-engineering&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;In this document, we will introduce release engineering and walk through deployment strategies that reduce risk during release, plus pointers for publishing an Android app on Google Play.&lt;/p&gt;&#xA;&lt;h2 id=&#34;introduction&#34;&gt;&#xA;  Introduction&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#introduction&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Release engineering is the practice of getting built software to users reliably.&#xA;CI (covered in the &lt;a href=&#34;./continuous-integration&#34;&gt;Continuous Integration&lt;/a&gt; workshop) keeps the Integrate and Build stages healthy; release engineering focuses on the Deploy stage: how to ship a new version without excessive downtime or risk.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

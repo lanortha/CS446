@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  Workshop: Android Toolchain
+  #
+
+In this workshop we will introduce the toolchain for building Android: the IDE, Android Studio; the programming language, Kotlin; and the build system, Gradle.
+We will walk through the steps of setting up a hello-world Android project, meanwhile introducing these tools and providing pointers for further learning.
+Demo code for this topic is available on GitHub.
+
+  Android Studio
+  #
+
+
+  Install Android Studio
+  #
+
+Android Studio is the recommended IDE for building Android apps. It comes with a built-in SDK manager and emulator to help you setup a development environment. It is supported on Windows, Max, Linux, and ChromeOS. The editor experience is based on JetBrains (e.g., IntelliJ IDEA, PyCharm).">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/lectures/workshops/android-toolchain/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="Android Toolchain">
+  <meta property="og:description" content="Workshop: Android Toolchain # In this workshop we will introduce the toolchain for building Android: the IDE, Android Studio; the programming language, Kotlin; and the build system, Gradle. We will walk through the steps of setting up a hello-world Android project, meanwhile introducing these tools and providing pointers for further learning.
+Demo code for this topic is available on GitHub.
+Android Studio # Install Android Studio # Android Studio is the recommended IDE for building Android apps. It comes with a built-in SDK manager and emulator to help you setup a development environment. It is supported on Windows, Max, Linux, and ChromeOS. The editor experience is based on JetBrains (e.g., IntelliJ IDEA, PyCharm).">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>Android Toolchain | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/lectures/workshops/android-toolchain/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="active">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>Android Toolchain</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#android-studio">Android Studio</a></li>
+    <li><a href="#kotlin">Kotlin</a></li>
+    <li><a href="#gradle">Gradle</a></li>
+    <li><a href="#next-steps">Next steps</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="workshop-android-toolchain">
+  Workshop: Android Toolchain
+  <a class="anchor" href="#workshop-android-toolchain">#</a>
+</h1>
+<p>In this workshop we will introduce the toolchain for building Android: the IDE, Android Studio; the programming language, Kotlin; and the build system, Gradle.
+We will walk through the steps of setting up a hello-world Android project, meanwhile introducing these tools and providing pointers for further learning.</p>
+<p><a href="https://github.com/pengyunie/cs446-1261-demos/tree/main/HelloWorld">Demo code for this topic</a> is available on GitHub.</p>
+<h2 id="android-studio">
+  Android Studio
+  <a class="anchor" href="#android-studio">#</a>
+</h2>
+<h3 id="install-android-studio">
+  Install Android Studio
+  <a class="anchor" href="#install-android-studio">#</a>
+</h3>
+<p>Android Studio is the recommended IDE for building Android apps. It comes with a built-in SDK manager and emulator to help you setup a development environment. It is supported on Windows, Max, Linux, and ChromeOS. The editor experience is based on JetBrains (e.g., IntelliJ IDEA, PyCharm).</p>
+<p>Check out the official <a href="https://developer.android.com/studio/install">Installing Android Studio</a> page for recommended system requirements and installation instructions.
+A notable requirement is the disk space: prepare at least 20 GB of free disk space (more may be needed if you use multiple SDK versions / emulators / lots of dependencies in the project).
+The installation package of Android Studio is also quite large (around 1.5 GB), thus please ensure a reliable network connection during the installation process.</p>
+<blockquote class="book-hint info">
+<p>Always choose the latest version of Android Studio, which helps in development, debugging, and our grading process.
+If you have installed Android Studio before, make sure they are upgraded to the latest version; a clean reinstallation is recommended if the previous version is &gt; 1 year old.</p>
+</blockquote>
+<h3 id="setup-new-project">
+  Setup new project
+  <a class="anchor" href="#setup-new-project">#</a>
+</h3>
+<p>Let&rsquo;s now create a new project.
+If it is the first time you are using Android Studio, there should be a pretty obvious <code>New Project</code> button on the welcome screen.
+Otherwise (if you are already in a project), it can be done via <code>File -&gt; New -&gt; New Project...</code>.
+Choose the default project template <code>Phone and Tablet</code>, <code>Empty Activity</code> to proceed.
+You should see the next screen asking for several important metadata:</p>
+<p><img src="./new-project.png" alt="New Project" /></p>
+<ul>
+<li>Name: the name of your project, usually in <code>CamelCase</code> style.</li>
+<li>Package name: that is a unique prefix for your codebase, usually in reversed domain name style, all lower case (avoid using underscores here).</li>
+<li>Save location: the directory where your project will be saved, it can be (and should be) a Git repository.</li>
+<li>Minimum SDK: the minimum Android SDK version that your app supports, details below&hellip;</li>
+</ul>
+<h3 id="sdk-version">
+  SDK version
+  <a class="anchor" href="#sdk-version">#</a>
+</h3>
+<p>Let&rsquo;s first introduce the minimum SDK version following the flow of the new project setup.</p>
+<p>The <strong>minimum SDK version</strong> (e.g., <code>24</code>) decides the minimum Android OS version (e.g., <code>7.0 Nougat</code>) that your app supports.
+You should generally choose a relatively recent version that covers the majority of the devices (like the hint says, <code>Your app will run on approximately 99.2% of devices</code>, 24 is a good default version at this point).
+That said, the SDK version also constraints the Android APIs/features your app can use, and sometimes you may want to set a higher minimum SDK if a core functionality of your app depends on newer APIs/features.
+If you click on <code>Help me choose</code>, there is a mapping of SDK version - Android OS version/APIs/features that you can refer to.
+Don&rsquo;t worry, you can change it later.</p>
+<p><img src="./api-level.png" alt="API Levels" /></p>
+<p>The <strong>target SDK version</strong> (e.g., <code>36</code> is the default one provided by Android Studio as of 2026) can be different from the minimum SDK version.
+You don&rsquo;t get to choose it now, but you can change it later.
+This is the actual SDK that got downloaded, and used during the build process, code completion, and linting.
+This should usually be a recent SDK version, so that your code is based on &amp; compatible with the latest APIs/features.
+<a href="https://developer.android.com/google/play/requirements/target-sdk">Google Play has a requirement</a> for target SDK version of published apps to be at least <code>35</code>.
+Android Studio will warn you if you&rsquo;re using a API/feature that is available in target SDK but higher than minimum SDK; in that case, you can (1) add an if guard to conditionally enable the feature (if the feature can be optional), or (2) raise the minimum SDK version.</p>
+<p>After the project is created, you can find and change the two SDK versions at the app&rsquo;s build configuration <code>build.gradle.kts</code>.
+For minimum SDK, change <code>minSdk</code>. For target SDK, change both <code>compileSdk</code> and <code>targetSdk</code>.
+You can manage the SDK versions installed by Android Studio via <code>Tools -&gt; SDK Manager</code> (usually it is done automatically).</p>
+<h3 id="file-structure">
+  File structure
+  <a class="anchor" href="#file-structure">#</a>
+</h3>
+<p>Once you&rsquo;re happy with the metadata, you can click on <code>Finish</code> to get the project created.
+Project initialization may take a few minutes (when you see the notice &ldquo;Gradle sync in progress&hellip;&rdquo;), especially for the first project.
+There are <em>lots</em> of files and directories being created&hellip;</p>
+<p>Android Studio supports multiple views for these files.
+The default view, after the project initialization is done, is <strong>Android view</strong>.
+It shows a filtered list of the most important code files and build configurations, but note that they don&rsquo;t represent the actual file system structure.</p>
+<p><img src="./file-view-android.png" alt="Android View" /></p>
+<p>A quick explanation of what you see:</p>
+<ul>
+<li><code>app</code>: that is the (only) module in the project, representing the main app.
+<ul>
+<li><code>manifests</code>: contains the Android-related configuration, e.g., for declaring the app&rsquo;s permissions (<a href="https://developer.android.com/guide/topics/manifest/manifest-intro">documentation</a>).</li>
+<li><code>kotlin+java</code>: your source code.
+<ul>
+<li><code>ca.uwaterloo.cs446.helloworld</code> &hellip; <code>MainActivity.kt</code>: production code, now only contains a single activity.</li>
+<li>the same name but with <code>(androidTest)</code> and <code>(test)</code> suffixes: test code.</li>
+</ul>
+</li>
+<li><code>res</code>: contains the resources for the app, like strings, colors, drawings, etc.</li>
+</ul>
+</li>
+<li><code>Gradle Scripts</code>: the build configurations for the project, where you can change SDK and add dependencies.</li>
+</ul>
+<p>To check how the files are actually organized, you can switch to <strong>Project Files view</strong>.
+Here you can see the actual structure of the files, where the build configurations are located at the corresponding project/module level, and the production/test code are separated in <code>src/{main,test,androidTest}</code> directories with the same package names.</p>
+<p><img src="./file-view-project-files.png" alt="Project Files View" /></p>
+<h3 id="run-the-app">
+  Run the app
+  <a class="anchor" href="#run-the-app">#</a>
+</h3>
+<p>The run/debug buttons can be found at the top toolbar.</p>
+<p><img src="./run-button.png" alt="Run/Debug Buttons" /></p>
+<p>There are two things that need to be selected:</p>
+<ul>
+<li>The device, either a physical phone or an emulator. Details below&hellip;</li>
+<li>The configuration (<code>app</code>), specifying the module to run.</li>
+</ul>
+<p>If you have a physical Android phone, you can use it as the debugging device.
+You can turn on the developer options and USB debugging on the phone, and then connect it via USB/WIFI.</p>
+<p>Otherwise, you can use an emulator (virtual device).
+If it&rsquo;s the first time, you will need to install one in the Device Manager (<code>Tools -&gt; Device Manager</code>, also accessible via a shortcut button on the right toolbar).
+There you can select things like screen size and Android OS version.
+Note that the emulator can consume quite a lot of CPU/RAM resources.</p>
+<h2 id="kotlin">
+  Kotlin
+  <a class="anchor" href="#kotlin">#</a>
+</h2>
+<p>Kotlin is the default programming language for modern Android development.
+It was designed as a drop-in replacement for Java (thus inheriting many of its grammar), but also introduces many &ldquo;modern&rdquo; programming language features (some of which you can find in Python/TypeScript/Rust) like string interpolation, null safety, named parameters, etc.</p>
+<p>Kotlin has pretty official websites for documentation and tutorials.</p>
+<ul>
+<li><a href="https://kotlinlang.org/docs/home.html">Kotlin documentation</a>
+<ul>
+<li>Make sure to check and follow the <a href="https://kotlinlang.org/docs/coding-conventions.html">coding conventions</a>.</li>
+<li>And check out the <a href="https://kotlinlang.org/docs/idioms.html">idioms</a> for some code patterns that appear frequently.</li>
+</ul>
+</li>
+<li><a href="https://developer.android.com/kotlin">Android Developers guide on Kotlin</a></li>
+</ul>
+<p>Most of the Kotlin grammars are more or less similar to other PLs. But here are some things that may be less intuitive at first:</p>
+<ul>
+<li>Use <code>val</code> for immutable variables aka values (by default), and <code>var</code> for mutable variables.</li>
+<li><a href="https://kotlinlang.org/docs/null-safety.html">Explicit nullability</a>: a big difference from Java-like language is that the variable <em>cannot</em> be null by default; you need to explicitly declare nullable types as <code>Type?</code>.</li>
+<li>Lambda expressions are everywhere as functions are first-class citizens; notably, if the last parameter of a function takes a function, you can use the <a href="https://kotlinlang.org/docs/lambdas.html#passing-trailing-lambdas">trailing lambda syntax</a> like the <code>setContent { ... }</code> and <code>Scaffold(modifier=...) { ... }</code> in the generated <code>MainActivity.kt</code>.</li>
+</ul>
+<h2 id="gradle">
+  Gradle
+  <a class="anchor" href="#gradle">#</a>
+</h2>
+<p>Gradle is the build system that crunches in the background to download dependencies, compile source code, package your app into an APK, and run/debug/test it.</p>
+<p>The build configuration files tell Gradle what to do (based on a default workflow), most importantly, specify dependencies, plugins, the SDK versions (mentioned above), and build targets (usually you don&rsquo;t need to change this).
+The main build configuration file is <code>build.gradle.kts</code> (as the extension suggests, it follows Kotlin grammar).
+You will find one under the project root (usually for defining versions) and each module (specifying the configuration for that app).
+Another useful file is <code>gradle/libs.versions.toml</code> under the project root, which unifies the version declarations for all dependencies.</p>
+<p>The <strong>dependencies</strong> are the third-party libraries that your app depends on, such as Jetpack Compose (for UI) and JUnit (for testing) that are already included.
+Dependencies declared with <code>implementation(...)</code> are used in production code and bundled into the APK.
+Other dependencies like <code>testImplementation(...)/androidTestImplementation(...)/debugImplementation(...)</code> are used during testing/debugging only and not bundled into the APK.</p>
+<p>The <strong>plugins</strong> are extensions that modify the build process.
+The default ones included for Android and Jetpack Compose are required for the Android build.
+There are also others that you can add as needed, such as <a href="https://kotlinlang.org/docs/serialization.html"><code>libs.plugins.kotlin.serialization</code></a> for automatically generating serializers for data classes.</p>
+<p>Every time you change the build configuration, you will notice &ldquo;Gradle sync&rdquo; happening in the background to update your development environment.
+Be patient with it as it usually takes seconds to minutes.</p>
+<h2 id="next-steps">
+  Next steps
+  <a class="anchor" href="#next-steps">#</a>
+</h2>
+<p><a href="https://developer.android.com/get-started/overview">Android Developers website</a> has a lot of tutorials and code samples.
+You are ready to explore them yourself with the toolchain we introduced today.
+We will also cover some more Android development topics, especially the Jetpack Compose framework, in the next workshop.</p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#android-studio">Android Studio</a></li>
+    <li><a href="#kotlin">Kotlin</a></li>
+    <li><a href="#gradle">Gradle</a></li>
+    <li><a href="#next-steps">Next steps</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

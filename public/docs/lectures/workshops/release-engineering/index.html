@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  Workshop: Release Engineering
+  #
+
+In this document, we will introduce release engineering and walk through deployment strategies that reduce risk during release, plus pointers for publishing an Android app on Google Play.
+
+  Introduction
+  #
+
+Release engineering is the practice of getting built software to users reliably.
+CI (covered in the Continuous Integration workshop) keeps the Integrate and Build stages healthy; release engineering focuses on the Deploy stage: how to ship a new version without excessive downtime or risk.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/lectures/workshops/release-engineering/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="Release Engineering">
+  <meta property="og:description" content="Workshop: Release Engineering # In this document, we will introduce release engineering and walk through deployment strategies that reduce risk during release, plus pointers for publishing an Android app on Google Play.
+Introduction # Release engineering is the practice of getting built software to users reliably. CI (covered in the Continuous Integration workshop) keeps the Integrate and Build stages healthy; release engineering focuses on the Deploy stage: how to ship a new version without excessive downtime or risk.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>Release Engineering | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/lectures/workshops/release-engineering/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="active">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>Release Engineering</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#blue-green-deployment">Blue-green deployment</a></li>
+    <li><a href="#disaster-prevention-vs-disaster-readiness">Disaster prevention vs disaster readiness</a></li>
+    <li><a href="#canary-releases">Canary releases</a></li>
+    <li><a href="#publishing-on-google-play">Publishing on Google Play</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="workshop-release-engineering">
+  Workshop: Release Engineering
+  <a class="anchor" href="#workshop-release-engineering">#</a>
+</h1>
+<p>In this document, we will introduce release engineering and walk through deployment strategies that reduce risk during release, plus pointers for publishing an Android app on Google Play.</p>
+<h2 id="introduction">
+  Introduction
+  <a class="anchor" href="#introduction">#</a>
+</h2>
+<p>Release engineering is the practice of getting built software to users reliably.
+CI (covered in the <a href="./continuous-integration">Continuous Integration</a> workshop) keeps the Integrate and Build stages healthy; release engineering focuses on the Deploy stage: how to ship a new version without excessive downtime or risk.</p>
+<p><img src="./release-pipeline.png" alt="Release pipeline: Integrate, Build, Deploy, Monitor" /></p>
+<p>This release pipeline diagram shows the four stages from code to users: <strong>Integrate</strong> (merge changes into a shared codebase), <strong>Build</strong> (compile and produce artifacts), <strong>Deploy</strong> (release to an environment or store), and <strong>Monitor</strong> (observe behaviour and feedback).
+Deployment strategies such as blue-green deployment and canary releases help you reduce the impact of a bad release and recover quickly if something goes wrong.</p>
+<h2 id="blue-green-deployment">
+  Blue-green deployment
+  <a class="anchor" href="#blue-green-deployment">#</a>
+</h2>
+<p>A common challenge when releasing is downtime during cut over: when you promote a release candidate from a testing environment to production, you often need to bring servers down, update them, and bring them back up.
+That window can be costly and risky.</p>
+<p><em>Blue-green deployment</em> uses two identical environments (traditionally called &ldquo;blue&rdquo; and &ldquo;green&rdquo;).
+One runs the current version serving user traffic; the other runs the new version.
+When the new version is ready, you switch traffic from the current environment to the new one (the &ldquo;cut over&rdquo;).
+There is no need to take servers down for an update—you simply point users to the environment that already has the new version.
+If something goes wrong with the new version, you can switch traffic back to the previous environment so it resumes serving users seamlessly.
+In that way, blue-green deployment also serves as a disaster recovery approach: the previously running environment remains available to take over if the new one fails.</p>
+<p>During cut over, some setups send a portion of traffic to both environments temporarily; if the new environment fails, the old one can continue handling requests while you roll back or fix the issue.</p>
+<h2 id="disaster-prevention-vs-disaster-readiness">
+  Disaster prevention vs disaster readiness
+  <a class="anchor" href="#disaster-prevention-vs-disaster-readiness">#</a>
+</h2>
+<p><em>Disasters</em> here means catastrophic failures of hardware or software components needed to deliver a service.
+There are two broad approaches:</p>
+<ul>
+<li><strong>Disaster prevention</strong>: Design and deploy systems so that disasters cannot happen (e.g. redundancy, strict change control). The goal is to avoid failures altogether.</li>
+<li><strong>Disaster readiness/recovery</strong>: Design and deploy systems so that if a disaster occurs, the system can recover quickly, ideally automatically. The goal is to minimize impact and restore service. Blue-green deployment supports this by keeping a known-good environment ready to take over.</li>
+</ul>
+<p>In practice, teams often combine both: try to prevent failures, but also assume that failures will happen and design for fast recovery.</p>
+<h2 id="canary-releases">
+  Canary releases
+  <a class="anchor" href="#canary-releases">#</a>
+</h2>
+<p>Every release introduces some risk: the new version might have bugs or perform poorly.
+<em>Canary releases</em> minimize that risk by deploying to a small subset of users or traffic first (the &ldquo;canary&rdquo;).
+You then evaluate the canary—metrics, errors, user feedback—and decide whether to roll forward to more users, roll back, or alert the team for investigation.
+The name comes from the idea of using a canary in a coal mine: if the canary is affected, you know to act before the rest of the system is harmed.</p>
+<p>In practice, canary release means a partial, time-limited deployment of a change, followed by an evaluation of the changed service.
+Production may then roll forward (expand to a bigger population), roll backwards (undo the change), or trigger an operational response (e.g. an alert or manual check).
+On Google Play, this pattern is available as staged rollouts: you release to a percentage of users first, then increase the percentage if the release looks healthy.</p>
+<h2 id="publishing-on-google-play">
+  Publishing on Google Play
+  <a class="anchor" href="#publishing-on-google-play">#</a>
+</h2>
+<p>This section contains information to guide you through the process of publishing the Android app that you built as the course project to Google Play.
+Because Google Play change the exact process quite frequently, instead of providing the exact steps (that are subject to change), I will describe the general steps and provide pointers to the official documentation which should contain the latest instructions.</p>
+<p>You may also explore the <a href="https://developer.android.com/distribute/console">Google Play Console&rsquo;s homepage</a> which is the entrypoint to the official documentation and tutorials.</p>
+<ul>
+<li>
+<p><strong>Google Play Console</strong>: The release process is managed through the <a href="https://play.google.com/console/">Google Play Console</a>.
+New Google developers account requires a one-time registration fee. If you just want to experience the process and skip the cost for this time, you can choose to host the app on the instructor&rsquo;s developer account: please send an email to the instructor with (1) the emails of all users to be added as manager of the app and (2) the (final) name of the app.</p>
+</li>
+<li>
+<p><strong>Prepare your app</strong>: Before uploading, configure your app for release.
+This process in general includes changing build configuration to turn off debug mode, signing the app, and testing the release build.
+See the Android Developers guide <a href="https://developer.android.com/studio/publish">Publish your app</a> for latest instructions for how to do these.</p>
+</li>
+<li>
+<p><strong>Create and set up your app in Play Console</strong>: In the console, create your app, and complete the metadata that will be shown in the Play Store: description, screenshots, graphics, content rating, etc. See <a href="https://support.google.com/googleplay/android-developer/answer/9859152">Create and set up your app</a> for the checklist.</p>
+</li>
+<li>
+<p><strong>Uploading, (more) testing, and releasing</strong>: The next step would be to upload the release build (in AAB or APK format) to Play Console.
+Then, you should distribute the app to a small number of testers, via the internal testing / closed testing / open testing tracks.
+Finally, if everything looks good, publish to production (where you can also setup staged rollouts to release to a percentage of users first).
+These staged testing and release steps help developers to identify and fix issues that are missed by in-house testing and arise with real-world workload (e.g., server capacity, device compatibility).
+See <a href="https://play.google.com/console/about/guides/releasewithconfidence/">Release with confidence</a> for more details.</p>
+</li>
+</ul>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#blue-green-deployment">Blue-green deployment</a></li>
+    <li><a href="#disaster-prevention-vs-disaster-readiness">Disaster prevention vs disaster readiness</a></li>
+    <li><a href="#canary-releases">Canary releases</a></li>
+    <li><a href="#publishing-on-google-play">Publishing on Google Play</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

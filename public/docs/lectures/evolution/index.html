@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evolution of Software Design and Architecture | CS446/CS646/ECE452 1261</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..900;1,300..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --r-heading-color: #1a3a5c;
+      --r-link-color: #2a6496;
+      --r-link-color-hover: #1a3a5c;
+      --r-heading-font: "Source Sans 3", "Source Sans Pro", Helvetica, sans-serif;
+      --r-main-font: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+      --r-main-font-size: 32px;
+      --r-heading-text-transform: none;
+      --r-heading-font-weight: 600;
+      --accent: #c4820e;
+    }
+
+    .reveal h1 { font-size: 1.8em; }
+    .reveal h2 { font-size: 1.4em; border-bottom: 3px solid var(--accent); padding-bottom: 0.2em; display: inline-block; }
+    .reveal h3 { font-size: 1.1em; color: #555; }
+
+    .reveal ul, .reveal ol { text-align: left; margin-left: 1em; }
+    .reveal li { margin-bottom: 0.4em; line-height: 1.4; }
+    .reveal li li { font-size: 0.9em; color: #444; }
+
+    .reveal blockquote {
+      background: #f7f3eb;
+      border-left: 5px solid var(--accent);
+      padding: 1em 1.5em;
+      font-style: italic;
+      font-size: 0.85em;
+      width: 85%;
+      margin: 0.8em auto;
+      text-align: left;
+    }
+
+    .reveal code {
+      font-family: "Fira Code", monospace;
+      font-size: 0.85em;
+      background: #f0f0f0;
+      padding: 0.1em 0.3em;
+      border-radius: 3px;
+    }
+
+    .reveal img {
+      max-height: 55vh;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .reveal table {
+      font-size: 0.75em;
+      border-collapse: collapse;
+      margin: 0.8em auto;
+    }
+    .reveal table th {
+      background: var(--r-heading-color);
+      color: white;
+      padding: 0.5em 0.8em;
+    }
+    .reveal table td {
+      padding: 0.4em 0.8em;
+      border-bottom: 1px solid #ddd;
+    }
+    .reveal table tr:nth-child(even) td { background: #f9f9f9; }
+
+    .reveal .title-slide h1 {
+      border-bottom: none;
+      font-size: 2em;
+    }
+    .reveal .title-slide h3 {
+      color: #666;
+      font-weight: 400;
+    }
+
+    .reveal .section-title h2 {
+      font-size: 1.6em;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .reveal .highlight-box {
+      background: #e8f0fe;
+      border-radius: 8px;
+      padding: 0.8em 1.2em;
+      margin: 0.6em 0;
+      text-align: left;
+    }
+
+    .reveal .accent { color: var(--accent); font-weight: 600; }
+    .reveal .dim { color: #888; font-size: 0.8em; }
+
+    .reveal .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5em;
+      text-align: left;
+    }
+
+     
+    .reveal ul.roadmap {
+      list-style: none;
+      margin: 0.6em 0 0 0;
+      padding: 0;
+      text-align: left;
+    }
+    .reveal ul.roadmap > li.roadmap-item {
+      margin-bottom: 0.75em;
+      padding: 0.35em 0 0.35em 0.65em;
+      border-left: 3px solid transparent;
+      line-height: 1.35;
+    }
+    .reveal ul.roadmap > li.roadmap-item ul {
+      margin: 0.35em 0 0 0.5em;
+      font-size: 0.88em;
+    }
+    .reveal ul.roadmap > li.roadmap-item.roadmap-current {
+      border-left-color: var(--accent);
+      color: #1a1a1a;
+      opacity: 1;
+    }
+    .reveal ul.roadmap > li.roadmap-item.roadmap-current strong {
+      color: var(--r-heading-color);
+    }
+    .reveal ul.roadmap > li.roadmap-item.roadmap-dim {
+      color: #b0b0b0;
+      opacity: 0.9;
+    }
+    .reveal ul.roadmap > li.roadmap-item.roadmap-dim strong {
+      color: #b8b8b8;
+      font-weight: 600;
+    }
+    .reveal ul.roadmap > li.roadmap-item.roadmap-dim a {
+      color: #9a9a9a;
+    }
+    .reveal ul.roadmap > li.roadmap-item.roadmap-past {
+      color: #7a8794;
+      opacity: 0.95;
+    }
+    .reveal ul.roadmap > li.roadmap-item.roadmap-past strong {
+      color: #5c6b7a;
+    }
+    .reveal ul.roadmap > li.roadmap-item.roadmap-past a {
+      color: #6d7f95;
+    }
+
+     
+    .reveal .slide-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+    }
+    .reveal .source-ref {
+      position: absolute;
+      bottom: 0.75em;
+      right: 0.75em;
+      left: auto;
+      margin: 0;
+      max-width: 85%;
+      text-align: right;
+      font-size: 0.45em;
+      color: #999;
+      font-family: var(--r-heading-font);
+      z-index: 2;
+    }
+
+    .reveal .timeline {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5em;
+      margin: 1em 0;
+    }
+    .reveal .timeline .era {
+      flex: 1;
+      text-align: center;
+      padding: 0.8em 0.3em;
+      border-top: 4px solid var(--accent);
+      position: relative;
+    }
+    .reveal .timeline .era::before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .reveal .timeline .era .year {
+      font-family: var(--r-heading-font);
+      font-weight: 700;
+      color: var(--r-heading-color);
+      font-size: 1em;
+    }
+    .reveal .timeline .era .label {
+      font-size: 0.65em;
+      margin-top: 0.3em;
+      color: #555;
+    }
+    .reveal .timeline .era .bottleneck {
+      font-size: 0.6em;
+      margin-top: 0.4em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .reveal .timeline .era.active {
+      background: #f0f4ff;
+      border-radius: 6px;
+    }
+
+    .reveal .slide-number {
+      font-family: var(--r-heading-font);
+      font-size: 14px !important;
+      color: #999 !important;
+    }
+
+    .reveal a.anchor { display: none !important; }
+    .reveal .slide-inner > *:first-child { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides" id="slides-raw">
+      <div class="title-slide">
+<h1 id="evolution-of-software-design-and-architecture">
+  Evolution of Software Design and Architecture
+  <a class="anchor" href="#evolution-of-software-design-and-architecture">#</a>
+</h1>
+<h3 id="cs446cs646ece452-software-design-and-architecture-pengyu-nie">
+  CS446/CS646/ECE452 Software Design and Architecture, Pengyu Nie
+  <a class="anchor" href="#cs446cs646ece452-software-design-and-architecture-pengyu-nie">#</a>
+</h3>
+<!-- ![Four eras of software engineering evolution](evolution-timeline.png) -->
+</div>
+<!-- 
+<aside class="notes">
+Welcome to the last lecture before final presentations. Today we're stepping back from specific patterns and styles to look at the big picture: how has software design and architecture evolved over the past 40 years, and where is it going? This is meant to give you perspective on WHY we studied what we studied, and how the field keeps changing.
+</aside> -->
+<hr>
+<h2 id="software-design-is-a-moving-target">
+  Software Design is a Moving Target
+  <a class="anchor" href="#software-design-is-a-moving-target">#</a>
+</h2>
+<p>The <strong>bottleneck</strong> in software engineering keeps shifting as we solve old problems and discover new ones.</p>
+<div class="timeline">
+  <div class="era">
+    <div class="year">1980s</div>
+    <div class="bottleneck">Code Structure</div>
+    <div class="label">OOP, high-level PLs</div>
+  </div>
+  <div class="era">
+    <div class="year">2000s</div>
+    <div class="bottleneck">Process &amp; Testing</div>
+    <div class="label">agile, automated testing, CI/CD</div>
+  </div>
+  <div class="era">
+    <div class="year">2010s</div>
+    <div class="bottleneck">Deployment &amp; Operation</div>
+    <div class="label">cloud native, microservices/serverless</div>
+  </div>
+  <div class="era">
+    <div class="year">2020s</div>
+    <div class="bottleneck">Specification &amp; Verification</div>
+    <div class="label">AI, ?</div>
+  </div>
+</div>
+<aside class="notes">
+What's considered "the hard part" keeps changing. 
+</aside>
+<hr>
+<h2 id="i-no-silver-bullet">
+  I. No Silver Bullet
+  <a class="anchor" href="#i-no-silver-bullet">#</a>
+</h2>
+<div class="timeline">
+  <div class="era active">
+    <div class="year">1980s</div>
+    <div class="bottleneck">Code Structure</div>
+    <div class="label">OOP, high-level PLs</div>
+  </div>
+  <div class="era">
+    <div class="year">2000s</div>
+    <div class="bottleneck">Process &amp; Testing</div>
+    <div class="label">agile, automated testing, CI/CD</div>
+  </div>
+  <div class="era">
+    <div class="year">2010s</div>
+    <div class="bottleneck">Deployment &amp; Operation</div>
+    <div class="label">cloud native, microservices/serverless</div>
+  </div>
+  <div class="era">
+    <div class="year">2020s</div>
+    <div class="bottleneck">Specification &amp; Verification</div>
+    <div class="label">AI, ?</div>
+  </div>
+</div>
+<p><a href="https://worrydream.com/refs/Brooks_1986_-_No_Silver_Bullet.pdf"><em>No Silver Bullet—Essence and Accidents of Software Engineering</em></a>. Fred Brooks. 1986.</p>
+<aside class="notes">
+- Roadmap: four publications, each from a moment of major change.
+- For each: context (what problem?), key insights, connection to this course.
+- Notice how each publication responds to a different bottleneck.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="context-the-software-crisis">
+  Context: The Software Crisis
+  <a class="anchor" href="#context-the-software-crisis">#</a>
+</h2>
+<div class="two-col">
+<div>
+<p><strong>Hardware</strong> was booming:</p>
+<ul>
+<li>Moore&rsquo;s Law</li>
+<li>Computing power growing exponentially</li>
+</ul>
+</div>
+<div>
+<p><strong>Software</strong> was falling behind:</p>
+<ul>
+<li>No equivalent &ldquo;Moore&rsquo;s Law&rdquo; for productivity</li>
+<li>Projects routinely late and over budget</li>
+<li>Defect rates stubbornly high</li>
+</ul>
+</div>
+</div>
+<blockquote>
+<p>&ldquo;There is no single development, in either technology or management technique, which by itself promises even one order-of-magnitude improvement in productivity, in reliability, in simplicity.&rdquo;</p>
+</blockquote>
+<aside class="notes">
+- 1960s&ndash;80s: hardware doubling every couple of years (Moore's Law, 1965), but software still failing at alarming rates &mdash; "the software crisis."
+- Brooks asked: is there a single breakthrough that could give 10x improvement in productivity?
+- His answer: no, and here's why.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="essential-vs-accidental-difficulties">
+  Essential vs. Accidental Difficulties
+  <a class="anchor" href="#essential-vs-accidental-difficulties">#</a>
+</h2>
+<!-- ![Iceberg: accidental complexity is the visible tip; essential complexity is the vast submerged portion](iceberg.png) -->
+<p><span class="accent">Accidental</span> difficulties come from hardware constraints, awkward programming languages, tools, etc.</p>
+<p><span class="accent">Essential</span> difficulties are inherent to the software design problem itself.</p>
+<blockquote>
+<p>&ldquo;The essence of a software entity is a construct of interlocking concepts: data sets, relationships among data items, algorithms, and invocations of functions.&rdquo;</p>
+</blockquote>
+<aside class="notes">
+- Brooks' central insight: two types of difficulty.
+- Accidental: from tools, languages, hardware &mdash; can be solved with better tools.
+- Essential: inherent to the problem itself. Software must conform to the messy real world. Requirements change. Structure is invisible.
+- No tool can remove essential complexity.
+- Connection to this course: "essence" = architecture + design patterns. What we studied all term IS the essential complexity.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="potential-silver-bullets">
+  Potential &ldquo;Silver Bullets&rdquo;
+  <a class="anchor" href="#potential-silver-bullets">#</a>
+</h2>
+<p>Brooks examined technologies that promised breakthroughs.
+Each one primarily addressed <strong>accidental</strong>, not essential complexity:</p>
+<div class="two-col">
+<div>
+<ul>
+<li><strong>High-level languages</strong> (Ada, etc.)
+<ul>
+<li><span class="dim">Removed machine-level accidents</span></li>
+</ul>
+</li>
+<li><strong>Object-oriented programming</strong>
+<ul>
+<li><span class="dim">Better code structure, but same conceptual complexity</span></li>
+</ul>
+</li>
+<li><strong>AI and expert systems</strong>
+<ul>
+<li><span class="dim">1980s AI: speech/image recognition, rule engines</span></li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ul>
+<li><strong>&ldquo;Automatic&rdquo; programming</strong>
+<ul>
+<li><span class="dim">Only works when you can specify the problem precisely — which IS the hard part</span></li>
+</ul>
+</li>
+<li><strong>Graphical programming</strong>
+<ul>
+<li><span class="dim">Software is not inherently spatial</span></li>
+</ul>
+</li>
+<li><strong>Program verification</strong>
+<ul>
+<li><span class="dim">Verifies code meets spec; doesn&rsquo;t help write the spec</span></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<aside class="notes">
+- High-level languages helped, but didn't help figure out WHAT to build.
+- OOP helped organize code, not reduce conceptual complexity.
+- 1980s AI: pattern recognition and expert systems, nothing like today's LLMs.
+- Automatic programming is circular: specifying precisely IS the hard part.
+- Program verification: proves code matches spec, but doesn't help write the spec. (This will come back in the AI section.)
+- None useless, all helped with accidental complexity, but none delivered 10x.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="suggestions">
+  Suggestions
+  <a class="anchor" href="#suggestions">#</a>
+</h2>
+<p>Instead of seeking silver bullets, Brooks recommended:</p>
+<ol>
+<li>
+<p><strong>Buy versus build</strong> — reuse existing software whenever possible</p>
+<ul>
+<li><span class="dim">Today: open-source ecosystems, package managers, SaaS</span></li>
+</ul>
+</li>
+<li>
+<p><strong>Requirements refinement and rapid prototyping</strong> — invest in understanding the problem</p>
+<ul>
+<li><span class="dim">Today: user research, MVPs, design thinking</span></li>
+</ul>
+</li>
+<li>
+<p><strong>Incremental development</strong> — &ldquo;grow, not build, software&rdquo;</p>
+<ul>
+<li><span class="dim">Today: agile sprints, continuous delivery</span></li>
+</ul>
+</li>
+<li>
+<p><strong>Great designers</strong> — invest in people, not just tools</p>
+<ul>
+<li><span class="dim">Today: staff/principal engineers, architecture reviews</span></li>
+</ul>
+</li>
+</ol>
+<aside class="notes">
+- Remarkably prescient recommendations.
+- "Buy vs build" &rarr; npm, pip, Maven, massive open-source ecosystems.
+- "Requirements refinement" &rarr; agile, user-centered design.
+- "Grow, not build" &rarr; iterative development, continuous delivery.
+- "Great designers" &rarr; staff/principal engineer career tracks.
+- All four became mainstream. But they evolved in ways Brooks couldn't have predicted.
+</aside>
+<!-- <hr class="reveal-vslide"/>
+
+## What Happened Since 1986
+
+<div class="two-col">
+<div>
+
+**What Brooks got right:**
+
+- Essential complexity persists
+- No single 10x breakthrough arrived
+- His recommendations became standard practice
+- OOP helped, but didn't solve everything
+
+</div>
+<div>
+
+**What changed anyway:**
+
+- Cumulative 100x+ improvement through many small gains
+- Open source transformed "buy vs build"
+- The internet changed everything about distribution
+- New challenges Brooks didn't foresee (scale, distributed systems, AI)
+
+</div>
+</div>
+
+The "non-silver-bullets" **did** help enormously&mdash;just not individually by 10x.
+
+<aside class="notes">
+- Largely right: no single 10x breakthrough.
+- But cumulative effect of many improvements (languages, IDEs, open source, internet, cloud) has been massive &mdash; orders of magnitude more productive.
+- Essential complexity remained. Accidental complexity got better. Bottleneck shifted.
+- Once code structure was no longer the main problem &rarr; new bottleneck: process and integration.
+</aside> -->
+<hr>
+<!-- ### Shifting Bottleneck: Code Structure &rarr; Process
+
+<div class="timeline">
+  <div class="era active">
+    <div class="year">1980s</div>
+    <div class="label">Structured &amp; OOP</div>
+    <div class="bottleneck">Code Structure &#10003;</div>
+  </div>
+  <div class="era active">
+    <div class="year">2000s</div>
+    <div class="label">Agile &amp; CI</div>
+    <div class="bottleneck">&larr; Next bottleneck</div>
+  </div>
+  <div class="era">
+    <div class="year">2010s</div>
+    <div class="label">Cloud Native</div>
+    <div class="bottleneck">Deployment &amp; Ops</div>
+  </div>
+  <div class="era">
+    <div class="year">2020s</div>
+    <div class="label">AI Era</div>
+    <div class="bottleneck">Spec &amp; Verification</div>
+  </div>
+</div>
+
+By the late 1990s, developers could write good code individually,
+but struggled to **combine and deliver** it reliably.
+
+Teams spent months in isolation. Integration was a dreaded "phase."
+Problems were discovered late, when they were expensive to fix.
+
+<aside class="notes">
+Here's where our bottleneck shift story continues. By the late 1990s, thanks to OOP, better languages, and better tools, individual developers could write reasonably good code. But combining everyone's work was a nightmare. If you had a team of 20 developers working for 6 months, and they only tried to merge their code at the end — which was common — you'd spend weeks or months just making things work together. This was called "integration hell." The waterfall model made this worse: you'd do all your design upfront, then all your coding, then try to integrate and test. Problems found during integration were incredibly expensive to fix because you'd have to trace them back through months of work. The industry needed a fundamentally different approach to process.
+</aside>
+
+--- -->
+<h2 id="ii-the-agile-revolution">
+  II. The Agile Revolution
+  <a class="anchor" href="#ii-the-agile-revolution">#</a>
+</h2>
+<div class="timeline">
+  <div class="era">
+    <div class="year">1980s</div>
+    <div class="bottleneck">Code Structure</div>
+    <div class="label">OOP, high-level PLs</div>
+  </div>
+  <div class="era active">
+    <div class="year">2000s</div>
+    <div class="bottleneck">Process &amp; Testing</div>
+    <div class="label">agile, automated testing, CI/CD</div>
+  </div>
+  <div class="era">
+    <div class="year">2010s</div>
+    <div class="bottleneck">Deployment &amp; Operation</div>
+    <div class="label">cloud native, microservices/serverless</div>
+  </div>
+  <div class="era">
+    <div class="year">2020s</div>
+    <div class="bottleneck">Specification &amp; Verification</div>
+    <div class="label">AI, ?</div>
+  </div>
+</div>
+<p><a href="https://agilemanifesto.org/"><em>Manifesto for Agile Software Development</em></a>. 2001.</p>
+<hr class="reveal-vslide"/>
+<h2 id="the-agile-manifesto">
+  The Agile Manifesto
+  <a class="anchor" href="#the-agile-manifesto">#</a>
+</h2>
+<p>February 2001: 17 software engineering practitioners met at Snowbird, Utah.
+They represented competing lightweight methodologies
+and found common ground in <strong>four values</strong>:</p>
+<div class="highlight-box">
+<p><strong class="accent">Individuals and interactions</strong> over processes and tools</p>
+<p><strong class="accent">Working software</strong> over comprehensive documentation</p>
+<p><strong class="accent">Customer collaboration</strong> over contract negotiation</p>
+<p><strong class="accent">Responding to change</strong> over following a plan</p>
+<p class="dim">"While there is value in the items on the right, we value the items on the left more."</p>
+</div>
+<aside class="notes">
+- 17 signatories included Kent Beck, Martin Fowler, Robert Martin, etc.
+- They had been developing alternatives to waterfall independently (Extreme Programming, Scrum, etc.) and found common values.
+- Note the wording: "over", not "instead of" &mdash; they're not anti-documentation, they're saying working software matters more.
+- Direct response to heavyweight, documentation-driven processes of the 1990s.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="key-agile-principles">
+  Key Agile Principles
+  <a class="anchor" href="#key-agile-principles">#</a>
+</h2>
+<p>From the <a href="https://agilemanifesto.org/principles.html">twelve principles</a> behind the Manifesto:</p>
+<ul>
+<li><strong>Deliver working software frequently</strong> — weeks rather than months</li>
+<li><strong>Working software</strong> is the primary measure of progress</li>
+<li><strong>Welcome changing requirements</strong>, even late in development</li>
+<li>The best architectures emerge from <strong>self-organizing teams</strong></li>
+<li>At regular intervals, the team <strong>reflects and adjusts</strong></li>
+</ul>
+<br>
+<br>
+<h3 id="impact-on-design-and-architecture">
+  Impact on design and architecture:
+  <a class="anchor" href="#impact-on-design-and-architecture">#</a>
+</h3>
+<p>Design+architecture is no longer a phase completed <em>before</em> coding.
+It becomes a <strong>continuous activity</strong> that evolves with the software.</p>
+<aside class="notes">
+- "Welcome changing requirements" was revolutionary &mdash; waterfall treated requirement changes as failures.
+- "Best architectures emerge from self-organizing teams" &mdash; challenged the ivory-tower architect model.
+- Architecture becomes evolutionary, not prescriptive.
+- Retrospectives &mdash; something your teams hopefully practiced during the project.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="continuous-integration">
+  Continuous Integration
+  <a class="anchor" href="#continuous-integration">#</a>
+</h2>
+<blockquote>
+<p>&ldquo;Continuous Integration is a software development practice where members of a team integrate their work frequently&hellip; Each integration is verified by an automated build (including test) to detect integration errors as quickly as possible.&rdquo;
+— <a href="https://martinfowler.com/articles/continuousIntegration.html"><em>Martin Fowler&rsquo;s blog</em></a>. 2006.</p>
+</blockquote>
+<p><strong>Key practices:</strong></p>
+<ol>
+<li>Automate the build (with tests)</li>
+<li>Keep the build fast</li>
+<li>Every commit triggers a build on an integration machine</li>
+<li>Fix broken builds immediately</li>
+<li>Automate deployment when appropriate</li>
+</ol>
+<aside class="notes">
+- Core insight: "frequency reduces difficulty" &mdash; merging daily means small conflicts; merging monthly means enormous ones.
+- These practices map to what we covered in the CI workshop: Git, CI pipelines, test suites, etc.
+- In 2006, many teams still did manual integration weekly/monthly. This article gave a concrete blueprint.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="impact-on-software-design-and-architecture">
+  Impact on Software Design and Architecture
+  <a class="anchor" href="#impact-on-software-design-and-architecture">#</a>
+</h2>
+<p>Agile + CI enabled a new way of thinking about architecture:</p>
+<div class="two-col">
+<div>
+<p><strong>Before: Big Upfront Design</strong></p>
+<ul>
+<li>Architect designs the system</li>
+<li>Hands off specs to developers</li>
+<li>Architecture is frozen early</li>
+<li>Changes are expensive and resisted</li>
+</ul>
+</div>
+<div>
+<p><strong>After: Evolutionary Architecture</strong></p>
+<ul>
+<li>Architecture emerges from development</li>
+<li>Validated continuously by automated tests</li>
+<li>Small changes, frequently integrated</li>
+<li>Architecture decisions can be revisited</li>
+</ul>
+</div>
+</div>
+<!-- <span class="dim">See also: Ford, Parsons &amp; Kua, [*Building Evolutionary Architectures*](https://www.oreilly.com/library/view/building-evolutionary-architectures/9781492097532/) (2017)</span> -->
+<aside class="notes">
+- Before agile, architecture was like construction: blueprint first, build second, changes are expensive.
+- Agile says software is more like a garden: plant, grow, prune, adapt.
+- "Fitness functions": automated checks that guard architectural properties (e.g., no circular dependencies, response time under threshold). Requires CI to run continuously.
+- Each era builds on the last &mdash; CI makes evolutionary architecture possible.
+</aside>
+<hr>
+<h2 id="iii-cloud-native-architecture">
+  III. Cloud Native Architecture
+  <a class="anchor" href="#iii-cloud-native-architecture">#</a>
+</h2>
+<div class="timeline">
+  <div class="era">
+    <div class="year">1980s</div>
+    <div class="bottleneck">Code Structure</div>
+    <div class="label">OOP, high-level PLs</div>
+  </div>
+  <div class="era">
+    <div class="year">2000s</div>
+    <div class="bottleneck">Process &amp; Testing</div>
+    <div class="label">agile, automated testing, CI/CD</div>
+  </div>
+  <div class="era active">
+    <div class="year">2010s</div>
+    <div class="bottleneck">Deployment &amp; Operation</div>
+    <div class="label">cloud native, microservices/serverless</div>
+  </div>
+  <div class="era">
+    <div class="year">2020s</div>
+    <div class="bottleneck">Specification &amp; Verification</div>
+    <div class="label">AI, ?</div>
+  </div>
+</div>
+<p><a href="https://12factor.net/"><em>The Twelve-Factor App</em></a>. Adam Wiggins. 2011.</p>
+<hr class="reveal-vslide"/>
+<h2 id="moving-to-cloud">
+  Moving to Cloud
+  <a class="anchor" href="#moving-to-cloud">#</a>
+</h2>
+<div class="two-col">
+<div>
+<p><strong>Key milestones:</strong></p>
+<ul>
+<li><strong>2006</strong>: AWS S3 and EC2 launch</li>
+<li><strong>2008</strong>: Google App Engine</li>
+<li><strong>2010</strong>: Microsoft Azure GA</li>
+<li><strong>2013</strong>: Docker — portable containers</li>
+<li><strong>2014</strong>: Kubernetes — container orchestration, open-sourced by Google</li>
+</ul>
+</div>
+<div>
+<p><strong>The fundamental shift:</strong></p>
+<p>Servers went from <strong>&ldquo;pets&rdquo;</strong> to <strong>&ldquo;cattle&rdquo;</strong></p>
+<ul>
+<li>Pets: named, cared for, irreplaceable</li>
+<li>Cattle: numbered, interchangeable, disposable</li>
+<li>No more capacity planning for peak load</li>
+<li>Scale up on demand, scale down to save money</li>
+</ul>
+</div>
+</div>
+<p>This changed not just infrastructure, but <strong>architecture itself</strong>.</p>
+<aside class="notes">
+- AWS EC2 (2006): get a server in minutes instead of weeks, pay by the hour.
+- "Pets vs cattle" captures the mindset shift: don't nurse a sick server, replace it.
+- When servers are disposable and elastic, you can decompose applications differently &mdash; many small services instead of one big reliable server.
+- This is what enabled microservices.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="the-twelve-factor-app-2011">
+  The Twelve-Factor App (2011)
+  <a class="anchor" href="#the-twelve-factor-app-2011">#</a>
+</h2>
+<p><a href="https://12factor.net/">Adam Wiggins</a> distilled 12 principles for cloud-native applications:</p>
+<div class="two-col">
+<div>
+<ol>
+<li><strong>Codebase</strong>: one repo, many deploys</li>
+<li><strong>Dependencies</strong>: explicitly declared</li>
+<li><strong>Config</strong>: stored in the environment</li>
+<li><strong>Backing services</strong>: treated as attached resources</li>
+<li><strong>Build, release, run</strong>: strictly separated</li>
+<li><strong>Processes</strong>: stateless and share-nothing</li>
+</ol>
+</div>
+<div>
+<ol start="7">
+<li><strong>Port binding</strong>: self-contained services</li>
+<li><strong>Concurrency</strong>: scale via processes</li>
+<li><strong>Disposability</strong>: fast startup, graceful shutdown</li>
+<li><strong>Dev/prod parity</strong>: keep environments similar</li>
+<li><strong>Logs</strong>: treat as event streams</li>
+<li><strong>Admin processes</strong>: run as one-off tasks</li>
+</ol>
+</div>
+</div>
+<aside class="notes">
+- Became the de facto checklist for cloud-native apps.
+- Each factor addresses a specific pain of cloud deployment.
+- Key ones: stateless processes (horizontal scaling), config in environment (same code in dev/staging/prod), disposability (auto-scaling + zero-downtime deploys), dev/prod parity ("works on my machine" prevention).
+- Maps to NFRs from this course: scalability, portability, reliability.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="microservices">
+  Microservices
+  <a class="anchor" href="#microservices">#</a>
+</h2>
+<p><a href="https://martinfowler.com/articles/microservices.html"><em>Microservices</em></a>. Martin Fowler, and James Lewis. 2014.</p>
+<p>The article that <strong>named and defined</strong> the architectural style:</p>
+<div class="two-col">
+<div>
+<h3>Monolith</h3>
+<div style="background: #e8e8e8; border-radius: 8px; padding: 1.5em; text-align: center; font-size: 0.8em;">
+<div style="background: #1a3a5c; color: white; padding: 0.5em; margin: 0.3em; border-radius: 4px;">UI</div>
+<div style="background: #1a3a5c; color: white; padding: 0.5em; margin: 0.3em; border-radius: 4px;">Business Logic</div>
+<div style="background: #1a3a5c; color: white; padding: 0.5em; margin: 0.3em; border-radius: 4px;">Data Access</div>
+<div style="background: #c4820e; color: white; padding: 0.5em; margin: 0.3em; border-radius: 4px;">Single Database</div>
+<div style="margin-top: 0.5em; color: #666;">One deployable unit</div>
+</div>
+</div>
+<div>
+<h3>Microservices</h3>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5em; font-size: 0.8em;">
+<div style="background: #e8f0fe; border-radius: 8px; padding: 0.8em; text-align: center;">
+<div style="background: #1a3a5c; color: white; padding: 0.3em; border-radius: 4px; margin-bottom: 0.3em;">Users</div>
+<div style="background: #c4820e; color: white; padding: 0.3em; border-radius: 4px; font-size: 0.8em;">DB</div>
+</div>
+<div style="background: #e8f0fe; border-radius: 8px; padding: 0.8em; text-align: center;">
+<div style="background: #1a3a5c; color: white; padding: 0.3em; border-radius: 4px; margin-bottom: 0.3em;">Orders</div>
+<div style="background: #c4820e; color: white; padding: 0.3em; border-radius: 4px; font-size: 0.8em;">DB</div>
+</div>
+<div style="background: #e8f0fe; border-radius: 8px; padding: 0.8em; text-align: center;">
+<div style="background: #1a3a5c; color: white; padding: 0.3em; border-radius: 4px; margin-bottom: 0.3em;">Payments</div>
+<div style="background: #c4820e; color: white; padding: 0.3em; border-radius: 4px; font-size: 0.8em;">DB</div>
+</div>
+</div>
+<div style="text-align: center; font-size: 0.8em; color: #666; margin-top: 0.5em;">Independent services, own data, own deployment</div>
+</div>
+</div>
+<p>Organized around <strong>business capabilities</strong>, not technical layers.
+Each service communicates through simple protocols (e.g., HTTP/REST).</p>
+<aside class="notes">
+- Extends the server-client style we studied this term, taken to its logical extreme.
+- Each service owns its data, deployment, and business capability.
+- "Design for failure" &mdash; network calls will fail, services will go down; architecture must handle this.
+- Only makes economic sense with cloud &mdash; spinning up new services must be cheap and fast.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="the-stack">
+  The Stack
+  <a class="anchor" href="#the-stack">#</a>
+</h2>
+<p>Each breakthrough built on the previous ones:</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Year</th>
+          <th style="text-align: left">Innovation</th>
+          <th style="text-align: left">Enabled</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">2006</td>
+          <td style="text-align: left"><strong>CI/CD</strong></td>
+          <td style="text-align: left">Frequent builds, tests, releases</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">2006</td>
+          <td style="text-align: left"><strong>AWS &amp; Other Clouds</strong></td>
+          <td style="text-align: left">Elastic infrastructure, on-demand scaling</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">2011</td>
+          <td style="text-align: left"><strong>12 Factor</strong></td>
+          <td style="text-align: left">Cloud + CI/CD, Cloud-native design principles</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">2013</td>
+          <td style="text-align: left"><strong>Docker</strong></td>
+          <td style="text-align: left">&ldquo;Build once, run anywhere&rdquo;</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">2014</td>
+          <td style="text-align: left"><strong>Kubernetes</strong></td>
+          <td style="text-align: left">Container orchestration at scale</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">2014</td>
+          <td style="text-align: left"><strong>Microservices</strong></td>
+          <td style="text-align: left">Independent service deployment</td>
+      </tr>
+  </tbody>
+</table>
+<aside class="notes">
+- Can't do microservices without CI/CD; can't do CI/CD without cloud. Each layer depends on the one below.
+- Docker made packaging portable. Kubernetes solved orchestrating containers at scale.
+- Accelerate (2018) brought data to DevOps: surveyed 30k+ professionals over 4 years, proved these practices cause better organizational performance.
+- DORA metrics (deployment frequency, lead time, time to restore, change failure rate) are now industry standard.
+</aside>
+<hr>
+<h2 id="iv-future-of-software-engineering">
+  IV. Future of Software Engineering
+  <a class="anchor" href="#iv-future-of-software-engineering">#</a>
+</h2>
+<div class="timeline">
+  <div class="era">
+    <div class="year">1980s</div>
+    <div class="bottleneck">Code Structure</div>
+    <div class="label">OOP, high-level PLs</div>
+  </div>
+  <div class="era">
+    <div class="year">2000s</div>
+    <div class="bottleneck">Process &amp; Testing</div>
+    <div class="label">agile, automated testing, CI/CD</div>
+  </div>
+  <div class="era">
+    <div class="year">2010s</div>
+    <div class="bottleneck">Deployment &amp; Operation</div>
+    <div class="label">cloud native, microservices/serverless</div>
+  </div>
+  <div class="era active">
+    <div class="year">2020s</div>
+    <div class="bottleneck">Specification &amp; Verification</div>
+    <div class="label">AI, ?</div>
+  </div>
+</div>
+<p><a href="https://www.thoughtworks.com/content/dam/thoughtworks/documents/report/tw_future%20_of_software_development_retreat_%20key_takeaways.pdf"><em>The Future of Software Engineering</em></a>. ThoughtWorks. 2026.</p>
+<hr class="reveal-vslide"/>
+<h2 id="ai-for-se">
+  AI for SE
+  <a class="anchor" href="#ai-for-se">#</a>
+</h2>
+<p>AI for software development tasks has gone from research to daily practice:</p>
+<ul>
+<li><strong>Copilot-style assistants</strong> auto-complete code as you type</li>
+<li><strong>AI agents</strong> can implement features, fix bugs, write tests</li>
+</ul>
+<p>The question is no longer <em>&ldquo;Can AI write code?&rdquo;</em></p>
+<p>The question is: <strong>What happens to engineering discipline?</strong></p>
+<aside class="notes">
+- You've all used AI tools this term &mdash; Copilot, ChatGPT, Claude, etc.
+- If AI writes code faster and cheaper, does engineering discipline become obsolete, or more important?
+- The retreat's answer connects directly back to Brooks.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="the-rigor-has-to-go-somewhere">
+  The Rigor Has to Go Somewhere
+  <a class="anchor" href="#the-rigor-has-to-go-somewhere">#</a>
+</h2>
+<blockquote>
+<p>&ldquo;If we stop caring about the code, our rigor has to move somewhere else.&rdquo;</p>
+</blockquote>
+<div class="highlight-box">
+<p>If coding is cheap, rigor moves to:</p>
+<ul>
+<li><strong>Specification</strong>: precisely defining what should be built</li>
+<li><strong>Verification</strong>: ensuring it&rsquo;s correct, secure, and meets quality standards</li>
+<li><strong>Governance</strong>: accountability, compliance, risk management</li>
+</ul>
+</div>
+<p>This is Brooks&rsquo; <strong>essential complexity</strong> resurfacing:</p>
+<p>AI handles the accidental complexity of <em>writing</em> code.
+But the essential complexity of <em>specifying what to build</em> remains.</p>
+<aside class="notes">
+- Engineering discipline doesn't disappear &mdash; it moves to specification, verification, governance.
+- This is Brooks' essential complexity, resurfacing 40 years later.
+- AI handles accidental complexity (translating spec to code). Essential complexity (what to build, edge cases, trade-offs) remains a human problem.
+- Requirements analysis, architectural reasoning, design trade-offs &mdash; these matter MORE now.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="supervisory-engineering">
+  Supervisory Engineering
+  <a class="anchor" href="#supervisory-engineering">#</a>
+</h2>
+<p>A new kind of engineering work is emerging as a &ldquo;middle loop&rdquo;
+sitting between the inner loop of writing code (automated by AI) and the outer loop of CI/CD (automated once configured):</p>
+<ul>
+<li>Directing AI agents toward the right goals</li>
+<li>Evaluating and validating agent output</li>
+<li>Calibrating trust (when to accept, when to verify)</li>
+<li>Encoding standards as constraints</li>
+<li>Defining safe operating boundaries</li>
+</ul>
+<!-- 
+**How it maps to this course:**
+
+- Requirements &rarr; agent prompts / specifications
+- Architectural styles &rarr; system constraints for agents
+- Design patterns &rarr; solution templates agents can follow
+- Testing &rarr; verification of agent output
+- NFRs &rarr; automated checks on agent work -->
+<aside class="notes">
+- Sits between writing code and release management.
+- The right column maps directly to what we studied this term.
+- The vocabulary of software architecture becomes the language of human-AI collaboration.
+</aside>
+<hr class="reveal-vslide"/>
+<h2 id="whats-changing-in-se">
+  What&rsquo;s Changing in SE?
+  <a class="anchor" href="#whats-changing-in-se">#</a>
+</h2>
+<p><a href="https://www.thoughtworks.com/insights/articles/reflections-future-software-engineering-retreat">Rachel Laycock&rsquo;s summary</a> organizes the retreat&rsquo;s takeaways into three dimensions:</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2em; font-size: 0.75em;">
+<div>
+<h3 style="color: #c4820e;">People</h3>
+<ul>
+<li>AI tools <strong>increase cognitive load</strong>, not reduce it — &ldquo;velocity without understanding is not sustainable&rdquo;</li>
+<li>Engineering role shifts toward <strong>supervisory work</strong>: agent orchestration &amp; governance</li>
+<li><strong>Decision fatigue</strong> is a real concern</li>
+</ul>
+</div>
+<div>
+<h3 style="color: #1a3a5c;">Process</h3>
+<ul>
+<li><strong>Tier software by criticality</strong> — focus human review where it matters most</li>
+<li>Strong <strong>CI/CD guardrails</strong> become even more important</li>
+<li>&ldquo;<strong>Agent topologies</strong>&rdquo;: how agents fit into team structures and workflows</li>
+</ul>
+</div>
+<div>
+<h3 style="color: #c0392b;">Technology</h3>
+<ul>
+<li><strong>Safe, constrained languages</strong> may be better suited for AI-generated code</li>
+<li>Shift toward <strong>verification</strong> (formal methods, property-based testing) over inspecting code</li>
+<li><strong>Self-healing systems</strong> informed by incident history</li>
+</ul>
+</div>
+</div>
+<aside class="notes">
+- People: AI increases cognitive load paradoxically. More output, but more fatigue. Engineers shift from writing code to orchestrating and verifying agents.
+- Process: Not all code needs the same rigor. Tier by risk, focus human review on critical paths. CI/CD pipelines need strong guardrails (functional + cross-functional testing). "Agent topologies" = how agents fit into team structures (analogous to "team topologies").
+- Technology: Terse, type-safe languages constrain AI output better. Formal methods / property-based testing focus on behavior, not code. Self-healing systems use knowledge graphs of past incidents. Source code may eventually "disappear from view."
+</aside>
+<hr>
+<h2 id="summary">
+  Summary
+  <a class="anchor" href="#summary">#</a>
+</h2>
+<div class="highlight-box" style="text-align: center;">
+<p>40 years later, Brooks&rsquo; insight holds:</p>
+<p><strong>There is no silver bullet.</strong></p>
+<!-- Essential complexity &mdash; concepts, relationships, constraints &mdash;
+still requires human judgment.
+
+Each era solves accidental complexity and reveals new essential challenges. -->
+</div>
+<br>
+<div class="timeline">
+  <div class="era">
+    <div class="year">1980s</div>
+    <div class="bottleneck">Code Structure</div>
+    <div class="label">OOP, high-level PLs</div>
+  </div>
+  <div class="era">
+    <div class="year">2000s</div>
+    <div class="bottleneck">Process &amp; Testing</div>
+    <div class="label">agile, automated testing, CI/CD</div>
+  </div>
+  <div class="era">
+    <div class="year">2010s</div>
+    <div class="bottleneck">Deployment &amp; Operation</div>
+    <div class="label">cloud native, microservices/serverless</div>
+  </div>
+  <div class="era">
+    <div class="year">2020s</div>
+    <div class="bottleneck">Specification &amp; Verification</div>
+    <div class="label">AI, ?</div>
+  </div>
+</div>
+<aside class="notes">
+- Full circle to Brooks: no single technology eliminates essential complexity.
+- OOP, Agile, Cloud, AI &mdash; each valuable, none a silver bullet.
+- The bottleneck keeps moving, but the fundamentals endure: requirements, architecture, design patterns, trade-offs.
+- Be the engineer who understands the "why," not just the "how." Tools change; judgment is timeless.
+- Good luck with final presentations and your careers.
+</aside>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    (function() {
+      
+
+      var VSLIDE = '___REVEAL_VSLIDE_MARKER___';
+      var container = document.getElementById('slides-raw');
+      var rawHTML = container.innerHTML;
+      rawHTML = rawHTML.replace(/<hr[^>]*\breveal-vslide\b[^>]*\/?>/gi, VSLIDE);
+      var horizontalParts = rawHTML.split(/<hr\s*\/?>/gi);
+      container.innerHTML = '';
+
+      function sectionClassFromContent(rootEl) {
+        var firstChild = rootEl.querySelector('h1, h2, h3');
+        if (firstChild) {
+          var cls = firstChild.getAttribute('data-class');
+          if (cls) return cls;
+        }
+        return '';
+      }
+
+      function appendSlideInner(section, html) {
+        var inner = document.createElement('div');
+        inner.className = 'slide-inner';
+        inner.innerHTML = html.trim();
+        section.appendChild(inner);
+        return inner;
+      }
+
+      horizontalParts.forEach(function(hPart) {
+        var trimmed = hPart.trim();
+        if (!trimmed) return;
+
+        var verticalParts = trimmed.split(VSLIDE).map(function(s) { return s.trim(); }).filter(Boolean);
+
+        if (verticalParts.length === 1) {
+          var section = document.createElement('section');
+          var inner = appendSlideInner(section, verticalParts[0]);
+          var cls = sectionClassFromContent(inner);
+          if (cls) section.className = cls;
+          container.appendChild(section);
+          return;
+        }
+
+        var outer = document.createElement('section');
+        verticalParts.forEach(function(vHtml, i) {
+          var sub = document.createElement('section');
+          var inner = appendSlideInner(sub, vHtml);
+          if (i === 0) {
+            var cls = sectionClassFromContent(inner);
+            if (cls) outer.className = cls;
+          }
+          outer.appendChild(sub);
+        });
+        container.appendChild(outer);
+      });
+
+      Reveal.initialize({
+        hash: true,
+        slideNumber: 'c/t',
+        showSlideNumber: 'all',
+        transition: 'slide',
+        transitionSpeed: 'default',
+        width: 1280,
+        height: 720,
+        margin: 0.08,
+        center: true,
+        plugins: [RevealNotes]
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  CribCrew
+  #
+
+By CribCrew: Taha Zaryab, Ahmed Ahmed, Johnson Duong, Sumanth Kumar, Akam Dhillon, Sai Prakash Kumar
+CribCrew is an Android app that helps roommates manage the three biggest sources of household friction in one place: chores, shopping, and shared expenses.
+
+  What Problem Does It Solve?
+  #
+
+Living with roommates usually means the same recurring issues:
+
+chores are forgotten or feel unfair
+groceries run out or get bought twice
+shared expenses are awkward to track and settle
+
+CribCrew gives a household one shared mobile space to coordinate these responsibilities without relying on group chats, sticky notes, or verbal reminders.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/project-showcase/cribcrew_7/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="CribCrew">
+  <meta property="og:description" content="CribCrew # By CribCrew: Taha Zaryab, Ahmed Ahmed, Johnson Duong, Sumanth Kumar, Akam Dhillon, Sai Prakash Kumar
+CribCrew is an Android app that helps roommates manage the three biggest sources of household friction in one place: chores, shopping, and shared expenses.
+What Problem Does It Solve? # Living with roommates usually means the same recurring issues:
+chores are forgotten or feel unfair groceries run out or get bought twice shared expenses are awkward to track and settle CribCrew gives a household one shared mobile space to coordinate these responsibilities without relying on group chats, sticky notes, or verbal reminders.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>CribCrew | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/project-showcase/cribcrew_7/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="active">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>CribCrew</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-problem-does-it-solve">What Problem Does It Solve?</a></li>
+    <li><a href="#key-features">Key Features</a></li>
+    <li><a href="#why-it-stands-out">Why It Stands Out</a></li>
+    <li><a href="#screenshots">Screenshots</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="cribcrew">
+  CribCrew
+  <a class="anchor" href="#cribcrew">#</a>
+</h1>
+<p>By <strong>CribCrew</strong>: Taha Zaryab, Ahmed Ahmed, Johnson Duong, Sumanth Kumar, Akam Dhillon, Sai Prakash Kumar</p>
+<p>CribCrew is an Android app that helps roommates manage the three biggest sources of household friction in one place: chores, shopping, and shared expenses.</p>
+<h2 id="what-problem-does-it-solve">
+  What Problem Does It Solve?
+  <a class="anchor" href="#what-problem-does-it-solve">#</a>
+</h2>
+<p>Living with roommates usually means the same recurring issues:</p>
+<ul>
+<li>chores are forgotten or feel unfair</li>
+<li>groceries run out or get bought twice</li>
+<li>shared expenses are awkward to track and settle</li>
+</ul>
+<p>CribCrew gives a household one shared mobile space to coordinate these responsibilities without relying on group chats, sticky notes, or verbal reminders.</p>
+<h2 id="key-features">
+  Key Features
+  <a class="anchor" href="#key-features">#</a>
+</h2>
+<h3 id="1-shared-household-setup">
+  1. Shared Household Setup
+  <a class="anchor" href="#1-shared-household-setup">#</a>
+</h3>
+<ul>
+<li>Users can sign in, create a crib, or join an existing crib using an invite code.</li>
+<li>Each crib has its own members and its own shared data.</li>
+<li>Members can view the household roster, copy invite codes, update their profile name, and leave the crib when needed.</li>
+</ul>
+<h3 id="2-chore-coordination">
+  2. Chore Coordination
+  <a class="anchor" href="#2-chore-coordination">#</a>
+</h3>
+<ul>
+<li>Create and manage household chores with due dates, descriptions, and rotation.</li>
+<li>Track completion history so everyone can see what has been done and by whom.</li>
+<li>Receive chore reminders and household completion updates through local notifications.</li>
+<li>Encourage follow-through through lightweight chore points rather than competitive leaderboards.</li>
+</ul>
+<h3 id="3-shared-shopping-list">
+  3. Shared Shopping List
+  <a class="anchor" href="#3-shared-shopping-list">#</a>
+</h3>
+<ul>
+<li>Add, edit, assign, and complete shopping items in a shared list.</li>
+<li>Support urgency levels, notes, quantity units, and custom units.</li>
+<li>Show who added or purchased each item.</li>
+<li>Notify users when the shared shopping list changes.</li>
+</ul>
+<h3 id="4-shared-expense-tracking">
+  4. Shared Expense Tracking
+  <a class="anchor" href="#4-shared-expense-tracking">#</a>
+</h3>
+<ul>
+<li>Add shared expenses and split them across roommates.</li>
+<li>Track balances and settlement-related actions.</li>
+<li>Keep household costs visible in the same app as chores and shopping.</li>
+</ul>
+<h3 id="5-household-settings-and-control">
+  5. Household Settings and Control
+  <a class="anchor" href="#5-household-settings-and-control">#</a>
+</h3>
+<ul>
+<li>View crib members and share the household invite code.</li>
+<li>Configure notification preferences for chores, shopping, and expenses.</li>
+<li>Update your display name and leave the crib when needed.</li>
+</ul>
+<h2 id="why-it-stands-out">
+  Why It Stands Out
+  <a class="anchor" href="#why-it-stands-out">#</a>
+</h2>
+<p>CribCrew is designed around a practical, everyday student problem rather than a novelty use case. Instead of solving just one part of roommate life, it combines household setup, chores, shopping, and expenses into one connected workflow. The app is built around a real shared-household model, so users are not just managing personal lists: they are coordinating with actual crib members through shared household state.</p>
+<p>We also made deliberate design choices to keep the app useful without making it socially stressful. For example, we avoided competitive leaderboards and instead used shared visibility, reminders, and points-based contribution tracking to support accountability in a lighter way.</p>
+<h2 id="screenshots">
+  Screenshots
+  <a class="anchor" href="#screenshots">#</a>
+</h2>
+<h3 id="household-onboarding">
+  Household Onboarding
+  <a class="anchor" href="#household-onboarding">#</a>
+</h3>
+<img src="onboarding.png" alt="Create or join crib" width="250" />
+<p>Users can sign in and either create a new crib or join one with an invite code.</p>
+<h3 id="shopping-list">
+  Shopping List
+  <a class="anchor" href="#shopping-list">#</a>
+</h3>
+<img src="shopping.png" alt="Shared shopping list" width="250" />
+<p>Shopping items support assignment, urgency, notes, quantity units, and purchased-state tracking.</p>
+<h3 id="chores">
+  Chores
+  <a class="anchor" href="#chores">#</a>
+</h3>
+<img src="chores.png" alt="Chores screen" width="250" />
+<p>Chores support rotation, history, reminders, and contribution tracking.</p>
+<h3 id="expenses">
+  Expenses
+  <a class="anchor" href="#expenses">#</a>
+</h3>
+<img src="expenses.png" alt="Expenses screen" width="250" />
+<p>Shared expenses can be logged and tracked within the household context.</p>
+<h3 id="settings-household-management">
+  Settings: Household Management
+  <a class="anchor" href="#settings-household-management">#</a>
+</h3>
+<img src="settings-1.png" alt="Settings household management" width="250" />
+<p>The settings page shows crib members, invite-code sharing, and profile management in one place.</p>
+<h3 id="settings-notifications-and-chore-preferences">
+  Settings: Notifications and Chore Preferences
+  <a class="anchor" href="#settings-notifications-and-chore-preferences">#</a>
+</h3>
+<img src="settings-2.png" alt="Settings notifications and chore preferences" width="250" />
+<p>Users can control which alerts they receive and enable smart chore rotation preferences.</p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-problem-does-it-solve">What Problem Does It Solve?</a></li>
+    <li><a href="#key-features">Key Features</a></li>
+    <li><a href="#why-it-stands-out">Why It Stands Out</a></li>
+    <li><a href="#screenshots">Screenshots</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

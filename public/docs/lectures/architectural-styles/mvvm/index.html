@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  MVVM
+  #
+
+MVVM (Model–View–ViewModel) is a presentation-oriented architectural style commonly used in modern UI applications (including Android).
+The primary goal is to separate the UI logic (which usually needs to be real-time interactive), UI state, and business logic.
+
+  Topology
+  #
+
+Example package/class diagram:
+
+
+Components
+
+View: renders UI; listens to user events; reacts to UI state changes.
+ViewModel: holds UI state; redirects user events to business logic; fills data into UI state.
+Model: business logic, network calls, data access, etc.
+
+
+Connector:
+
+control flows from View to ViewModel to Model;
+data flows backwards.
+
+
+
+
+  Pros and cons
+  #
+
+
+Pros
+
+Maintainability: UI logic and business logic are easier to maintain separately.
+Separation of concerns: UI logic and business logic do not mix together; UI elements can have different (usually shorter) lifetimes than the ViewModel and Model classes.
+Reusability: one ViewModel can be shared by multiple Views when needed.
+Testability: ViewModel and Model can be easily unit-tested without rendering UI.
+
+
+Cons
+
+Overkill for simple state: the extra abstraction may slow down simple projects.
+Debugging: reactive flows and state propagation can be harder to trace without good tooling.
+
+
+
+
+  Variants
+  #
+
+MVC and MVP are older versions of MVVM that aim for similar goals (separation of concerns) but differ in where UI logic/state lives and how tightly the &ldquo;middle&rdquo; component is coupled to the view.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/lectures/architectural-styles/mvvm/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="MVVM (MVC, MVP)">
+  <meta property="og:description" content="MVVM # MVVM (Model–View–ViewModel) is a presentation-oriented architectural style commonly used in modern UI applications (including Android). The primary goal is to separate the UI logic (which usually needs to be real-time interactive), UI state, and business logic.
+Topology # Example package/class diagram:
+Components View: renders UI; listens to user events; reacts to UI state changes. ViewModel: holds UI state; redirects user events to business logic; fills data into UI state. Model: business logic, network calls, data access, etc. Connector: control flows from View to ViewModel to Model; data flows backwards. Pros and cons # Pros Maintainability: UI logic and business logic are easier to maintain separately. Separation of concerns: UI logic and business logic do not mix together; UI elements can have different (usually shorter) lifetimes than the ViewModel and Model classes. Reusability: one ViewModel can be shared by multiple Views when needed. Testability: ViewModel and Model can be easily unit-tested without rendering UI. Cons Overkill for simple state: the extra abstraction may slow down simple projects. Debugging: reactive flows and state propagation can be harder to trace without good tooling. Variants # MVC and MVP are older versions of MVVM that aim for similar goals (separation of concerns) but differ in where UI logic/state lives and how tightly the “middle” component is coupled to the view.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>MVVM (MVC, MVP) | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/lectures/architectural-styles/mvvm/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="active">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>MVVM (MVC, MVP)</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#topology">Topology</a></li>
+    <li><a href="#pros-and-cons">Pros and cons</a></li>
+    <li><a href="#variants">Variants</a></li>
+    <li><a href="#real-world-examples">Real-world examples</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="mvvm">
+  MVVM
+  <a class="anchor" href="#mvvm">#</a>
+</h1>
+<p>MVVM (Model–View–ViewModel) is a presentation-oriented architectural style commonly used in modern UI applications (including Android).
+The primary goal is to separate the UI logic (which usually needs to be real-time interactive), UI state, and business logic.</p>
+<h2 id="topology">
+  Topology
+  <a class="anchor" href="#topology">#</a>
+</h2>
+<p>Example package/class diagram:</p>
+<p><img src="topology-mvvm-demo.png" alt="MVVM topology example" /></p>
+<ul>
+<li>Components
+<ul>
+<li><strong>View</strong>: renders UI; listens to user events; reacts to UI state changes.</li>
+<li><strong>ViewModel</strong>: holds UI state; redirects user events to business logic; fills data into UI state.</li>
+<li><strong>Model</strong>: business logic, network calls, data access, etc.</li>
+</ul>
+</li>
+<li>Connector:
+<ul>
+<li>control flows from View to ViewModel to Model;</li>
+<li>data flows backwards.</li>
+</ul>
+</li>
+</ul>
+<h2 id="pros-and-cons">
+  Pros and cons
+  <a class="anchor" href="#pros-and-cons">#</a>
+</h2>
+<ul>
+<li>Pros
+<ul>
+<li>Maintainability: UI logic and business logic are easier to maintain separately.</li>
+<li>Separation of concerns: UI logic and business logic do not mix together; UI elements can have different (usually shorter) lifetimes than the ViewModel and Model classes.</li>
+<li>Reusability: one ViewModel can be shared by multiple Views when needed.</li>
+<li>Testability: ViewModel and Model can be easily unit-tested without rendering UI.</li>
+</ul>
+</li>
+<li>Cons
+<ul>
+<li>Overkill for simple state: the extra abstraction may slow down simple projects.</li>
+<li>Debugging: reactive flows and state propagation can be harder to trace without good tooling.</li>
+</ul>
+</li>
+</ul>
+<h2 id="variants">
+  Variants
+  <a class="anchor" href="#variants">#</a>
+</h2>
+<p>MVC and MVP are older versions of MVVM that aim for similar goals (separation of concerns) but differ in where UI logic/state lives and how tightly the &ldquo;middle&rdquo; component is coupled to the view.</p>
+<h3 id="mvc-modelviewcontroller">
+  MVC (Model–View–Controller)
+  <a class="anchor" href="#mvc-modelviewcontroller">#</a>
+</h3>
+<p>In practice, &ldquo;Controller&rdquo; often becomes an overloaded component (inputs + state update + business logic) and can become tightly coupled to the View.</p>
+<p><img src="variant-mvc.png" alt="MVC topology (simplified)" /></p>
+<h3 id="mvp-modelviewpresenter">
+  MVP (Model–View–Presenter)
+  <a class="anchor" href="#mvp-modelviewpresenter">#</a>
+</h3>
+<p>Presenter is an explicit adaptor between view and model. A typical distinction from MVVM is that the presenter often holds a reference to the view (via an interface) and pushes updates to it.</p>
+<p><img src="variant-mvp.png" alt="MVP topology (simplified)" /></p>
+<p>In MVVM, the ViewModel is typically designed not to depend on the concrete View, so that View and ViewModel can have different lifecycles and the View can be recreated freely.</p>
+<h2 id="real-world-examples">
+  Real-world examples
+  <a class="anchor" href="#real-world-examples">#</a>
+</h2>
+<h3 id="android-apps-viewmodel-as-state-holder-mvvm-style">
+  Android apps: ViewModel as state holder (MVVM-style)
+  <a class="anchor" href="#android-apps-viewmodel-as-state-holder-mvvm-style">#</a>
+</h3>
+<p>In Android apps, the view is usually an Activity/Fragment/Compose UI, and the viewmodel is a lifecycle-aware state holder. The common connector is a unidirectional flow of state from viewmodel to UI (e.g., <code>StateFlow</code>/<code>LiveData</code>), with user events flowing back as method calls or event streams. This is a practical adaptation of MVVM to Android’s lifecycle constraints (configuration changes, background/foreground transitions).</p>
+<p>Further reading:</p>
+<ul>
+<li><a href="https://developer.android.com/topic/architecture">Android: Guide to app architecture</a></li>
+<li><a href="https://developer.android.com/topic/libraries/architecture/viewmodel">Android docs: ViewModel</a></li>
+<li><a href="https://github.com/android/nowinandroid/blob/main/docs/ArchitectureLearningJourney.md">Now in Android: Architecture Learning Journey</a></li>
+</ul>
+<h3 id="android-architecture-samples-includes-mvp-variants">
+  Android Architecture Samples (includes MVP variants)
+  <a class="anchor" href="#android-architecture-samples-includes-mvp-variants">#</a>
+</h3>
+<p>This repo is useful for comparing how connectors change across variants. For example, in an MVP setup, the presenter typically calls view methods through a view interface, while in MVVM the UI usually observes state and reacts to it. Those choices affect lifecycle handling, test strategy, and how UI state is represented.</p>
+<p>Further reading: <a href="https://github.com/android/architecture-samples">Android Architecture Samples</a></p>
+<h3 id="rails-mvc-in-web-applications">
+  Rails (MVC in web applications)
+  <a class="anchor" href="#rails-mvc-in-web-applications">#</a>
+</h3>
+<p>Rails is a well-known example of MVC in the web domain. Controllers handle HTTP requests (connector: request/response), models encapsulate domain/data logic (often via an ORM), and views/templates render HTML. Web frameworks adapt the classic topology with routing, middleware, and conventions to keep controller logic manageable.</p>
+<p>Further reading: <a href="https://guides.rubyonrails.org/action_controller_overview.html">Rails Guides: Action Controller Overview</a></p>
+<h3 id="django-mtv-a-close-cousin-of-mvc">
+  Django (MTV: a close cousin of MVC)
+  <a class="anchor" href="#django-mtv-a-close-cousin-of-mvc">#</a>
+</h3>
+<p>Django describes its architecture as MTV (Model–Template–View). It maps closely to MVC with different naming conventions: the “view” is a request handler (similar to a controller), and the template is the presentation layer. This is a reminder that real ecosystems often rename and bend the classic patterns while keeping the separation-of-concerns idea.</p>
+<p>Further reading: <a href="https://docs.djangoproject.com/en/stable/faq/general/#django-appears-to-be-a-mvc-framework-but-you-call-the-controller-the-view-and-the-view-the-template-how-come-you-don-t-use-the-standard-names">Django FAQ: MVC vs MTV naming</a></p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#topology">Topology</a></li>
+    <li><a href="#pros-and-cons">Pros and cons</a></li>
+    <li><a href="#variants">Variants</a></li>
+    <li><a href="#real-world-examples">Real-world examples</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

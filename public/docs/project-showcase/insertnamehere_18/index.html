@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  🎓 Graphical Time Planner — UWaterloo Course Scheduler
+  #
+
+By InsertNameHere: Wahab Khan, Jialun Li, Donghao Zhao, Julian Kwan, Daniel Yim, Wong Cheuk Him Ariel
+
+
+  The Problem We Solved
+  #
+
+Every UWaterloo student knows the dread of course selection season: juggling prerequisites, time conflicts, graduation requirements, and QUEST&rsquo;s clunky interface — all at once. Existing tools are either too rigid or too manual.
+Graphical Time Planner is a full-stack Android app that replaces that chaos with one intelligent, visual, AI-powered system — built from scratch over 12 weeks.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/project-showcase/insertnamehere_18/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="Graphical Time Planner">
+  <meta property="og:description" content="🎓 Graphical Time Planner — UWaterloo Course Scheduler # By InsertNameHere: Wahab Khan, Jialun Li, Donghao Zhao, Julian Kwan, Daniel Yim, Wong Cheuk Him Ariel
+The Problem We Solved # Every UWaterloo student knows the dread of course selection season: juggling prerequisites, time conflicts, graduation requirements, and QUEST’s clunky interface — all at once. Existing tools are either too rigid or too manual.
+Graphical Time Planner is a full-stack Android app that replaces that chaos with one intelligent, visual, AI-powered system — built from scratch over 12 weeks.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>Graphical Time Planner | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/project-showcase/insertnamehere_18/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="active">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>Graphical Time Planner</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-problem-we-solved">The Problem We Solved</a></li>
+    <li><a href="#-key-features">✨ Key Features</a></li>
+    <li><a href="#-app-demo--user-scenarios">🎬 App Demo &amp; User Scenarios</a></li>
+    <li><a href="#-architecture">🏗️ Architecture</a></li>
+    <li><a href="#-by-the-numbers">📊 By the Numbers</a></li>
+    <li><a href="#-why-vote-for-us">💡 Why Vote For Us?</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="-graphical-time-planner--uwaterloo-course-scheduler">
+  🎓 Graphical Time Planner — UWaterloo Course Scheduler
+  <a class="anchor" href="#-graphical-time-planner--uwaterloo-course-scheduler">#</a>
+</h1>
+<p>By <strong>InsertNameHere</strong>: Wahab Khan, Jialun Li, Donghao Zhao, Julian Kwan, Daniel Yim, Wong Cheuk Him Ariel</p>
+<hr>
+<h2 id="the-problem-we-solved">
+  The Problem We Solved
+  <a class="anchor" href="#the-problem-we-solved">#</a>
+</h2>
+<p>Every UWaterloo student knows the dread of course selection season: juggling prerequisites, time conflicts, graduation requirements, and QUEST&rsquo;s clunky interface — all at once. Existing tools are either too rigid or too manual.</p>
+<p><strong>Graphical Time Planner</strong> is a full-stack Android app that replaces that chaos with one intelligent, visual, AI-powered system — built from scratch over 12 weeks.</p>
+<hr>
+<h2 id="-key-features">
+  ✨ Key Features
+  <a class="anchor" href="#-key-features">#</a>
+</h2>
+<h3 id="-visual-timetable">
+  📅 Visual Timetable
+  <a class="anchor" href="#-visual-timetable">#</a>
+</h3>
+<p>An interactive, color-coded weekly grid that shows your schedule at a glance. The app supports <strong>multiple named timetables per term</strong> so you can compare options side by side. Automatic conflict detection warns you the moment two courses overlap. When you&rsquo;re happy with your schedule, export it as a <strong>PNG image</strong> to share with friends or advisors.</p>
+<h3 id="-ai-powered-schedule-generator">
+  🤖 AI-Powered Schedule Generator
+  <a class="anchor" href="#-ai-powered-schedule-generator">#</a>
+</h3>
+<p>Build a wishlist of courses you want to take, then let the generator do the work. A <strong>genetic algorithm</strong> explores the space of valid schedule permutations and surfaces the best ones based on your personal preferences:</p>
+<ul>
+<li>☀️ Avoid early morning classes</li>
+<li>⏱️ Minimize gaps between lectures</li>
+<li>📆 Cluster classes onto fewer days</li>
+<li>🕐 Cap maximum daily hours</li>
+</ul>
+<p>Pin preferred sections, tweak the weights, and export your favorite result directly into your timetable — no copy-pasting.</p>
+<h3 id="-ai-academic-advisor-chatbot">
+  🧠 AI Academic Advisor Chatbot
+  <a class="anchor" href="#-ai-academic-advisor-chatbot">#</a>
+</h3>
+<p>This is where the app goes well beyond a scheduler. The LLM-powered chatbot has <strong>direct tool access</strong> to your data and can:</p>
+<ul>
+<li>💬 Answer questions about courses, prerequisites, and graduation requirements</li>
+<li>📄 <strong>Parse your uploaded transcript PDF</strong> to understand your academic history</li>
+<li>🔍 Pull real student reviews from <strong>UW Flow</strong></li>
+<li>🛠️ <strong>Directly create, modify, and clear your timetable</strong> — no manual steps needed</li>
+<li>📧 Draft contextual emails to your academic advisor, with your schedule attached</li>
+</ul>
+<p>Responses stream in real time. Chat sessions are saved with full history — create, rename, and revisit sessions at any time.</p>
+<h3 id="-push-notifications">
+  🔔 Push Notifications
+  <a class="anchor" href="#-push-notifications">#</a>
+</h3>
+<p>The app monitors the UWaterloo course database every 6 hours and sends <strong>Firebase Cloud Messaging</strong> alerts if any of your enrolled courses change — time, location, section cancellation, or new section added. On logout, all topic subscriptions are automatically cleared so notifications never leak to the next user on the device.</p>
+<h3 id="-advisor-finder">
+  🎓 Advisor Finder
+  <a class="anchor" href="#-advisor-finder">#</a>
+</h3>
+<p>Look up academic advisors by program and year level. Select an advisor and the AI generates a <strong>personalized email draft</strong> on your behalf — optionally including your current timetable for context.</p>
+<hr>
+<h2 id="-app-demo--user-scenarios">
+  🎬 App Demo &amp; User Scenarios
+  <a class="anchor" href="#-app-demo--user-scenarios">#</a>
+</h2>
+<p>Three short videos walk through the app&rsquo;s major features. Each can be watched independently.</p>
+<hr>
+<h3 id="-video-1--course-search--preference-based-schedule-generation">
+  📹 Video 1 — Course Search &amp; Preference-Based Schedule Generation
+  <a class="anchor" href="#-video-1--course-search--preference-based-schedule-generation">#</a>
+</h3>
+<p>📽️ <strong><a href="https://www.youtube.com/watch?v=-LEMNJkuF4o&amp;t=1s">Watch Video 1 →</a></strong></p>
+<p>Meet <strong>Alex</strong>, a 2B Software Engineering student building their Winter 2026 timetable. They have a few required courses locked in and a wishlist of electives — but no idea how to fit everything without early mornings or a fragmented week.</p>
+<p><strong>Step 1 — Search and add courses manually</strong><br>
+Alex opens the Course screen, selects the Winter 2026 term, and searches for <code>ECE 222</code>. They browse the available sections, pick one, and tap Add. The app instantly checks for conflicts — when Alex accidentally picks an overlapping section for <code>MATH 213</code>, a warning appears immediately. They swap to a compatible section and the grid updates.</p>
+<p><strong>Step 2 — Build a wishlist for electives</strong><br>
+Alex heads to the <strong>Assistant</strong> tab and adds <code>ECON 101</code> and <code>PSYCH 207</code> to their wishlist. They pin a preferred lecture section for one course but leave the other open for the generator to decide.</p>
+<p><strong>Step 3 — Set preferences and generate</strong><br>
+Alex configures their preferences: no classes before 9 AM, minimize gaps between lectures, cluster everything onto four days, and cap at 6 hours per day. They hit Generate — the genetic algorithm runs and surfaces a ranked list of conflict-free timetable permutations. Alex browses the top results, picks their favourite, and exports it directly to their timetable with one tap.</p>
+<hr>
+<h3 id="-video-2--push-notifications--advisor-email-generation">
+  📹 Video 2 — Push Notifications &amp; Advisor Email Generation
+  <a class="anchor" href="#-video-2--push-notifications--advisor-email-generation">#</a>
+</h3>
+<p>📽️ <strong><a href="https://www.youtube.com/shorts/CSBcpiZOHYg">Watch Video 2 →</a></strong></p>
+<p>Two weeks into the term, the app keeps Alex informed without any effort on their part.</p>
+<p><strong>Push Notifications</strong><br>
+The app polls the UWaterloo course database every 6 hours. When <code>ECE 222 LEC 001</code> moves to a new room, Alex receives a Firebase Cloud Messaging notification immediately — no need to check QUEST. The notification includes the course, what changed, and the new details.</p>
+<p><strong>Finding an Advisor and Drafting an Email</strong><br>
+Alex wants to request a course substitution but isn&rsquo;t sure how to phrase it. They open the <strong>Advisor Finder</strong>, select Engineering and their year level, and the app surfaces their academic advisor with contact details. Alex taps &ldquo;Generate Email&rdquo; — the AI drafts a professional, contextual email explaining the substitution request. Alex reviews the draft, makes a small edit, and copies it straight to their mail app.</p>
+<hr>
+<h3 id="-video-3--ai-academic-advisor-chatbot">
+  📹 Video 3 — AI Academic Advisor Chatbot
+  <a class="anchor" href="#-video-3--ai-academic-advisor-chatbot">#</a>
+</h3>
+<p>📽️ <strong><a href="https://www.youtube.com/watch?v=e41-xI4eUeo">Watch Video 3 →</a></strong></p>
+<p>Alex has bigger questions that need more than a search box.</p>
+<p><strong>Step 1 — Upload transcript and check prerequisites</strong><br>
+Alex uploads their transcript PDF directly in the chat. They ask: <em>&ldquo;Have I completed the prerequisites for CS 341?&rdquo;</em> The agent reads the transcript, queries the course database for the full prerequisite chain, and replies with a clear breakdown — <code>CS 240</code> and <code>MATH 239</code> are both satisfied.</p>
+<p><strong>Step 2 — Get course recommendations</strong><br>
+Alex asks: <em>&ldquo;What are some good technical electives for a 3A SE student that aren&rsquo;t too heavy? Check UW Flow reviews.&rdquo;</em> The agent searches UW Flow, weighs ratings and review sentiment, and comes back with three recommendations with reasoning.</p>
+<p><strong>Step 3 — Let the AI modify the timetable directly</strong><br>
+Convinced by the recommendation, Alex says: <em>&ldquo;Add ECE 358 LEC 001 to my timetable.&rdquo;</em> The agent calls its <code>add_course</code> tool server-side, writes directly to Firebase, and confirms: <em>&ldquo;Done — ECE 358 LEC 001 has been added. No conflicts detected.&rdquo;</em> Alex switches to the Home screen and sees it already there — no manual steps, no copy-pasting.</p>
+<hr>
+<h2 id="-architecture">
+  🏗️ Architecture
+  <a class="anchor" href="#-architecture">#</a>
+</h2>
+<p>The app uses two architectural styles working in concert:</p>
+<p><strong>Client-Server</strong> — The Android client handles all UI and direct Firestore CRUD. An AI chat interaction goes: Android → Flask backend (Python, port 5000) → LLM with tool access → Firestore write → streamed JSON events back to Android. All timetable mutations from the AI are executed server-side with the Firebase UID injected by the backend, so clients can never spoof write operations.</p>
+<p><strong>MVVM</strong> — Inside the Android app, <code>AppState</code> and <code>ChatStateManager</code> act as reactive ViewModels using Compose&rsquo;s <code>mutableStateOf</code>. Screens observe state and recompose automatically — when the AI chatbot adds a course via a server tool, the timetable view updates instantly with no coordination code needed. <code>CourseRepository</code> and <code>ChatRepository</code> encapsulate all Firestore logic behind a clean Facade, so no screen ever touches a Firestore collection path directly.</p>
+<pre tabindex="0"><code>Android App (Kotlin + Jetpack Compose + MVVM)
+        │
+        ├── Firebase Firestore  ── 61 UWaterloo subjects, user timetables, profiles, chat
+        ├── Firebase Auth       ── Email/password authentication
+        ├── Firebase FCM        ── Push notifications for course changes
+        │
+        └── Flask Backend (Python)
+                ├── LLM Agent (SiliconFlow API)
+                └── Tools: query courses · read transcript · add/remove courses
+                            browse UW Flow · web search (SerpAPI) · draft emails
+</code></pre><hr>
+<h2 id="-by-the-numbers">
+  📊 By the Numbers
+  <a class="anchor" href="#-by-the-numbers">#</a>
+</h2>
+<table>
+  <thead>
+      <tr>
+          <th>Metric</th>
+          <th>Value</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>UWaterloo subjects supported</td>
+          <td><strong>61</strong></td>
+      </tr>
+      <tr>
+          <td>Functional requirements implemented</td>
+          <td><strong>20</strong></td>
+      </tr>
+      <tr>
+          <td>AI chatbot tools</td>
+          <td><strong>8+</strong> (query, add, delete, clear timetable, browse, search, email, transcript)</td>
+      </tr>
+      <tr>
+          <td>Architectural patterns</td>
+          <td><strong>2</strong> (Client-Server + MVVM)</td>
+      </tr>
+      <tr>
+          <td>Design patterns</td>
+          <td><strong>2</strong> (Facade + Observer)</td>
+      </tr>
+      <tr>
+          <td>Development timeline</td>
+          <td><strong>12 weeks</strong></td>
+      </tr>
+  </tbody>
+</table>
+<hr>
+<h2 id="-why-vote-for-us">
+  💡 Why Vote For Us?
+  <a class="anchor" href="#-why-vote-for-us">#</a>
+</h2>
+<p>Most schedulers stop at <em>showing</em> you a timetable. Ours goes three steps further:</p>
+<ol>
+<li><strong>It generates</strong> — a genetic algorithm finds optimal, conflict-free schedules from your wishlist with configurable preference weights, not just brute force</li>
+<li><strong>It talks</strong> — an LLM chatbot understands your transcript, your goals, and your graduation requirements in natural language</li>
+<li><strong>It acts</strong> — the AI agent modifies your actual timetable through server-side tools mid-conversation, with no manual steps from you</li>
+</ol>
+<p>Every layer was built from scratch: the UWaterloo course scraper, the Firestore schema, the Jetpack Compose UI, the genetic algorithm, and the agentic Python backend with streaming tool-call responses.</p>
+<hr>
+<p><em>Built with ☕ and determination by Team InsertNameHere — CS 446 / ECE 452, Winter 2026</em></p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-problem-we-solved">The Problem We Solved</a></li>
+    <li><a href="#-key-features">✨ Key Features</a></li>
+    <li><a href="#-app-demo--user-scenarios">🎬 App Demo &amp; User Scenarios</a></li>
+    <li><a href="#-architecture">🏗️ Architecture</a></li>
+    <li><a href="#-by-the-numbers">📊 By the Numbers</a></li>
+    <li><a href="#-why-vote-for-us">💡 Why Vote For Us?</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

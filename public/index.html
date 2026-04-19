@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head>
+	<meta name="generator" content="Hugo 0.160.1"><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  CS446/CS646/ECE452 Software Design and Architecture, Sec 001 002, Winter 2026
+  #
+
+Software Design and Architecture is an undergraduate course about the software design process and its models, offered jointly by the David R. Cheriton School of Computer Science and the Department of Electrical and Computer Engineering at the University of Waterloo.
+We will study models and representations of software design, typical kinds of software architecture styles and design patterns, design assessment and verification. We will also practice the software design process through a project where students design and implement a software application as a team.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="CS446/CS646/ECE452 S26">
+  <meta property="og:description" content="CS446/CS646/ECE452 Software Design and Architecture, Sec 001 002, Winter 2026 # Software Design and Architecture is an undergraduate course about the software design process and its models, offered jointly by the David R. Cheriton School of Computer Science and the Department of Electrical and Computer Engineering at the University of Waterloo. We will study models and representations of software design, typical kinds of software architecture styles and design patterns, design assessment and verification. We will also practice the software design process through a project where students design and implement a software application as a team.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="website">
+<title>CS446/CS646/ECE452 S26 | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/cs446-S26/index.xml" title="CS446/CS646/ECE452 1261" />
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>CS446/CS646/ECE452 S26</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#course-information">Course Information</a></li>
+    <li><a href="#syllabus">Syllabus</a></li>
+    <li><a href="#assessment">Assessment</a></li>
+    <li><a href="#course-outline">Course Outline</a></li>
+    <li><a href="#administrative-policy">Administrative Policy</a></li>
+    <li><a href="#university-policy">University Policy</a></li>
+    <li><a href="#acknowledgements">Acknowledgements</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="cs446cs646ece452-software-design-and-architecture-sec-001-002-winter-2026">
+  CS446/CS646/ECE452 Software Design and Architecture, Sec 001 002, Winter 2026
+  <a class="anchor" href="#cs446cs646ece452-software-design-and-architecture-sec-001-002-winter-2026">#</a>
+</h1>
+<p><em>Software Design and Architecture</em> is an undergraduate course about the software design process and its models, offered jointly by the <a href="http://www.cs.uwaterloo.ca/">David R. Cheriton School of Computer Science</a> and the <a href="http://ece.uwaterloo.ca/">Department of Electrical and Computer Engineering</a> at the <a href="http://www.uwaterloo.ca/">University of Waterloo</a>.
+We will study models and representations of software design, typical kinds of software architecture styles and design patterns, design assessment and verification. We will also practice the software design process through a project where students design and implement a software application as a team.</p>
+<p>The classes are held in person.
+There will be two kinds of learning activities: lectures and workshops.
+In lectures, we will focus on learning and discussing theoretical concepts about software design and architecture.
+In workshops, there will be tutorials on software tools related to the course topics, and you will be given time to work on your projects with the course staff available for consultations.</p>
+<blockquote class="book-hint warning">
+<p><strong>Expectations</strong></p>
+<p>This course expects you to actively engage in the class activities and be available to meet with your teammates frequently.
+This course may not be suitable for students on a co-op or remote study term.</p>
+</blockquote>
+<p>By the end of the course, you should be able to:</p>
+<ul>
+<li>Differentiate how various architectural styles and design patterns enhance and degrade a system&rsquo;s functional, non-functional and human value properties;</li>
+<li>Generate and justify and architecture and/or design given a collection of requirements;</li>
+<li>Produce and present concise and unambiguous architecture and design descriptions;</li>
+<li>Create and implement an architecture and design, refining it into a complete system;</li>
+<li>Build mobile app along with all its associated artifacts like the architecture and design document;</li>
+<li>Work in a team to build an app from ground up;</li>
+<li>Practice on pitching a software idea and presenting/defending what you built.</li>
+</ul>
+<h2 id="course-information">
+  Course Information
+  <a class="anchor" href="#course-information">#</a>
+</h2>
+<ul>
+<li>Time and location
+<ul>
+<li>Sec 001: MW 10:00am-11:20am @ MC 4021</li>
+<li>Sec 002: MW 4:00pm-5:20pm @ MC 2065</li>
+<li>Final Exam: Apr 15 Wed, 4:00-5:30pm @ DC 1350</li>
+</ul>
+</li>
+<li>Course staff
+<ul>
+<li>Instructor: Pengyu Nie &lt;pynie@&gt;</li>
+<li>TA: Saarang Agarwal &lt;saarang@&gt;</li>
+<li>TA: Liliana Hotsko &lt;lhotsko@&gt;</li>
+<li>TA: Bihui Jin &lt;bihui@&gt;</li>
+<li>TA: Larry Li &lt;yinxi.li@&gt;</li>
+<li>Course staff will be available for Q&amp;A and project-related discussions during workshops. Additional office hours by appointment.</li>
+</ul>
+</li>
+<li>Communication platforms
+<ul>
+<li>Course website (this page): slides, notes, assessments, etc.</li>
+<li><a href="https://learn.uwaterloo.ca/d2l/home/1219504">Learn</a>: announcements, project deliverable / assignment submission, grade release</li>
+<li><a href="https://piazza.com/uwaterloo.ca/winter2026/cs446ece452cs646">Piazza</a>: Q&amp;A</li>
+</ul>
+</li>
+<li>Textbook: while the course does not have a required textbook, the following are good readings on this subject
+<ul>
+<li>Richard N. Taylor, Nenad Medvidovic, and Eric Dashofy. Software Architecture. Foundations, Theory, and Practice. Slides for this book are <a href="http://www.softwarearchitecturebook.com/resources/">available online</a>.</li>
+<li>Ian Gorton. Essential Software Architecture.</li>
+<li>Fred P. Brooks Jr. The Mythical Man Month.</li>
+<li>Fred P. Brooks Jr. The Design of Design.</li>
+<li>Eric Freeman, Elisabeth Robson. Head First Design Patterns.</li>
+</ul>
+</li>
+</ul>
+<h2 id="syllabus">
+  Syllabus
+  <a class="anchor" href="#syllabus">#</a>
+</h2>
+<p>This table summarizes all the lectures and important deadlines for this course.
+Clickable links to lecture slides / assignment requirements will be added as we progress through the term.</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: right">Week</th>
+          <th style="text-align: left">Date</th>
+          <th style="text-align: left">Lecture / Deadline</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: right">1</td>
+          <td style="text-align: left">Jan 05 Mon</td>
+          <td style="text-align: left"><a href="./pdf/01-intro-class.pdf">Intro to Course</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Jan 07 Wed</td>
+          <td style="text-align: left"><a href="./pdf/02-intro-arch-stakeholders.pdf">Intro to Software Architecture, Stakeholders</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">2</td>
+          <td style="text-align: left">Jan 12 Mon</td>
+          <td style="text-align: left"><a href="./pdf/03-non-functional-req.pdf">Non-Functional Requirements</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Jan 14 Wed</td>
+          <td style="text-align: left"><a href="./pdf/04-human-perspective.pdf">User Scenarios, Use Cases, Human Values</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Jan 16 Fri</td>
+          <td style="text-align: left"><a href="./docs/project/p0"><strong>P0</strong> Team Formation</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">3</td>
+          <td style="text-align: left">Jan 19 Mon</td>
+          <td style="text-align: left"><a href="./pdf/05-modeling.pdf">Software Modeling, UML Diagrams</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Jan 21 Wed</td>
+          <td style="text-align: left"><a href="./docs/lectures/workshops/interview">Workshop: Interviews with Stakeholders</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Jan 23 Fri</td>
+          <td style="text-align: left"><a href="./docs/project/p1"><strong>P1</strong> Project Setup</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">4</td>
+          <td style="text-align: left">Jan 26 Mon</td>
+          <td style="text-align: left"><em>No Class</em></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Jan 28 Wed</td>
+          <td style="text-align: left"><a href="./pdf/06-decomposition.pdf">Decomposition</a>, <a href="./pdf/07-arch-views.pdf">Architectural Views</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Jan 30 Fri</td>
+          <td style="text-align: left"><a href="./docs/project/p3"><strong>P3</strong> Project Proposal</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Jan 30 Fri</td>
+          <td style="text-align: left"><a href="./docs/individual-assessments/a1"><strong>A1</strong> UML Practice</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Feb 01 Sun</td>
+          <td style="text-align: left"><a href="./docs/individual-assessments/graduate-project#proposal">Grad Project Proposal</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">5</td>
+          <td style="text-align: left">Feb 02 Mon</td>
+          <td style="text-align: left"><em>No Class</em></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Feb 04 Wed</td>
+          <td style="text-align: left"><a href="./docs/lectures/workshops/android-toolchain">Workshop: Android Toolchain</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">6</td>
+          <td style="text-align: left">Feb 09 Mon</td>
+          <td style="text-align: left"><a href="./docs/lectures/architectural-styles">Architectural Styles 1</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Feb 11 Wed</td>
+          <td style="text-align: left"><a href="./docs/lectures/workshops/jetpack-compose">Workshop: Jetpack Compose</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Feb 13 Fri</td>
+          <td style="text-align: left"><a href="./docs/individual-assessments/a2"><strong>A2</strong> Decomposition Practice</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">7</td>
+          <td style="text-align: left"></td>
+          <td style="text-align: left"><em>Reading Week</em></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">8</td>
+          <td style="text-align: left">Feb 23 Mon</td>
+          <td style="text-align: left"><a href="./docs/project/p4"><strong>P4</strong> Prototype Presentation Day 1</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Feb 25 Wed</td>
+          <td style="text-align: left"><a href="./docs/project/p4"><strong>P4</strong> Prototype Presentation Day 2</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">9</td>
+          <td style="text-align: left">Mar 02 Mon</td>
+          <td style="text-align: left"><a href="./docs/lectures/architectural-styles">Architectural Styles 2</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Mar 04 Wed</td>
+          <td style="text-align: left"><a href="./docs/lectures/workshops/testing">Workshop: Testing</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Mar 06 Fri</td>
+          <td style="text-align: left"><a href="./docs/individual-assessments/a3"><strong>A3</strong> Architectural Style Example</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">10</td>
+          <td style="text-align: left">Mar 09 Mon</td>
+          <td style="text-align: left"><a href="./docs/lectures/design-patterns">Design Patterns 1</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Mar 11 Wed</td>
+          <td style="text-align: left"><a href="./docs/lectures/workshops/ci">Workshop: Continuous Integration</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">11</td>
+          <td style="text-align: left">Mar 16 Mon</td>
+          <td style="text-align: left"><a href="./docs/lectures/design-patterns">Design Patterns 2</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Mar 18 Wed</td>
+          <td style="text-align: left"><a href="./docs/lectures/workshops/release-engineering">Workshop: Release Engineering</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Mar 20 Fri</td>
+          <td style="text-align: left"><a href="./docs/individual-assessments/a4"><strong>A4</strong> Design Pattern Example</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">12</td>
+          <td style="text-align: left">Mar 23 Mon</td>
+          <td style="text-align: left"><a href="./docs/lectures/evolution">Evolution of Software Design and Architecture</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Mar 25 Wed</td>
+          <td style="text-align: left"><em>No Class</em></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">13</td>
+          <td style="text-align: left">Mar 30 Mon</td>
+          <td style="text-align: left"><a href="./docs/project/p5"><strong>P5</strong> Final Presentation Day 1</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Apr 01 Wed</td>
+          <td style="text-align: left"><a href="./docs/project/p5"><strong>P5</strong> Final Presentation Day 2</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">14</td>
+          <td style="text-align: left">Apr 06 Mon</td>
+          <td style="text-align: left"><a href="./docs/project/p6"><strong>P6</strong> Final Report</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right"></td>
+          <td style="text-align: left">Apr 06 Mon</td>
+          <td style="text-align: left"><a href="./docs/individual-assessments/graduate-project#report">Grad Project Report</a></td>
+      </tr>
+      <tr>
+          <td style="text-align: right">Final</td>
+          <td style="text-align: left">Apr 15 Wed</td>
+          <td style="text-align: left">Final Exam</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="assessment">
+  Assessment
+  <a class="anchor" href="#assessment">#</a>
+</h2>
+<p>For undergrad students:</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Assessment Type</th>
+          <th style="text-align: right">Value</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">Project (Team)</td>
+          <td style="text-align: right">50%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Assignments (Individual)</td>
+          <td style="text-align: right">20%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Final Exam (Individual)</td>
+          <td style="text-align: right">30%</td>
+      </tr>
+  </tbody>
+</table>
+<p>For grad students:</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Assessment Type</th>
+          <th style="text-align: right">Value</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">Project (Team)</td>
+          <td style="text-align: right">50%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Assignments (Individual)</td>
+          <td style="text-align: right">20%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Grad Project (Individual)</td>
+          <td style="text-align: right">20%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Final Exam (Individual)</td>
+          <td style="text-align: right">10%</td>
+      </tr>
+  </tbody>
+</table>
+<p>The details of each assessment item will be released at least two weeks before its due date.
+You can find them from the menu on the left, or follow the clickable links in the tables here.</p>
+<h3 id="project">
+  Project
+  <a class="anchor" href="#project">#</a>
+</h3>
+<p>The project grade is computed as <code>base * scale + bonus</code>.</p>
+<p>The <code>base</code> grade is earned by the team, consisting of the following deliverables (value out of 100% of project grade):</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Deliverable</th>
+          <th style="text-align: left">Date</th>
+          <th style="text-align: right">Value</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left"><a href="./docs/project/p0">P0: Team Formation</a></td>
+          <td style="text-align: left">Jan 16</td>
+          <td style="text-align: right">-</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><a href="./docs/project/p1">P1: Project Setup</a></td>
+          <td style="text-align: left">Jan 23</td>
+          <td style="text-align: right">2%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><a href="./docs/project/p2">P2: Weekly Updates</a></td>
+          <td style="text-align: left">Weeks 4-6, 8-12</td>
+          <td style="text-align: right">8 * 1%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><a href="./docs/project/p3">P3: Project Proposal</a></td>
+          <td style="text-align: left">Jan 30</td>
+          <td style="text-align: right">15%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><a href="./docs/project/p4">P4: Prototype Presentation</a></td>
+          <td style="text-align: left">Feb 23/25</td>
+          <td style="text-align: right">20%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><a href="./docs/project/p5">P5: Final Presentation</a></td>
+          <td style="text-align: left">Mar 30/Apr 01</td>
+          <td style="text-align: right">40%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><a href="./docs/project/p6">P6: Final Report</a></td>
+          <td style="text-align: left">Apr 06</td>
+          <td style="text-align: right">15%</td>
+      </tr>
+  </tbody>
+</table>
+<p>The <code>scale</code> factor accounts for individual efforts.
+You will normally get a scaling factor of <code>1</code> as long as you contribute to a significant part to your team project.
+Non-contributing individuals, such as those who miss project meetings or make little contributions, will receive a scaling factor of <code>[0, 1)</code> on their own project grade.</p>
+<p>The <code>bonus</code> grade is earned by the team.
+They are awarded to the teams who exceed expectations in project milestones and releases.
+See <a href="./docs/project/bonus">details here</a>.
+Possible bonuses include (value out of 100% of project grade):</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Bonus</th>
+          <th style="text-align: right">Value</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">Outstanding project proposal</td>
+          <td style="text-align: right">2%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Outstanding prototype presentation</td>
+          <td style="text-align: right">2%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Outstanding final presentation</td>
+          <td style="text-align: right">2%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Uploading demonstration video</td>
+          <td style="text-align: right">4%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Publishing to app store</td>
+          <td style="text-align: right">4%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Best app awards by the audience</td>
+          <td style="text-align: right">6%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">Best app awards by the course staff</td>
+          <td style="text-align: right">6%</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="assignments">
+  Assignments
+  <a class="anchor" href="#assignments">#</a>
+</h3>
+<p>There are four assignments across the term (value out of 100% of assignments grade):</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Assignment</th>
+          <th style="text-align: left">Date</th>
+          <th style="text-align: right">Value</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left"><a href="./docs/individual-assessments/a1">A1: UML Practice</a></td>
+          <td style="text-align: left">Jan 30</td>
+          <td style="text-align: right">25%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><a href="./docs/individual-assessments/a2">A2: Decomposition Practice</a></td>
+          <td style="text-align: left">Feb 13</td>
+          <td style="text-align: right">25%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><a href="./docs/individual-assessments/a3">A3: Architectural Style Example</a></td>
+          <td style="text-align: left">Mar 06</td>
+          <td style="text-align: right">25%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><a href="./docs/individual-assessments/a4">A4: Design Pattern Example</a></td>
+          <td style="text-align: left">Mar 20</td>
+          <td style="text-align: right">25%</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="grad-project-for-graduate-students-in-cs646-only">
+  Grad Project (for graduate students in CS646 only)
+  <a class="anchor" href="#grad-project-for-graduate-students-in-cs646-only">#</a>
+</h3>
+<p>You will perform an individual graduate project. Three types of graduate projects are possible: Build a Software Tool, Literature Survey, or Use an Advanced Software Development Tool.</p>
+<p>There are two deliverables for the graduate project (value out of 100% of grad project grade):</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Deliverable</th>
+          <th style="text-align: left">Date</th>
+          <th style="text-align: right">Value</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left"><a href="./docs/individual-assessments/graduate-project#proposal">Project Proposal</a></td>
+          <td style="text-align: left">Feb 01</td>
+          <td style="text-align: right">20%</td>
+      </tr>
+      <tr>
+          <td style="text-align: left"><a href="./docs/individual-assessments/graduate-project#report">Project Report</a></td>
+          <td style="text-align: left">Apr 06</td>
+          <td style="text-align: right">80%</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="final-exam">
+  Final Exam
+  <a class="anchor" href="#final-exam">#</a>
+</h3>
+<p>The final exam will be arranged during the exam weeks.</p>
+<ul>
+<li>Time: Apr 15 Wed, 4:00-5:30pm</li>
+<li>Location: DC 1350 (assigned seats)</li>
+</ul>
+<p>The exam will take 90 minutes. There will be only multiple-choice questions. The exam is closed-book.</p>
+<h3 id="assessment-policy">
+  Assessment Policy
+  <a class="anchor" href="#assessment-policy">#</a>
+</h3>
+<ul>
+<li>
+<p>Regrading policy</p>
+<ul>
+<li>Regrading requests must be made within 7 days (for final exam: 3 days) after the grade is released.</li>
+<li>Each regrading request needs to pay 5% worth of the grade of the assessment as deposit, which will be refunded only if the request is reasonable and the grade is increased.</li>
+</ul>
+</li>
+<li>
+<p>Late policy</p>
+<ul>
+<li>Late submissions get a 30% penalty.</li>
+<li>Late submissions after the final exam date are not accepted.</li>
+<li>The regrading timeline is not extended for late submissions (i.e., regrading requests cannot be make for submissions that are more than 7 days late).</li>
+</ul>
+</li>
+<li>
+<p>Declared absences policy (including short-term absences, religious or creed-related absences, verified illness, etc.)</p>
+<ul>
+<li>If an individual assignment&rsquo;s due date falls in the absence period: the due date is automatically extended to 24h after the absence period ends.</li>
+<li>If a team assignment&rsquo;s due date falls in the absence period:
+<ul>
+<li>Your absence for that assessment will not affect the individual effort scaling factor;</li>
+<li>If &lt;= 50% of the team members are absent: your team still needs to submit the assignment on the due date;</li>
+<li>If &gt; 50% of the team members are absent: the due date is automatically extended to 24h after the point when the percentage of absent team members drop to &lt;= 50%.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="course-outline">
+  Course Outline
+  <a class="anchor" href="#course-outline">#</a>
+</h2>
+<p>This is the high-level outline provided by the department; while this is general guideline the course will be adjusted according to your feedback, interests, and experience.</p>
+<h3 id="introduction-1h">
+  Introduction (1h)
+  <a class="anchor" href="#introduction-1h">#</a>
+</h3>
+<p>Why design? Input, output, and constraints of the design process. Types of design. Relationship to software quality and evolution. Design in more mature implementation technologies.</p>
+<h3 id="software-design-process-models-3h">
+  Software Design Process Models (3h)
+  <a class="anchor" href="#software-design-process-models-3h">#</a>
+</h3>
+<p>Design as search. Design spaces. Design state, goal structure, generative design operations, early quantitative evaluations, control of design process. Basic models of design (transformational, plan/architecture driven). Relationship to other life-cycle activities.</p>
+<h3 id="archdesign-representations-9h">
+  Arch/Design Representations (9h)
+  <a class="anchor" href="#archdesign-representations-9h">#</a>
+</h3>
+<p>What should be represented (structure, behaviour)? Informal representations of design, examples of design notations. Formal representation of design. Domain specific architecture descriptions. Role of standards, reference architectures. Design documentation.</p>
+<h3 id="design-plansarch-9h">
+  Design Plans/Arch (9h)
+  <a class="anchor" href="#design-plansarch-9h">#</a>
+</h3>
+<p>Review of small/medium scale plans (data structures, programming language structures, concurrency). Plans/architectures for common types of software systems (translators, embedded, real-time, user interface).</p>
+<h3 id="design-strategies-and-methods-6h">
+  Design Strategies and Methods (6h)
+  <a class="anchor" href="#design-strategies-and-methods-6h">#</a>
+</h3>
+<p>Design strategies. Selected methods: object modelling technique, structured design, real-time, user interfaces. Methods for design with off-the-shelf components.</p>
+<h3 id="design-assessment-3h">
+  Design Assessment (3h)
+  <a class="anchor" href="#design-assessment-3h">#</a>
+</h3>
+<p>Assessment dimensions and factors affecting their relative importance. Design tradeoffs. Evolvability/understandability criteria. Design complexity metrics. Assessment strategies (analytical, simulation, rapid prototyping), example: response time/throughput estimation.</p>
+<h3 id="design-verification-3h">
+  Design Verification (3h)
+  <a class="anchor" href="#design-verification-3h">#</a>
+</h3>
+<p>Design reviews, scenarios and test cases, testing of executable design representations. Verification of properties.</p>
+<h2 id="administrative-policy">
+  Administrative Policy
+  <a class="anchor" href="#administrative-policy">#</a>
+</h2>
+<p><strong>Generative AI</strong>: Generative artificial intelligence (GenAI) trained using large language models (LLM) or other methods to produce text, images, music, or code, like Chat GPT, DALL-E, or GitHub CoPilot, may be used for assignments in this class with proper documentation, citation, and acknowledgement. Recommendations for how to cite GenAI in student work at the University of Waterloo may be found through the Library: <a href="https://subjectguides.uwaterloo.ca/chatgpt_generative_ai">https://subjectguides.uwaterloo.ca/chatgpt_generative_ai</a>. Please be aware that generative AI is known to falsify references to other work and may fabricate facts and inaccurately express ideas. GenAI generates content based on the input of other human authors and may therefore contain inaccuracies or reflect biases.</p>
+<p>In addition, you should be aware that the legal/copyright status of generative AI inputs and outputs is unclear. Exercise caution when using large portions of content from AI sources, especially images. More information is available from the Copyright Advisory Committee: https://uwaterloo.ca/copyright-at-waterloo/teaching/generative-artificial-intelligence</p>
+<p>You are accountable for the content and accuracy of all work you submit in this class, including any supported by generative AI.</p>
+<p><strong>Territorial Acknowledgement</strong>: The University of Waterloo acknowledges that much of our work takes place on the traditional territory of the Neutral, Anishinaabeg, and Haudenosaunee peoples. Our main campus is situated on the Haldimand Tract, the land granted to the Six Nations that includes six miles on each side of the Grand River. Our active work toward reconciliation takes place across our campuses through research, learning, teaching, and community building, and is co-ordinated within the <a href="https://uwaterloo.ca/indigenous">Office of Indigenous Relations</a>.</p>
+<p><strong>Inclusive Teaching-Learning Spaces</strong>: The University of Waterloo values the diverse and intersectional identities of its students, faculty, and staff. The University regards equity and diversity as an integral part of academic excellence and is committed to accessibility for all. We consider our classrooms, online learning, and community spaces to be places where we all will be treated with respect, dignity, and consideration. We welcome individuals of all ages, backgrounds, beliefs, ethnicities, genders, gender identities, gender expressions, national origins, religious affiliations, sexual orientations, ability – and other visible and nonvisible differences. We are all expected to contribute to a respectful, welcoming, and inclusive teaching- learning environment. Any member of the campus community who has experienced discrimination at the University is encouraged to seek guidance from the <a href="https://uwaterloo.ca/equity-diversity-inclusion-anti-racism/">Office of Equity, Diversity, Inclusion &amp; Anti-racism (EDI-R)</a> via email at <a href="mailto:equity@uwaterloo.ca">equity@uwaterloo.ca</a>. <a href="https://uwaterloo.ca/sexual-violence-prevention-response-office">Sexual Violence Prevention &amp; Response Office (SVPRO)</a>, supports students at UWaterloo who have experienced, or have been impacted by, sexual violence and gender-based violence. This includes those who experienced harm, those who are supporting others who experienced harm. SVPRO can be contacted at <a href="mailto:svpro@uwaterloo.ca">svpro@uwaterloo.ca</a></p>
+<p><strong>Religious &amp; Spiritual Observances</strong>: The University of Waterloo has a duty to accommodate religious and spiritual observances under the Ontario Human Rights Code. Please inform the instructor at the beginning of term if special accommodation needs to be made for religious observances that are not otherwise accounted for in the scheduling of classes and assignments. Consult with your instructor(s) within two weeks of the announcement of the due date for which accommodation is being sought.</p>
+<p><strong>Respectful Communication and Pronouns</strong>: Communications with Instructor(s) and teaching assistants (TAs) should be through recommended channels for the course (e.g., email, LEARN, Piazza, Teams, etc.) Please use your UWaterloo email address. Include an academic signature with your full name, program, student ID. We encourage you to include your pronouns to facilitate respectful communication (e.g., he/him; she/her; they/them). You can update your chosen/preferred name at <a href="https://idm.uwaterloo.ca/watiam/">WatIAM</a>. You can update your pronouns in <a href="https://uwaterloo.ca/quest/help/students/how-do-i/view-or-update-my-personal-information">Quest</a>.</p>
+<p><strong>Mental Health and Wellbeing Resources</strong>: If you are facing challenges impacting one or more courses, contact your academic advisor, Associate Chair Undergraduate, or the Director of your academic program. Mental health is a serious issue for everyone and can affect your ability to do your best work. We encourage you to seek out mental health and wellbeing support when needed. The <a href="https://uwaterloo.ca/engineering-wellness-program/">Faculty of Engineering Wellness Program</a> has programming and resources for undergraduate students. For counselling (individual or group) reach out to <a href="https://uwaterloo.ca/campus-wellness/counselling-services">Campus Wellness and Counselling Services</a>. Counselling Services is an inclusive, non-judgmental, and confidential space for anyone to seek support. They offer confidential counselling for a variety of areas including anxiety, stress management, depression, grief, substance use, sexuality, relationship issues, and much more.</p>
+<p><strong>Intellectual Property</strong>: Be aware that this course contains the intellectual property of their instructor, TA, and/or the University of Waterloo. Intellectual property includes items such as:</p>
+<p>Lecture content, spoken and written (and any audio/video recording thereof).
+Lecture handouts, presentations, and other materials prepared for the course (e.g., PowerPoint slides).
+Questions or solution sets from various types of assessments (e.g., assignments, quizzes, tests, final exams); and
+Work protected by copyright (e.g., any work authored by the instructor or TA or used by the instructor or TA with permission of the copyright owner).</p>
+<p>Course materials and the intellectual property contained therein are used to enhance a student’s educational experience. However, sharing this intellectual property without the intellectual property owner’s permission is a violation of intellectual property rights. For this reason, it is necessary to ask the instructor, TA and/or the University of Waterloo for permission before uploading and sharing the intellectual property of others online (e.g., to an online repository).</p>
+<p>Permission from an instructor, TA or the University is also necessary before sharing the intellectual property of others from completed courses with students taking the same/similar courses in subsequent terms/years. In many cases, instructors might be happy to allow distribution of certain materials. However, doing so without expressed permission is considered a violation of intellectual property rights and academic integrity.</p>
+<p>Please alert the instructor if you become aware of intellectual property belonging to others (past or present) circulating, either through the student body or online.</p>
+<p><strong>Continuity Plan - Fair Contingencies for Unforeseen Circumstances (e.g., resurgence of COVID-19)</strong>: In the event of emergencies or highly unusual circumstances, the instructor will collaborate with the Department/Faculty to find reasonable and fair solutions that respect rights and workloads of students, staff, and faculty. This may include modifying content delivery, course topics and/or assessments and/or weight and/or deadlines with due and fair notice to students. Substantial changes after the first week of classes require the approval of the Associate Dean, Undergraduate Studies.</p>
+<p><strong>Declaring absences</strong>: [undergraduate students and/or courses only]  Regardless of the process used to declare an absence, students are responsible for reaching out to their instructors as soon as possible. The course instructor will determine how missed course components are accommodated. Self-declared absences (for COVID-19 and short-term absences up to 2 days) must be submitted through <a href="https://uwaterloo.ca/quest/help/students/how-do-i/self-declare-absence-undergraduate-students">Quest</a>. Absences requiring documentation (e.g., Verification of Illness Form, bereavement, etc.) are to be uploaded by completing the form on the <a href="https://vif.uwaterloo.ca/">VIF System</a>. The <a href="https://uwaterloo.ca/campus-wellness/health-services/student-medical-clinic/verification-illness-services">UWaterloo Verification of Illness form</a>, completed by a health professional, is the only acceptable documentation for an absence due to illness. Do not send documentation to your advisor, course instructor, teaching assistant, or lab coordinator. Submission through the VIF System, once approved, will notify your instructors of your absence.</p>
+<p><strong>Rescheduling Co-op Interviews</strong>: Follow the co-op process for <a href="https://uwaterloo.ca/co-operative-education/find-your-co-op-job/find-job-waterlooworks/interview/interview-conflicts">rescheduling co-op interviews</a> for conflicts to graded assignments (e.g., midterms, tests, and final exams). Attendance at co-operative work-term employment interviews is not considered to be a valid reason to miss a test.</p>
+<h2 id="university-policy">
+  University Policy
+  <a class="anchor" href="#university-policy">#</a>
+</h2>
+<p><strong>Academic integrity</strong>: In order to maintain a culture of academic integrity, members of the University of Waterloo community are expected to promote honesty, trust, fairness, respect and responsibility. [Check the <a href="https://uwaterloo.ca/academic-integrity/">Office of Academic Integrity</a> for more information.]</p>
+<p><strong>Grievance</strong>: A student who believes that a decision affecting some aspect of their university life has been unfair or unreasonable may have grounds for initiating a grievance. Read <a href="https://uwaterloo.ca/secretariat/policies-procedures-guidelines/policy-70">Policy 70, Student Petitions and Grievances, Section 4</a>. When in doubt, please be certain to contact the department’s administrative assistant who will provide further assistance.</p>
+<p><strong>Discipline</strong>: A student is expected to know what constitutes academic integrity to avoid committing an academic offence, and to take responsibility for their actions. [Check the <a href="https://uwaterloo.ca/academic-integrity/">Office of Academic Integrity</a> for more information.] A student who is unsure whether an action constitutes an offence, or who needs help in learning how to avoid offences (e.g., plagiarism, cheating) or about “rules” for group work/collaboration should seek guidance from the course instructor, academic advisor, or the undergraduate associate dean. For information on categories of offences and types of penalties, students should refer to <a href="https://uwaterloo.ca/secretariat/policies-procedures-guidelines/policy-71">Policy 71, Student Discipline</a>. For typical penalties, check <a href="https://uwaterloo.ca/secretariat/guidelines/guidelines-assessment-penalties">Guidelines for the Assessment of Penalties</a>.</p>
+<p><strong>Appeals</strong>: A decision made or penalty imposed under <a href="https://uwaterloo.ca/secretariat/policies-procedures-guidelines/policy-70">Policy 70, Student Petitions and Grievances</a> (other than a petition) or <a href="https://uwaterloo.ca/secretariat/policies-procedures-guidelines/policy-71">Policy 71, Student Discipline</a> may be appealed if there is a ground. A student who believes they have a ground for an appeal should refer to <a href="https://uwaterloo.ca/secretariat/policies-procedures-guidelines/policy-72">Policy 72, Student Appeals</a>.</p>
+<p><strong>Note for students with disabilities</strong>: <a href="https://uwaterloo.ca/accessability-services/">AccessAbility Services</a>, located in Needles Hall, Room 1401, collaborates with all academic departments to arrange appropriate accommodations for students with disabilities without compromising the academic integrity of the curriculum. If you require academic accommodations to lessen the impact of your disability, please register with AccessAbility Services at the beginning of each academic term.</p>
+<p><strong>Turnitin.com</strong>: Text matching software (Turnitin®) may be used to screen assignments in this course. Turnitin® is used to verify that all materials and sources in assignments are documented. Students&rsquo; submissions are stored on a U.S. server, therefore students must be given an alternative (e.g., scaffolded assignment or annotated bibliography), if they are concerned about their privacy and/or security. Students will be given due notice, in the first week of the term and/or at the time assignment details are provided, about arrangements and alternatives for the use of Turnitin in this course.</p>
+<p>It is the responsibility of the student to notify the instructor if they, in the first week of term or at the time assignment details are provided, wish to submit alternate assignment.</p>
+<h2 id="acknowledgements">
+  Acknowledgements
+  <a class="anchor" href="#acknowledgements">#</a>
+</h2>
+<p>Many thanks to <a href="https://cs.uwaterloo.ca/~m2nagapp/">Mei Nagappan</a> and <a href="https://shanemcintosh.org/">Shane McIntosh</a> for preparing and sharing the course materials from the previous offerings of this course. Some materials are adapted from / link to <a href="https://student.cs.uwaterloo.ca/~cs346/1249/">CS346 Application Development</a> taught by <a href="https://cs.uwaterloo.ca/~j2avery/">Jeff Avery</a>.</p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#course-information">Course Information</a></li>
+    <li><a href="#syllabus">Syllabus</a></li>
+    <li><a href="#assessment">Assessment</a></li>
+    <li><a href="#course-outline">Course Outline</a></li>
+    <li><a href="#administrative-policy">Administrative Policy</a></li>
+    <li><a href="#university-policy">University Policy</a></li>
+    <li><a href="#acknowledgements">Acknowledgements</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

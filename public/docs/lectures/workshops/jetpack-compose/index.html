@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  Workshop: Jetpack Compose
+  #
+
+In this workshop, we will introduce the Jetpack Compose framework used for building Android apps.
+The demo we will be following is a minimal online Notes app.
+You can clone this code, follow the steps to setup Firebase, then you should be able to run the app yourself as well.
+This document will explain several key concepts and steps:
+
+How to create UI with Jetpack Compose, following the MVVM architecture;
+How to connect with Firebase, which provides various of backend services including authentication and database.
+
+
+  Jetpack Compose
+  #
+
+
+  UI (Composable)
+  #
+
+In Jetpack Compose, each UI element is called a composable, and creating UI is essentially a top-down process of writing composables that contains smaller composables.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/lectures/workshops/jetpack-compose/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="Jetpack Compose">
+  <meta property="og:description" content="Workshop: Jetpack Compose # In this workshop, we will introduce the Jetpack Compose framework used for building Android apps. The demo we will be following is a minimal online Notes app. You can clone this code, follow the steps to setup Firebase, then you should be able to run the app yourself as well.
+This document will explain several key concepts and steps:
+How to create UI with Jetpack Compose, following the MVVM architecture; How to connect with Firebase, which provides various of backend services including authentication and database. Jetpack Compose # UI (Composable) # In Jetpack Compose, each UI element is called a composable, and creating UI is essentially a top-down process of writing composables that contains smaller composables.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>Jetpack Compose | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/lectures/workshops/jetpack-compose/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="active">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>Jetpack Compose</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#jetpack-compose">Jetpack Compose</a></li>
+    <li><a href="#authentication-with-firebase">Authentication with Firebase</a></li>
+    <li><a href="#misc-technical-notes">Misc Technical Notes</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="workshop-jetpack-compose">
+  Workshop: Jetpack Compose
+  <a class="anchor" href="#workshop-jetpack-compose">#</a>
+</h1>
+<p>In this workshop, we will introduce the Jetpack Compose framework used for building Android apps.
+The demo we will be following is <a href="https://github.com/pengyunie/cs446-1261-demos/tree/main/NotesDemo">a minimal online Notes app</a>.
+You can clone this code, follow the <a href="#setup-firebase">steps to setup Firebase</a>, then you should be able to run the app yourself as well.</p>
+<p>This document will explain several key concepts and steps:</p>
+<ol>
+<li>How to create UI with Jetpack Compose, following the MVVM architecture;</li>
+<li>How to connect with Firebase, which provides various of backend services including authentication and database.</li>
+</ol>
+<h2 id="jetpack-compose">
+  Jetpack Compose
+  <a class="anchor" href="#jetpack-compose">#</a>
+</h2>
+<h3 id="ui-composable">
+  UI (Composable)
+  <a class="anchor" href="#ui-composable">#</a>
+</h3>
+<p>In Jetpack Compose, each UI element is called a <em>composable</em>, and creating UI is essentially a top-down process of writing composables that contains smaller composables.</p>
+<ul>
+<li>Screen is usually the top-most composable, essentially representing what user sees on the entire phone screen.</li>
+<li>In the middle level, container-like composables like <a href="https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary"><code>Box</code>, <code>Column</code>, and <code>Row</code></a> will help you <a href="https://developer.android.com/develop/ui/compose/layouts">organize the UI layout</a>.</li>
+<li>The <a href="https://developer.android.com/develop/ui/compose/components">built-in composables, following the Material Design</a>, are the smaller composables you can select from.</li>
+</ul>
+<p>For example, this is a excerpt from the <a href="https://github.com/pengyunie/cs446-1261-demos/blob/main/NotesDemo/app/src/main/java/ca/uwaterloo/cs446/notes/screens/note/NoteScreen.kt">NoteScreen</a> showing how composable works:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#a6e22e">@Composable</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">NoteScreen</span>(<span style="color:#f92672">..</span>, viewModel: NoteViewModel) {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">..</span>
+</span></span><span style="display:flex;"><span>    Column(modifier = Modifier
+</span></span><span style="display:flex;"><span>        .fillMaxWidth()
+</span></span><span style="display:flex;"><span>        .fillMaxHeight()) {
+</span></span><span style="display:flex;"><span>        TopAppBar(
+</span></span><span style="display:flex;"><span>            title = {
+</span></span><span style="display:flex;"><span>                Text(text = note.<span style="color:#66d9ef">value</span>.getTitle(),)
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            actions = {
+</span></span><span style="display:flex;"><span>                IconButton(onClick = { viewModel.saveNote(popUpScreen) }) {
+</span></span><span style="display:flex;"><span>                    Icon(<span style="color:#a6e22e">Icons</span>.<span style="color:#a6e22e">Filled</span>.Done, <span style="color:#e6db74">&#34;Save note&#34;</span>)
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>                IconButton(onClick = { viewModel.deleteNote(popUpScreen) }) {
+</span></span><span style="display:flex;"><span>                    Icon(<span style="color:#a6e22e">Icons</span>.<span style="color:#a6e22e">Filled</span>.Delete, <span style="color:#e6db74">&#34;Delete note&#34;</span>)
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>        Spacer()
+</span></span><span style="display:flex;"><span>        Column(<span style="color:#f92672">..</span>) {
+</span></span><span style="display:flex;"><span>            TextField(
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">value</span> = note.<span style="color:#66d9ef">value</span>.text,
+</span></span><span style="display:flex;"><span>                onValueChange = { viewModel.updateNote(<span style="color:#66d9ef">it</span>) },
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">..</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Which essentially creates a screen like this:</p>
+<p><img src="./note-screen.png" alt="NoteScreen" /></p>
+<h3 id="mvvm">
+  MVVM
+  <a class="anchor" href="#mvvm">#</a>
+</h3>
+<p>The MVVM (Model-View-ViewModel) architecture is an architectural style used in the presentation+domain layers of modern apps with UI.
+A detailed introduction to MVVM is available in a separate document: <a href="../architectural-styles/mvvm/">MVVM (MVC, MVP)</a>.</p>
+<p>A typical way of organizing code, in this demo, is:</p>
+<pre tabindex="0"><code>screens/                          # View and ViewModel
+  account_center/                 # .. a pair of View and ViewModel for a screen
+    AccountCenterScreen.kt
+    AccountCenterViewModel.kt
+  authentication/
+    sign_in/
+      SignInScreen.kt
+      SignInViewModel.kt
+    sign_up/
+      SignUpScreen.kt
+      SignUpViewModel.kt
+    CredentialsExt.kt             # .. utility composables/functions
+    ValidationsExt.kt             #    shared by multiple screens
+  note/
+    NoteScreen.kt
+    NoteViewModel.kt
+  notes_list/
+    NotesListScreen.kt
+    NotesListViewModel.kt
+  splash/
+    SplashScreen.kt
+    SplashViewModel.kt
+model/                           # Model
+  Note.kt                        # .. data classes
+  User.kt
+  service/                       # .. interface
+    AccountService.kt
+    StorageService.kt
+    impl/                        # .. implementation
+      AccountServiceImpl.kt
+      StorageServiceImpl.kt
+</code></pre><h2 id="authentication-with-firebase">
+  Authentication with Firebase
+  <a class="anchor" href="#authentication-with-firebase">#</a>
+</h2>
+<p>We use Firebase Authentication to handle user sign-in, which also supports many third-party OAuth providers such as Google Sign-In.</p>
+<h3 id="logic-flow">
+  Logic Flow
+  <a class="anchor" href="#logic-flow">#</a>
+</h3>
+<p>Below is the sequence diagram for the regular sign-in with email and password flow:</p>
+<p><img src="./auth-email-sequence.png" alt="Email Auth Sequence" /></p>
+<p>For comparison, here is the sequence diagram for the Google Sign-In flow:</p>
+<p><img src="./auth-sequence.png" alt="Auth Sequence" /></p>
+<h3 id="setup-firebase">
+  Setup Firebase
+  <a class="anchor" href="#setup-firebase">#</a>
+</h3>
+<p><a href="https://firebase.google.com/docs/auth/android/google-signin">Official Documentation: Authenticate with Google on Android</a></p>
+<ul>
+<li>
+<p>Create a project in the <a href="https://console.firebase.google.com/">Firebase Console</a>.</p>
+</li>
+<li>
+<p>Go to Settings &gt; General &gt; Your apps, add your Android app; follow the steps to update build configurations.</p>
+</li>
+</ul>
+<p><img src="./firebase-android-app.png" alt="Firebase Add Android App" /></p>
+<ul>
+<li>Go to Authentication (if first time, click &ldquo;Get Started&rdquo; to enable this service), enable &ldquo;Email/Password&rdquo;, &ldquo;Anonymous&rdquo;, and &ldquo;Google&rdquo; providers.</li>
+</ul>
+<p><img src="./firebase-authentication.png" alt="Firebase Authentication Providers" /></p>
+<ul>
+<li>For Signin with Google to work, your app needs a signing certificate SHA-1. You can get a debug SHA-1 now by running <code>./gradlew signingReport</code> (see screenshot below), but later when you release the app on Play Store, switch to <a href="https://developers.google.com/android/guides/client-auth#play-app">Play App Signing</a>.</li>
+</ul>
+<p><img src="./firebase-get-debug-sha1.png" alt="Firebase Get Debug SHA-1" /></p>
+<ul>
+<li>Go back to Firebase Console, Settings &gt; General &gt; Your apps, &ldquo;Add fingerprint&rdquo; to add the signing certificate; then don&rsquo;t forget to download the updated <code>google-services.json</code> file and place it in the <code>app/</code> directory of your project.</li>
+</ul>
+<p><img src="./firebase-set-sha1.png" alt="Firebase Set SHA-1" /></p>
+<ul>
+<li>Go to Firestore (if first time, click &ldquo;Get Started&rdquo; to enable this service), add a collection called &ldquo;notes&rdquo;.</li>
+</ul>
+<p><img src="./firebase-firestore-collection.png" alt="Firebase Firestore Add Collection" /></p>
+<ul>
+<li>Switch to the &ldquo;Rules&rdquo; tab, and insert the following rules (before the default denying all rule <code>match /{document=**} { allow read, write: if false; }</code>):</li>
+</ul>
+<pre tabindex="0"><code>    match /notes/{note} {
+      // Users can only read, update, and delete their own notes
+      allow read, update, delete: if request.auth.uid == resource.data.userId;
+
+      // Users can only create notes for themselves
+      allow create: if request.auth.uid == request.resource.data.userId;
+    }
+</code></pre><p><img src="./firebase-firestore-rules.png" alt="Firebase Firestore Rules" /></p>
+<h2 id="misc-technical-notes">
+  Misc Technical Notes
+  <a class="anchor" href="#misc-technical-notes">#</a>
+</h2>
+<h3 id="build-configuration">
+  Build Configuration
+  <a class="anchor" href="#build-configuration">#</a>
+</h3>
+<p>A couple of new dependencies and plugins need to be added (Jetpack Compose, Firebase, Hilt) compared to the project template created by Android Studio. Check the <a href="https://github.com/pengyunie/cs446-1261-demos/blob/main/NotesDemo/app/build.gradle.kts">app-level <code>build.gradle.kts</code></a> for details, where I&rsquo;ve tried to group the added dependencies/plugins by framework. Note that Firebase&rsquo;s dependencies versions are managed via <a href="https://firebase.google.com/docs/android/learn-more#bom">BoM</a>.</p>
+<h3 id="resources">
+  Resources
+  <a class="anchor" href="#resources">#</a>
+</h3>
+<p>The text used in buttons/labels are added in <a href="https://github.com/pengyunie/cs446-1261-demos/blob/main/NotesDemo/app/src/main/res/values/strings.xml"><code>strings.xml</code></a>. They can be used in code like <code>R.string.XXX</code>.
+There are also two image resources added: <a href="https://github.com/pengyunie/cs446-1261-demos/blob/main/NotesDemo/app/src/main/res/drawable/google_g.xml"><code>google_g.xml</code></a> and <a href="https://github.com/pengyunie/cs446-1261-demos/blob/main/NotesDemo/app/src/main/res/mipmap-hdpi/auth_image.png"><code>auth_image.png</code></a>.</p>
+<h3 id="manifest-configuration">
+  Manifest Configuration
+  <a class="anchor" href="#manifest-configuration">#</a>
+</h3>
+<p>In the <a href="https://github.com/pengyunie/cs446-1261-demos/blob/main/NotesDemo/app/src/main/AndroidManifest.xml">manifest file</a>, you need to add <code>android:name=&quot;.NotesHiltApp&quot;</code> into the application field for Hilt to work.</p>
+<h2 id="further-reading">
+  Further Reading
+  <a class="anchor" href="#further-reading">#</a>
+</h2>
+<p>Other technologies used in the demo:</p>
+<ul>
+<li><a href="https://developer.android.com/develop/ui/compose/navigation">Navigation</a> to jump between screens, maintaining a stack to support back navigation.</li>
+<li><a href="https://developer.android.com/training/dependency-injection">Dependency Injection</a> with <a href="https://developer.android.com/training/dependency-injection/hilt-android">Hilt</a></li>
+</ul>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#jetpack-compose">Jetpack Compose</a></li>
+    <li><a href="#authentication-with-firebase">Authentication with Firebase</a></li>
+    <li><a href="#misc-technical-notes">Misc Technical Notes</a></li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

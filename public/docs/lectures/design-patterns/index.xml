@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Design Patterns on CS446/CS646/ECE452 1261</title>
+    <link>http://localhost:1313/cs446-S26/docs/lectures/design-patterns/</link>
+    <description>Recent content in Design Patterns on CS446/CS646/ECE452 1261</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <atom:link href="http://localhost:1313/cs446-S26/docs/lectures/design-patterns/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Structural Patterns</title>
+      <link>http://localhost:1313/cs446-S26/docs/lectures/design-patterns/structural/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/lectures/design-patterns/structural/</guid>
+      <description>&lt;h1 id=&#34;structural-design-patterns&#34;&gt;&#xA;  Structural Design Patterns&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#structural-design-patterns&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Structural patterns concern the composition of classes and objects into larger structures.&#xA;They help ensure that when parts of a system change, the overall structure remains flexible and efficient.&lt;/p&gt;&#xA;&lt;h2 id=&#34;adapter&#34;&gt;&#xA;  Adapter&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#adapter&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Motivation&lt;/strong&gt;: We need to use an existing class whose interface is incompatible with what our code expects, and we cannot (or do not want to) modify that class (e.g., because it lives in a third-party library).&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Behavioral Patterns</title>
+      <link>http://localhost:1313/cs446-S26/docs/lectures/design-patterns/behavioral/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/lectures/design-patterns/behavioral/</guid>
+      <description>&lt;h1 id=&#34;behavioral-design-patterns&#34;&gt;&#xA;  Behavioral Design Patterns&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#behavioral-design-patterns&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Behavioral patterns concern the interaction and communication between objects.&#xA;They help distribute responsibilities among objects and define how they collaborate to carry out complex tasks.&lt;/p&gt;&#xA;&lt;h2 id=&#34;observer&#34;&gt;&#xA;  Observer&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#observer&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Motivation&lt;/strong&gt;: When a system is partitioned into cooperating classes, a common need is to keep related objects in sync&amp;mdash;when one object changes state, others that depend on it should be notified.&#xA;The Observer design pattern implements the &lt;a href=&#34;../..//architectural-styles/implicit-invocation/&#34;&gt;Implicit Invocation&lt;/a&gt; architectural style.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Creational Patterns</title>
+      <link>http://localhost:1313/cs446-S26/docs/lectures/design-patterns/creational/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/lectures/design-patterns/creational/</guid>
+      <description>&lt;h1 id=&#34;creational-design-patterns&#34;&gt;&#xA;  Creational Design Patterns&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#creational-design-patterns&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Creational patterns concern the process of object creation.&#xA;They help make a system independent of how its objects are created, composed, and represented.&lt;/p&gt;&#xA;&lt;h2 id=&#34;singleton&#34;&gt;&#xA;  Singleton&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#singleton&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Motivation&lt;/strong&gt;: Some classes must have exactly one instance (e.g., a file system, a database connection pool, a window manager).&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Intent&lt;/strong&gt;: Ensure a class has only one instance and provide a global point of access to it.&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;singleton.png&#34; alt=&#34;Singleton class diagram&#34; /&gt;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

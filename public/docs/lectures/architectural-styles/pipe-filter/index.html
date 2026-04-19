@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  Pipe-Filter
+  #
+
+Pipe-Filter is suitable for applications that require a defined series of (mostly) independent computations to be performed on a stream of data entries.
+
+  Topology
+  #
+
+Example component diagram:
+
+
+Component: Filters
+
+each filter transforms input data entry/entries to output data entry/entries.
+local transformations: no shared state between filters, and minimal knowledge of upstream/downstream.
+incremental processing: outputs can begin before all inputs are consumed.
+
+
+Connector: Pipes
+
+carry data between filters (streams, files, in-memory queues).
+
+
+
+
+  Pros and cons
+  #
+
+
+Pros
+
+Maintainability: filters can be replaced or improved locally, as long as their input and output formats are stable.
+Efficiency (throughput): supports concurrency naturally by parallelization and stream processing.
+Observability: performing throughput and deadlock analyses is possible.
+
+
+Cons
+
+Efficiency (latency): (de)serialization and data copying across pipes can be expensive.
+
+variant: using different data formats for each pipe, improves efficiency but adds complexity.
+
+
+Complexity: debugging end-to-end behaviors across many stages can be non-trivial.
+Not ideal for interactive systems.
+
+
+
+
+  Variants
+  #
+
+
+  Pipeline
+  #
+
+This variant requires a linear sequence of filters (i.e., each filter has exactly one input pipe and one output pipe).
+An example is the pipe operator | in Unix shells, e.g., the following component diagram shows the command ls | grep &#39;.pdf&#39; | wc -l:">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/lectures/architectural-styles/pipe-filter/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="Pipe-Filter">
+  <meta property="og:description" content="Pipe-Filter # Pipe-Filter is suitable for applications that require a defined series of (mostly) independent computations to be performed on a stream of data entries.
+Topology # Example component diagram:
+Component: Filters each filter transforms input data entry/entries to output data entry/entries. local transformations: no shared state between filters, and minimal knowledge of upstream/downstream. incremental processing: outputs can begin before all inputs are consumed. Connector: Pipes carry data between filters (streams, files, in-memory queues). Pros and cons # Pros Maintainability: filters can be replaced or improved locally, as long as their input and output formats are stable. Efficiency (throughput): supports concurrency naturally by parallelization and stream processing. Observability: performing throughput and deadlock analyses is possible. Cons Efficiency (latency): (de)serialization and data copying across pipes can be expensive. variant: using different data formats for each pipe, improves efficiency but adds complexity. Complexity: debugging end-to-end behaviors across many stages can be non-trivial. Not ideal for interactive systems. Variants # Pipeline # This variant requires a linear sequence of filters (i.e., each filter has exactly one input pipe and one output pipe). An example is the pipe operator | in Unix shells, e.g., the following component diagram shows the command ls | grep &#39;.pdf&#39; | wc -l:">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>Pipe-Filter | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/lectures/architectural-styles/pipe-filter/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="active">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>Pipe-Filter</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#topology">Topology</a></li>
+    <li><a href="#pros-and-cons">Pros and cons</a></li>
+    <li><a href="#variants">Variants</a></li>
+    <li><a href="#real-world-examples">Real-world examples</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="pipe-filter">
+  Pipe-Filter
+  <a class="anchor" href="#pipe-filter">#</a>
+</h1>
+<p>Pipe-Filter is suitable for applications that require a defined series of (mostly) independent computations to be performed on a stream of data entries.</p>
+<h2 id="topology">
+  Topology
+  <a class="anchor" href="#topology">#</a>
+</h2>
+<p>Example component diagram:</p>
+<p><img src="topology-network.png" alt="Pipe-Filter topology example" /></p>
+<ul>
+<li>Component: <strong>Filters</strong>
+<ul>
+<li>each filter transforms input data entry/entries to output data entry/entries.</li>
+<li><em>local transformations</em>: no shared state between filters, and minimal knowledge of upstream/downstream.</li>
+<li><em>incremental processing</em>: outputs can begin before all inputs are consumed.</li>
+</ul>
+</li>
+<li>Connector: <strong>Pipes</strong>
+<ul>
+<li>carry data between filters (streams, files, in-memory queues).</li>
+</ul>
+</li>
+</ul>
+<h2 id="pros-and-cons">
+  Pros and cons
+  <a class="anchor" href="#pros-and-cons">#</a>
+</h2>
+<ul>
+<li>Pros
+<ul>
+<li>Maintainability: filters can be replaced or improved locally, as long as their input and output formats are stable.</li>
+<li>Efficiency (throughput): supports concurrency naturally by parallelization and stream processing.</li>
+<li>Observability: performing throughput and deadlock analyses is possible.</li>
+</ul>
+</li>
+<li>Cons
+<ul>
+<li>Efficiency (latency): (de)serialization and data copying across pipes can be expensive.
+<ul>
+<li><em>variant</em>: using different data formats for each pipe, improves efficiency but adds complexity.</li>
+</ul>
+</li>
+<li>Complexity: debugging end-to-end behaviors across many stages can be non-trivial.</li>
+<li>Not ideal for interactive systems.</li>
+</ul>
+</li>
+</ul>
+<h2 id="variants">
+  Variants
+  <a class="anchor" href="#variants">#</a>
+</h2>
+<h3 id="pipeline">
+  Pipeline
+  <a class="anchor" href="#pipeline">#</a>
+</h3>
+<p>This variant requires a linear sequence of filters (i.e., each filter has exactly one input pipe and one output pipe).
+An example is the pipe operator <code>|</code> in Unix shells, e.g., the following component diagram shows the command <code>ls | grep '.pdf' | wc -l</code>:</p>
+<p><img src="variant-pipeline-unix.png" alt="Pipeline variant (Unix shell)" /></p>
+<p>This simplified version of pipe-filter is easier to understand, and enables straightforward stream processing.</p>
+<h3 id="batch-sequential">
+  Batch-Sequential
+  <a class="anchor" href="#batch-sequential">#</a>
+</h3>
+<p>This variant, based on the Pipeline variant, additionally requires that each filter processes <em>all</em> input before producing output.
+This is common in compiler and data processing tasks.</p>
+<p><img src="variant-batchsequential-compiler.png" alt="Batch-sequential variant (compiler passes)" /></p>
+<h2 id="real-world-examples">
+  Real-world examples
+  <a class="anchor" href="#real-world-examples">#</a>
+</h2>
+<h3 id="unix-shell">
+  Unix shell
+  <a class="anchor" href="#unix-shell">#</a>
+</h3>
+<p>In Unix shells, following the Pipeline variant, each command (e.g., <code>ls</code>, <code>grep</code>, <code>wc</code>) is a filter, and the pipe operator (<code>|</code>) connects the output of the previous command to the input of the next command.
+The stream processing usually happens at the line level: a newline character generated by the previous command triggers a &ldquo;flush&rdquo; to the pipe, such that the next command can start processing that line of characters while the previous command continues running.</p>
+<p>Further reading: <a href="https://aosabook.org/en/v1/bash.html">The Architecture of Open Source Applications: The Bourne-Again Shell</a></p>
+<h3 id="llvm-passes">
+  LLVM passes
+  <a class="anchor" href="#llvm-passes">#</a>
+</h3>
+<p>Modern compilers often implement a Pipe-Filter architecture and allows for different combinations of code optimization/analysis/instrumentation steps.
+This enables customizing the compilation pipeline towards specific target devices, sometimes balancing executable size and runtime efficiency.</p>
+<p>In LLVM, the filters are called &ldquo;passes&rdquo;; they are intensively used to implement the basic compiler functionality, and can also be added by developers.
+Each pass&rsquo;s input is a code element (e.g., function, basic block, instruction) in the format of intermediate representation (LLVM IR).
+The pass can choose to only analyze the input code (e.g., printing diagnostic messages) or transform it.</p>
+<p>Further readings:</p>
+<ul>
+<li><a href="https://aosabook.org/en/v1/llvm.html">The Architecture of Open Source Applications: LLVM</a></li>
+<li><a href="https://llvm.org/docs/WritingAnLLVMNewPMPass.html">Writing an LLVM Pass</a></li>
+</ul>
+<h3 id="distributed-data-processing">
+  Distributed data processing
+  <a class="anchor" href="#distributed-data-processing">#</a>
+</h3>
+<p>Distributed data processing systems uses pipe-filter to perform a graph of transformations over large datasets, often with additional concerns like shuffles, fault tolerance, and scheduling.
+One of the popular paradigm is <a href="https://en.wikipedia.org/wiki/MapReduce">MapReduce</a>, which defines several highly-optimized types of filters such as Map, Shuffle, and Reduce.
+There are several open-source implementations of this paradigm, such as:</p>
+<ul>
+<li><a href="https://github.com/apache/beam">Apache Beam</a></li>
+<li><a href="https://github.com/apache/spark">Apache Spark</a></li>
+<li><a href="https://github.com/apache/hadoop">Apache Hadoop</a></li>
+</ul>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#topology">Topology</a></li>
+    <li><a href="#pros-and-cons">Pros and cons</a></li>
+    <li><a href="#variants">Variants</a></li>
+    <li><a href="#real-world-examples">Real-world examples</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

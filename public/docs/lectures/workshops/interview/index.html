@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  Workshop: Stakeholder Interviews
+  #
+
+At this point, you may have some rough ideas about what kind of mobile app you want to build.
+Well, there are many different features you can try to support, and many non-functional requirements that you can target, but how do you know which ones are actually useful?
+Meeting with your stakeholders is the best way to find out.
+In this workshop, we will talk about tips for interviewing stakeholder to discover their needs and constraints.
+We will also run practice interviews with each other.
+The goal is to leave the workshop with (1) a few concrete requirements items of your app, and (2) an actionable procedure for turning your project idea into concrete requirements items.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/lectures/workshops/interview/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="Stakeholder Interviews">
+  <meta property="og:description" content="Workshop: Stakeholder Interviews # At this point, you may have some rough ideas about what kind of mobile app you want to build. Well, there are many different features you can try to support, and many non-functional requirements that you can target, but how do you know which ones are actually useful? Meeting with your stakeholders is the best way to find out.
+In this workshop, we will talk about tips for interviewing stakeholder to discover their needs and constraints. We will also run practice interviews with each other. The goal is to leave the workshop with (1) a few concrete requirements items of your app, and (2) an actionable procedure for turning your project idea into concrete requirements items.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>Stakeholder Interviews | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/lectures/workshops/interview/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="active">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>Stakeholder Interviews</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#interviewing-stakeholders-for-requirements-elicitation">Interviewing Stakeholders for Requirements Elicitation</a></li>
+    <li><a href="#featured-activity-cross-team-practice-interviews">Featured Activity: Cross-Team Practice Interviews</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="workshop-stakeholder-interviews">
+  Workshop: Stakeholder Interviews
+  <a class="anchor" href="#workshop-stakeholder-interviews">#</a>
+</h1>
+<p>At this point, you may have some rough ideas about what kind of mobile app you want to build.
+Well, there are many different features you can try to support, and many non-functional requirements that you can target, but how do you know which ones are actually <em>useful</em>?
+Meeting with your stakeholders is the best way to find out.</p>
+<p>In this workshop, we will talk about tips for interviewing stakeholder to discover their needs and constraints.
+We will also run practice interviews with each other.
+The goal is to leave the workshop with (1) a few concrete requirements items of your app, and (2) an actionable procedure for turning your project idea into concrete requirements items.</p>
+<h2 id="interviewing-stakeholders-for-requirements-elicitation">
+  Interviewing Stakeholders for Requirements Elicitation
+  <a class="anchor" href="#interviewing-stakeholders-for-requirements-elicitation">#</a>
+</h2>
+<p>Interviewing your (mostly customer-side) stakeholders is a classic requirements elicitation technique.
+They are especially good for getting an overall understanding of how stakeholders complete (or not complete) certain tasks, and how they expect to interact with a future system (that is, your app) to complete those tasks.
+Do note that interviews don&rsquo;t necessarily discover all the edge cases or deeper domain rules, which you should complete with other requirement elicitation techniques (e.g., observation, prototypes, etc.).</p>
+<h3 id="typical-interview-format">
+  Typical interview format
+  <a class="anchor" href="#typical-interview-format">#</a>
+</h3>
+<p>Stakeholder interviews are usually semi-structured meetings, where the interviewer (you) bring a list of topics, listen to what the interviewee (the stakeholders) says, and probe based on that.
+A common agenda is:</p>
+<ul>
+<li>A brief intro and context (~5min);</li>
+<li>The elicitation process (length varies, 30-60min or even longer);</li>
+<li>Wrap-up (5-10min), when you summarize the main points and (optionally) agree on follow-ups.</li>
+</ul>
+<p>In terms of participants, there is no hard rule on the number of interviewers and interviewees. Some tips and considerations are:</p>
+<ul>
+<li>Identify different groups of stakeholders (users/sponsors/operators/&hellip;), interview one group of stakeholders at a time, and try to do at least interview per major group.</li>
+<li>One interviewee is typical because it&rsquo;s easier to go deeper in the conversation; small group interview can also be useful to get aligned viewpoints.</li>
+<li>On the interviewer side, there are several roles (that can be played by the same person or different persons): interviewer (asking questions), note-taker, and optionally observer (monitoring interviewee&rsquo;s reactions and asking follow-up questions).</li>
+<li>Avoiding having too many people on the interviewer side because it can be overwhelming; 2 persons (one main interviewer and one supporter) is usually a good balance.</li>
+</ul>
+<h3 id="interview-tips">
+  Interview tips
+  <a class="anchor" href="#interview-tips">#</a>
+</h3>
+<ul>
+<li>Clarify the interview context so that the conversation stays focused:
+<ul>
+<li>Scope (&ldquo;Today, I&rsquo;d like to focus on [task/scenario] and walk through how it works end-to-end.&rdquo;)</li>
+<li>Purpose (&ldquo;My goal is to understand how you do this today and what constraints you&rsquo;re working under.&rdquo; (don&rsquo;t pitch a solution yet))</li>
+<li>Stakeholder role (&ldquo;To make sure I&rsquo;m hearing the right perspective, can you tell me what your role is in this process / what part do you directly handle?&rdquo;)</li>
+</ul>
+</li>
+<li>Start concrete, then generalize: begin with real incidents/experiences/events, then ask about the &ldquo;ideal future&rdquo; only after you understand the current workflow.</li>
+<li>Mix open-ended questions (to encourage interviewees to share their experiences) and closed questions (to confirm details).</li>
+<li>Avoid leading questions: ask about goals, constraints, and tradeoffs before proposing features.</li>
+<li>Listen for non-functional requirements and make them concrete (with follow-up questions).</li>
+</ul>
+<h3 id="questions-to-ask">
+  Questions to ask
+  <a class="anchor" href="#questions-to-ask">#</a>
+</h3>
+<p>Starters:</p>
+<ul>
+<li>What was the last time you did X?</li>
+<li>Can you walk me through the typical workflow you do X?</li>
+<li>What parts are most error-prone or frustrating?</li>
+<li>What constraints do you have to follow (policies, tools, time)?</li>
+<li>What does &ldquo;good&rdquo; look like here, and how would we measure it?</li>
+<li>What are the top 3 things you need from a future solution?</li>
+</ul>
+<p>Follow-ups:</p>
+<ul>
+<li>non-functional requirements (&ldquo;fast/reliable/easy/&hellip;&rdquo;) -&gt; ask about measurable specifics (e.g., &ldquo;What is an acceptable response time?&rdquo;)</li>
+<li>clarifying terminology -&gt; When you say &ldquo;[term]&rdquo;, what exactly does that include/exclude?</li>
+<li>workflow details -&gt;
+<ul>
+<li>What happens right before/after this step?</li>
+<li>How often does this happen (per day/week/month)?</li>
+</ul>
+</li>
+<li>limitations of current solution and needs -&gt;
+<ul>
+<li>What usually goes wrong here?</li>
+<li>What&rsquo;s the impact when it goes wrong (time/cost/risk/customer impact)?</li>
+<li>What do you do today as a workaround when this fails or is slow?</li>
+</ul>
+</li>
+<li>priority -&gt;
+<ul>
+<li>If you could improve only one thing first, what would you pick (and why)?</li>
+<li>Among the constraints, what must never happen?</li>
+</ul>
+</li>
+</ul>
+<p>Wrap-up:</p>
+<ul>
+<li>Here&rsquo;s what I heard&hellip; did I get that right?</li>
+<li>What did we not cover that could become a problem later? -&gt; may potentially lead to a follow-up conversation after the interview</li>
+</ul>
+<h2 id="featured-activity-cross-team-practice-interviews">
+  Featured Activity: Cross-Team Practice Interviews
+  <a class="anchor" href="#featured-activity-cross-team-practice-interviews">#</a>
+</h2>
+<p>You&rsquo;ll do two short interviews with a buddy group. In round one, one group interviews while the other acts as the stakeholder. Then, you switch roles and repeat.</p>
+<ul>
+<li>Each project team should split into small groups of 1-2 students. If you are running multiple project ideas in the team, each group can focus on one of them.</li>
+<li>Each group finds a buddy group from a different project team.</li>
+<li>Interview Round 1 (group A interviews group B): 20-30min</li>
+<li>Take a short break for 5min. The interviewer group can use this time to clean up a bit their notes.</li>
+<li>Interview Round 2 (group B interviews group A): 20-30min</li>
+<li>The interviewer group in round 2 can use ~5min to clean up their notes. You can also do a quick debrief with your buddy group to discuss the interview process and feedback.</li>
+</ul>
+<p>In each interview (since time is a bit limited):</p>
+<ul>
+<li>Before the interview, agree on: interviewer&rsquo;s focus scenario and the interviewee&rsquo;s stakeholder role being played.</li>
+<li>During the interview, aim for depth over breadth: one concrete workflow with good probing is better than ten shallow questions.</li>
+</ul>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#interviewing-stakeholders-for-requirements-elicitation">Interviewing Stakeholders for Requirements Elicitation</a></li>
+    <li><a href="#featured-activity-cross-team-practice-interviews">Featured Activity: Cross-Team Practice Interviews</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

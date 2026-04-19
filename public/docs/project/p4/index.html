@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  P4: Prototype Presentation
+  #
+
+Feb 23/25 in class
+By midterm, you should have explored some design options, implemented some basic features, and have a prototype to demonstrate the user experience of your app.
+The goal of prototype presentation is to evaluate your progress so far (focusing on the requirements and architecture/design phases rather than detailed implementations) and to provide timely feedback on that.
+
+  Requirements
+  #
+
+The presentation slot is 10 minutes, including 6 minutes for presentation and 4 minutes for questions and feedback.
+Check the schedule tables for your assigned slot.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/project/p4/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="P4: Prototype Presentation">
+  <meta property="og:description" content="P4: Prototype Presentation # Feb 23/25 in class
+By midterm, you should have explored some design options, implemented some basic features, and have a prototype to demonstrate the user experience of your app. The goal of prototype presentation is to evaluate your progress so far (focusing on the requirements and architecture/design phases rather than detailed implementations) and to provide timely feedback on that.
+Requirements # The presentation slot is 10 minutes, including 6 minutes for presentation and 4 minutes for questions and feedback. Check the schedule tables for your assigned slot.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>P4: Prototype Presentation | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/project/p4/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="active">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>P4: Prototype Presentation</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#requirements">Requirements</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#evaluation">Evaluation</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="p4-prototype-presentation">
+  P4: Prototype Presentation
+  <a class="anchor" href="#p4-prototype-presentation">#</a>
+</h1>
+<p>Feb 23/25 in class</p>
+<p>By midterm, you should have explored some design options, implemented some basic features, and have a prototype to demonstrate the user experience of your app.
+The goal of prototype presentation is to evaluate your progress so far (focusing on the requirements and architecture/design phases rather than detailed implementations) and to provide timely feedback on that.</p>
+<h2 id="requirements">
+  Requirements
+  <a class="anchor" href="#requirements">#</a>
+</h2>
+<p>The presentation slot is 10 minutes, including 6 minutes for presentation and 4 minutes for questions and feedback.
+Check <a href="./schedule">the schedule tables</a> for your assigned slot.</p>
+<p>Regardless of your assigned slot in a session, please attend the entire session (from the beginning to the end) to show your support for other classmates&rsquo; presentations; you may learn from their presentations, and questions and comments are welcomed.</p>
+<p>We also recommend all team members to join and take charge of some parts of the presentation (or handle some questions during Q&amp;A), because that helps you to split the preparation workload and make sure everyone is on the same page.
+If you have to miss your team&rsquo;s presentation for any reason, we ask you to inform your teammates in advance + discuss with them after the presentation about how to address the feedbacks.</p>
+<h3 id="content">
+  Content
+  <a class="anchor" href="#content">#</a>
+</h3>
+<p>The presentation should primarily cover two parts:
+the overall status of your project, and a demonstration of one of the proposed user scenarios of your app.
+Below is a template you can follow:</p>
+<ul>
+<li>
+<p>Presentation (around 3 minutes, each item with 1-2 slides)</p>
+<ul>
+<li>Introduce the domain and motivation of your project.</li>
+<li>(optional) If you have a major modification to your project requirements since the project proposal, clarify the modifications.</li>
+<li>Describe your architectural and design choices (if already implemented) or plans (if not yet implemented); the use of diagrams is encouraged.</li>
+<li>Describe the user scenario you will be demonstrating.</li>
+</ul>
+</li>
+<li>
+<p>Demonstration (around 3 minutes)</p>
+<ul>
+<li>Walk through the steps of the user scenario, focusing on the main success flow.</li>
+<li>You can mention the alternative flows at the corresponding steps (but don&rsquo;t diverge from the main flow too much).</li>
+<li>Simulated data or mock features are fine as long as some portion of the functionality works (for example, your authentication page can just accept any username/password that always let the user in without actually checking against some backend system).</li>
+</ul>
+</li>
+</ul>
+<h3 id="logistics">
+  Logistics
+  <a class="anchor" href="#logistics">#</a>
+</h3>
+<p>See <a href="../presentation-tips">Presentation Tips</a> for more details on the equipments and connection.</p>
+<p>The demonstration can be done with an emulator on your laptop or a physical phone.
+Please do a practice run of your demonstration on your selected device, so that you know how long it takes and make adjustments if needed.
+Right before your presentation, please get your demonstration device prepared, e.g., have Android Studio + emulator or phone opened and ready to run.</p>
+<p>The projector in the classroom accepts HDMI inputs, and the instructor will bring a USB-C to HDMI adapter.
+The instructor can also borrow an Android phone for demonstration, if you contact the instructor at least 3 days in advance and schedule an office hour to test run your demonstration on the phone.</p>
+<p>If some team members plan to attend remotely, please setup video conferencing yourselves; consider using a different laptop than your demonstration device (if using emulator) to avoid latency issues.</p>
+<h2 id="schedule">
+  Schedule
+  <a class="anchor" href="#schedule">#</a>
+</h2>
+<h3 id="monam-session">
+  MonAM Session
+  <a class="anchor" href="#monam-session">#</a>
+</h3>
+<ul>
+<li>Date: Feb 23</li>
+<li>TA Evaluators: Saarang Agarwal, Liliana Hotsko</li>
+</ul>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Time</th>
+          <th style="text-align: left">Team</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">10:00-10:10</td>
+          <td style="text-align: left">Databaes</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">10:12-10:22</td>
+          <td style="text-align: left">Naan Binary</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">10:24-10:34</td>
+          <td style="text-align: left">To Be Decided</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">10:36-10:46</td>
+          <td style="text-align: left">Snack Overflow</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">10:48-10:58</td>
+          <td style="text-align: left">Leo&rsquo;s Team</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="monpm-session">
+  MonPM Session
+  <a class="anchor" href="#monpm-session">#</a>
+</h3>
+<ul>
+<li>Date: Feb 23</li>
+<li>TA Evaluators: Liliana Hotsko, Larry Li</li>
+</ul>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Time</th>
+          <th style="text-align: left">Team</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">4:00-4:10</td>
+          <td style="text-align: left">Trons + Tiff</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">4:12-4:22</td>
+          <td style="text-align: left">LeTeam</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">4:24-4:34</td>
+          <td style="text-align: left">Planck</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">4:36-4:46</td>
+          <td style="text-align: left">waterl-OOP</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">4:48-4:58</td>
+          <td style="text-align: left">Divvy</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">5:00-5:10</td>
+          <td style="text-align: left">Burger Flippers</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="wedam-session">
+  WedAM Session
+  <a class="anchor" href="#wedam-session">#</a>
+</h3>
+<ul>
+<li>Date: Feb 25</li>
+<li>TA Evaluators: Bihui Jin, Saarang Agarwal</li>
+</ul>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Time</th>
+          <th style="text-align: left">Team</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">10:00-10:10</td>
+          <td style="text-align: left">Nostalgia</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">10:12-10:22</td>
+          <td style="text-align: left">Stellar</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">10:24-10:34</td>
+          <td style="text-align: left">Pluto</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">10:36-10:46</td>
+          <td style="text-align: left">Big Hero 6</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">10:48-10:58</td>
+          <td style="text-align: left">Daniel&rsquo;s Team</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="wedpm-session">
+  WedPM Session
+  <a class="anchor" href="#wedpm-session">#</a>
+</h3>
+<ul>
+<li>Date: Feb 25</li>
+<li>TA Evaluators: Larry Li, Bihui Jin</li>
+</ul>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: left">Time</th>
+          <th style="text-align: left">Team</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: left">4:00-4:10</td>
+          <td style="text-align: left">446nerds</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">4:12-4:22</td>
+          <td style="text-align: left">Avengers from Wish</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">4:24-4:34</td>
+          <td style="text-align: left">CribCrew</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">4:36-4:46</td>
+          <td style="text-align: left">InsertNameHere</td>
+      </tr>
+      <tr>
+          <td style="text-align: left">4:48-4:58</td>
+          <td style="text-align: left">builder bears</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="evaluation">
+  Evaluation
+  <a class="anchor" href="#evaluation">#</a>
+</h2>
+<p>Your presentation will be evaluated by three course staff members: the instructor, the TA who is assigned to your team, and another TA who evaluates the presentations from an outsider&rsquo;s perspective.
+The grade will be posted on Learn after the presentations.</p>
+<blockquote class="book-hint ">
+<p>You do not need to submit anything (slides etc.) on Learn. The dropbox on Learn for P4 is a placeholder for posting your grades.</p>
+</blockquote>
+<h3 id="grading-rubric">
+  Grading Rubric
+  <a class="anchor" href="#grading-rubric">#</a>
+</h3>
+<p>60% of the points are given based on subjective factors: covering the required presentation and demonstration items, walking through the user scenario successfully, etc.
+The rest 40% of the points are awarded based on the aesthetics values: clarity of the presentation, whether the architectural and design choices/plans are logically sound and well-thought, some important NFRs relevant to your user scenario (e.g., usability, efficiency), etc.</p>
+<h3 id="feedback">
+  Feedback
+  <a class="anchor" href="#feedback">#</a>
+</h3>
+<p>Verbal feedback will be provided on site after your presentation. You should note them down yourselves if needed.</p>
+<p>Since each session will have different graders, the course staff will meet after all presentations are completed to calibrate the grading criteria. The grades will be posted on Learn by the end of the week.</p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#requirements">Requirements</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#evaluation">Evaluation</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,15 @@
+{
+  "name": "CS446/CS646/ECE452 1261",
+  "short_name": "CS446/CS646/ECE452 1261",
+  "start_url": "/cs446-S26/",
+  "scope": "/cs446-S26/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/cs446-S26/favicon.svg",
+      "sizes": "512x512"
+    }
+  ]
+}

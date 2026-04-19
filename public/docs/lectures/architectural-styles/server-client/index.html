@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  Server-Client
+  #
+
+Server-client is suitable for applications that involve distributed data and processing across multiple components over a network.
+
+  Topology
+  #
+
+Basic component diagram:
+
+
+Component
+
+Clients: initiate requests.
+Servers: respond to requests and provide services/data.
+
+
+Connector:
+
+request/response (HTTP, REST, RPC) or message-based communication (queues/streams).
+
+
+
+Server-client is widely adopted in various applications:
+
+
+
+
+
+
+
+
+
+">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/lectures/architectural-styles/server-client/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="Server-Client (Microservices, Serverless)">
+  <meta property="og:description" content="Server-Client # Server-client is suitable for applications that involve distributed data and processing across multiple components over a network.
+Topology # Basic component diagram:
+Component Clients: initiate requests. Servers: respond to requests and provide services/data. Connector: request/response (HTTP, REST, RPC) or message-based communication (queues/streams). Server-client is widely adopted in various applications:">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>Server-Client (Microservices, Serverless) | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/lectures/architectural-styles/server-client/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="active">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>Server-Client (Microservices, Serverless)</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#topology">Topology</a></li>
+    <li><a href="#pros-and-cons">Pros and cons</a></li>
+    <li><a href="#variants">Variants</a></li>
+    <li><a href="#real-world-examples">Real-world examples</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="server-client">
+  Server-Client
+  <a class="anchor" href="#server-client">#</a>
+</h1>
+<p>Server-client is suitable for applications that involve distributed data and processing across multiple components over a network.</p>
+<h2 id="topology">
+  Topology
+  <a class="anchor" href="#topology">#</a>
+</h2>
+<p>Basic component diagram:</p>
+<p><img src="topology-minimal.png" alt="Server-client topology example" /></p>
+<ul>
+<li>Component
+<ul>
+<li><strong>Clients</strong>: initiate requests.</li>
+<li><strong>Servers</strong>: respond to requests and provide services/data.</li>
+</ul>
+</li>
+<li>Connector:
+<ul>
+<li>request/response (HTTP, REST, RPC) or message-based communication (queues/streams).</li>
+</ul>
+</li>
+</ul>
+<p>Server-client is widely adopted in various applications:</p>
+<table><tr>
+<td>
+<p><img src="examples-db.png" alt="Database viewer / server" /></p>
+</td>
+<td>
+<p><img src="examples-file.png" alt="File explorer / server" /></p>
+</td>
+</tr><tr>
+<td>
+<p><img src="examples-terminal.png" alt="Terminal window / server" /></p>
+</td>
+<td>
+<p><img src="examples-editor.png" alt="Editor / code completion engine" /></p>
+</td>
+</tr></table>
+<p>Traditionally, the server and client usually run on separate physical devices, which provides two benefits:
+(1) better efficiency because heavy computation can be offloaded to a more powerful (in terms of computing power or storage capacity) server machine;
+(2) separation of execution environments so that the client and server can use different software stacks to optimize for their own purposes.</p>
+<p>Nowadays, as each and every device becomes more powerful, many servers and clients are actually running on the same device (but still in separate execution environments, i.e., containers / virtual machines);
+this is especially common in complex applications with lots of components.</p>
+<table><tr>
+<td>
+<p><img src="topology-deployment.png" alt="Different machines" /></p>
+</td>
+<td>
+<p><img src="topology-samemachine.png" alt="Same machine, separate containers" /></p>
+</td>
+</tr></table>
+<p>The communication between servers and clients are usually remote calls over the network (similar to the <a href="../implicit-invocation/#event-based">event-based style</a>).</p>
+<p>One server can serve multiple clients (and allows new clients to plug in dynamically).
+There can also be multiple servers providing the same service (i.e., mirror servers) that a client can choose from.</p>
+<p><img src="topology-network.png" alt="Multiple servers and clients on a network" /></p>
+<h2 id="pros-and-cons">
+  Pros and cons
+  <a class="anchor" href="#pros-and-cons">#</a>
+</h2>
+<ul>
+<li>Pros
+<ul>
+<li>Clear distribution of responsibilities: clients vs servers.</li>
+<li>Heterogeneity: clients and servers can be built on different stacks.</li>
+<li>Evolvability: servers can often be upgraded or replicated without changing clients if contracts are stable, and vice versa.</li>
+</ul>
+</li>
+<li>Cons
+<ul>
+<li>Reliability/Efficiency: now depends on the network connectivity.</li>
+<li>Security: sending sensitive data over the network can be a security risk.</li>
+<li>Scalability: service discovery and governance become harder as the number of servers grows.</li>
+</ul>
+</li>
+</ul>
+<h2 id="variants">
+  Variants
+  <a class="anchor" href="#variants">#</a>
+</h2>
+<p>There are two noteworthy variants of server-client: microservices and serverless;
+they emerged as practical solutions to address the limitations of plain server-client style in complex applications.
+Both of them add constraints (e.g., on the topology, the lifecycle of the servers),
+which help simplify and automate the maintenance of large amounts of servers.</p>
+<p>The cloud computing providers (e.g., Google Cloud, AWS, Azure) offer great infrastructure support for writing microservices and serverless applications.
+This includes automated deployment and scaling up servers, load balancing, monitoring and logging, etc.</p>
+<h3 id="microservices">
+  Microservices
+  <a class="anchor" href="#microservices">#</a>
+</h3>
+<p><img src="variant-microservices.png" alt="Microservices variant topology" /></p>
+<p>The components in the microservices architectural style are called <strong>services</strong> (or <em>micro</em>services), which act as servers and clients at the same time.
+A service should provide a single functionality (sometimes just one step in a user case), and can call other services.
+The external user do not directly interact with the services; instead, they interact only with an <strong>API gateway</strong>, which proxies the requests to the appropriate services.</p>
+<p>Typical infrastructure support for microservices includes:</p>
+<ul>
+<li>An orchestrator like <a href="https://kubernetes.io/">Kubernetes</a> to automate the deployment, scaling, and management of the services. Each service is executed in its own container thus can be implemented in its own software stack.</li>
+<li>A service mesh like <a href="https://istio.io/">Istio</a> to ensure reliable and secure communication between the services. It also handles things like load balancing, circuit breaking, and provides observability on network traffic between the services.</li>
+<li>Application-level concerns like authentication and rate limiting are handled by the API gateway, so that individual services do not each need to implement these.</li>
+</ul>
+<h3 id="serverless">
+  Serverless
+  <a class="anchor" href="#serverless">#</a>
+</h3>
+<p><img src="variant-serverless.png" alt="Serverless variant topology" /></p>
+<p>The serverless architectural style goes one step further than microservices by further constraining the components to be short-lived, stateless <strong>functions</strong>.
+Each function is provisioned on demand and destroyed after execution.
+The platform (not the developer) manages the function&rsquo;s lifecycle, and decides when to scale up the containers and physical machines to handle the load.
+Serverless is often referred to as FaaS (Function as a Service).</p>
+<p>One motivation for serverless is to let developers focus on the actual code rather than the infrastructure.
+Thus serverless typically comes with rich infrastructure support, in addition to everything in microservices:</p>
+<ul>
+<li>Frameworks for writing functions in various programming languages, e.g., <a href="https://github.com/GoogleCloudPlatform/functions-framework">Google Cloud Functions</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html">AWS Lambda</a>, <a href="https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages">Azure Functions</a>.</li>
+<li>Since each function is stateless, a centralized database or object storage is used when persistent state or data storage is needed; this is usually provided by the platform so that all functions can easily use it.</li>
+</ul>
+<p>The convenience of not worrying about the infrastructure comes at a cost on the function&rsquo;s capabilities though.
+Each function is stateless and usually has a hard limit on its execution time (e.g., 15 minutes) and memory usage.
+A cold start can happen when a function is not used for a while (thus having no warm container available), which can impact latency.
+Serverless is a good fit when the load is bursty (occurring at random intervals) and latency is not a big concern.</p>
+<h3 id="comparisons-microservices-vs-serverless">
+  Comparisons: Microservices vs Serverless
+  <a class="anchor" href="#comparisons-microservices-vs-serverless">#</a>
+</h3>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th>Microservices</th>
+          <th>Serverless</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Runtime</strong></td>
+          <td>Runs 24/7</td>
+          <td>Runs when triggered</td>
+      </tr>
+      <tr>
+          <td><strong>Hosting</strong></td>
+          <td>In house or on cloud</td>
+          <td>Tied to cloud provider</td>
+      </tr>
+      <tr>
+          <td><strong>Functionality</strong></td>
+          <td>Complex functionalities possible</td>
+          <td>Short-running simple operations</td>
+      </tr>
+      <tr>
+          <td><strong>Cost</strong></td>
+          <td>Expensive upfront</td>
+          <td>Reduced cost (pay-per-use)</td>
+      </tr>
+      <tr>
+          <td><strong>Platforms</strong></td>
+          <td>Google Cloud, AWS, Azure</td>
+          <td>Cloud Run, AWS Lambda, Azure Functions</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="real-world-examples">
+  Real-world examples
+  <a class="anchor" href="#real-world-examples">#</a>
+</h2>
+<h3 id="postgresql-classic-server-client-database">
+  PostgreSQL (classic server-client database)
+  <a class="anchor" href="#postgresql-classic-server-client-database">#</a>
+</h3>
+<p>PostgreSQL is a straightforward server-client system: the server provides a query interface, and many heterogeneous clients (apps, tools, services) connect concurrently. In terms of topology, the database server is the server component, client libraries/tools are clients, and the connector is the database protocol carrying SQL queries and results. Real deployments add connection pooling, replication, and access control to meet performance and reliability requirements.</p>
+<p>Further reading: <a href="https://www.postgresql.org/docs/current/">PostgreSQL documentation</a></p>
+<h3 id="nginx-server-client-at-internet-scale">
+  nginx (server-client at Internet scale)
+  <a class="anchor" href="#nginx-server-client-at-internet-scale">#</a>
+</h3>
+<p>nginx is a high-performance HTTP server and reverse proxy that sits between clients and upstream servers. It illustrates a common server-client adaptation: adding an intermediary server component that terminates client connections and forwards requests to upstream servers. The connectors are still HTTP (and related protocols), but the topology now includes reverse proxying, load balancing, and caching.</p>
+<p>Further reading: <a href="https://aosabook.org/en/v2/nginx.html">The Architecture of Open Source Applications: nginx</a>, <a href="https://nginx.org/en/docs/">nginx documentation</a></p>
+<h3 id="online-boutique-microservices">
+  Online Boutique (microservices)
+  <a class="anchor" href="#online-boutique-microservices">#</a>
+</h3>
+<p>Online Boutique is a cloud-native microservices demo by Google: an e-commerce store decomposed into 11 independently deployable services (Go, C#, Node.js, Python, Java) communicating over gRPC. Each microservice is a server component, the API gateway and service-to-service gRPC calls are key connectors, and Kubernetes handles orchestration. It illustrates polyglot development, database-per-service (Redis for carts, a JSON file for the product catalog), and observability via OpenTelemetry.</p>
+<p>Further reading: <a href="https://github.com/GoogleCloudPlatform/microservices-demo">GitHub repository</a>, <a href="https://cloud.google.com/architecture/application-development/ecommerce-microservices">Google Cloud Architecture Center: e-commerce microservices</a></p>
+<h3 id="bento-serverless-video-transcoding">
+  Bento (serverless video transcoding)
+  <a class="anchor" href="#bento-serverless-video-transcoding">#</a>
+</h3>
+<p>Bento is an open-source serverless video transcoding pipeline deployed on AWS Lambda. A video is split into hundreds of small segments, and each segment is transcoded by a separate Lambda function in parallel, then merged back. This turns a multi-hour single-machine job into minutes. The components are stateless Lambda functions (triggered by S3 upload events), and all state is externalized to S3 (video files) and DynamoDB (job metadata) &ndash; a textbook application of the serverless variant&rsquo;s constraints. The architecture directly exploits FaaS auto-scaling: up to 1,000 concurrent Lambda containers spin up within seconds and scale back to zero when done.</p>
+<p>Further reading: <a href="https://bento-video.github.io/">Bento case study</a>, <a href="https://github.com/bento-video">GitHub repository</a></p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#topology">Topology</a></li>
+    <li><a href="#pros-and-cons">Pros and cons</a></li>
+    <li><a href="#variants">Variants</a></li>
+    <li><a href="#real-world-examples">Real-world examples</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Individual Assessments on CS446/CS646/ECE452 1261</title>
+    <link>http://localhost:1313/cs446-S26/docs/individual-assessments/</link>
+    <description>Recent content in Individual Assessments on CS446/CS646/ECE452 1261</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <atom:link href="http://localhost:1313/cs446-S26/docs/individual-assessments/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A1: UML Practice</title>
+      <link>http://localhost:1313/cs446-S26/docs/individual-assessments/a1/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/individual-assessments/a1/</guid>
+      <description>&lt;h1 id=&#34;a1-uml-practice&#34;&gt;&#xA;  A1: UML Practice&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#a1-uml-practice&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Deadline: (updated) Jan 30, 11:59pm Eastern Time&lt;/p&gt;&#xA;&lt;h2 id=&#34;requirements&#34;&gt;&#xA;  Requirements&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#requirements&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Select &lt;em&gt;one&lt;/em&gt; of the following software components/modules, and draw a UML class diagram for it. The options are in different programming languages, so you can pick the one that you are most familiar with.&lt;/p&gt;&#xA;&lt;p&gt;For each component/module, I will point you to its source code files, and a set of primary classes that &lt;em&gt;must&lt;/em&gt; be included in the class diagram.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>A2: Decomposition Practice</title>
+      <link>http://localhost:1313/cs446-S26/docs/individual-assessments/a2/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/individual-assessments/a2/</guid>
+      <description>&lt;h1 id=&#34;a2-decomposition-practice&#34;&gt;&#xA;  A2: Decomposition Practice&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#a2-decomposition-practice&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Deadline: (updated) Feb 13, 11:59pm Eastern Time&lt;/p&gt;&#xA;&lt;h2 id=&#34;requirements&#34;&gt;&#xA;  Requirements&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#requirements&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Select &lt;em&gt;one&lt;/em&gt; of the following software systems (hypothetical or your project), and write a short report on how you would decompose the system.&lt;/p&gt;&#xA;&lt;p&gt;Your report should be a PDF document.&#xA;Formatting requirements: &lt;strong&gt;1&amp;ndash;2 pages&lt;/strong&gt; (including the figures, but excluding acknowledgements and references); letter size; main text font size should be at least 11pt.&lt;/p&gt;&#xA;&lt;p&gt;The report should include the following parts:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>A3: Architectural Style Example</title>
+      <link>http://localhost:1313/cs446-S26/docs/individual-assessments/a3/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/individual-assessments/a3/</guid>
+      <description>&lt;h1 id=&#34;a3-architectural-style-example&#34;&gt;&#xA;  A3: Architectural Style Example&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#a3-architectural-style-example&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Deadline: (updated) Mar 06, 11:59pm Eastern Time&lt;/p&gt;&#xA;&lt;h2 id=&#34;requirements&#34;&gt;&#xA;  Requirements&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#requirements&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;We will cover several architectural styles in this course.&#xA;This assignment is designed to evaluate if you have understood the architectural styles.&#xA;This assignment requires you to choose &lt;em&gt;one&lt;/em&gt; architectural style from the following list and come up with an example.&lt;/p&gt;&#xA;&lt;p&gt;List of architectural styles allowed for this assignment (including their variants):&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../../lectures/architectural-styles/pipe-filter/&#34;&gt;Pipe-Filter&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../../lectures/architectural-styles/layered/&#34;&gt;Layered&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../../lectures/architectural-styles/repository/&#34;&gt;Repository&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../../lectures/architectural-styles/implicit-invocation/&#34;&gt;Implicit Invocation&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;../../lectures/architectural-styles/process-control/&#34;&gt;Process-Control&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Your example can be:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>A4: Design Pattern Example</title>
+      <link>http://localhost:1313/cs446-S26/docs/individual-assessments/a4/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/individual-assessments/a4/</guid>
+      <description>&lt;h1 id=&#34;a4-design-pattern-example&#34;&gt;&#xA;  A4: Design Pattern Example&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#a4-design-pattern-example&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Deadline: Mar 20, 11:59pm Eastern Time&lt;/p&gt;&#xA;&lt;h2 id=&#34;requirements&#34;&gt;&#xA;  Requirements&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#requirements&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;We will cover several design patterns in this course.&#xA;This assignment is designed to evaluate if you have understood the design patterns.&#xA;This assignment requires you to choose &lt;em&gt;one&lt;/em&gt; design pattern from the following list, and describe an example of how the pattern has been / could be applied in a software system.&lt;/p&gt;&#xA;&lt;p&gt;List of design patterns allowed for this assignment:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Graduate Student Project</title>
+      <link>http://localhost:1313/cs446-S26/docs/individual-assessments/graduate-project/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/cs446-S26/docs/individual-assessments/graduate-project/</guid>
+      <description>&lt;h1 id=&#34;graduate-student-project&#34;&gt;&#xA;  Graduate Student Project&#xA;  &lt;a class=&#34;anchor&#34; href=&#34;#graduate-student-project&#34;&gt;#&lt;/a&gt;&#xA;&lt;/h1&gt;&#xA;&lt;blockquote class=&#34;book-hint warning&#34;&gt;&#xA;&lt;p&gt;This assessment only applies to graduate students enrolled in CS646.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;You will perform an individual graduate project. Three types of graduate projects are possible:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Literature Survey: The goal of this kind of project is to gain a more complete understanding of a topic relevant to this course. The outcome of this project will be a critical summary of the state-of-the-art on your selected topic; this summary should be 6-8 pages. It is essential that this summary synthesizes the surveyed literature to identify important themes, findings, and open questions.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

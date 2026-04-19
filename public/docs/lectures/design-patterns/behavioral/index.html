@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head><script src="/cs446-S26/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=cs446-S26/livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  Behavioral Design Patterns
+  #
+
+Behavioral patterns concern the interaction and communication between objects.
+They help distribute responsibilities among objects and define how they collaborate to carry out complex tasks.
+
+  Observer
+  #
+
+Motivation: When a system is partitioned into cooperating classes, a common need is to keep related objects in sync&mdash;when one object changes state, others that depend on it should be notified.
+The Observer design pattern implements the Implicit Invocation architectural style.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
+<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/cs446-S26/docs/lectures/design-patterns/behavioral/">
+  <meta property="og:site_name" content="CS446/CS646/ECE452 1261">
+  <meta property="og:title" content="Behavioral Patterns">
+  <meta property="og:description" content="Behavioral Design Patterns # Behavioral patterns concern the interaction and communication between objects. They help distribute responsibilities among objects and define how they collaborate to carry out complex tasks.
+Observer # Motivation: When a system is partitioned into cooperating classes, a common need is to keep related objects in sync—when one object changes state, others that depend on it should be notified. The Observer design pattern implements the Implicit Invocation architectural style.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>Behavioral Patterns | CS446/CS646/ECE452 1261</title>
+<link rel="icon" href="/cs446-S26/favicon.png" >
+<link rel="manifest" href="/cs446-S26/manifest.json">
+<link rel="canonical" href="http://localhost:1313/cs446-S26/docs/lectures/design-patterns/behavioral/">
+<link rel="stylesheet" href="/cs446-S26/book.min.3257a7ce7c061eb5dfc72257c356229b1470dc77ce9b982ac220c02542f9f04f.css" integrity="sha256-MlenznwGHrXfxyJXw1YimxRw3HfOm5gqwiDAJUL58E8=" crossorigin="anonymous">
+  <script defer src="/cs446-S26/fuse.min.js"></script>
+  <script defer src="/cs446-S26/en.search.min.57bf6a8d83cfe8de1718b8803aeeb748e7346e151b1e5492d1b810bce04c718b.js" integrity="sha256-V79qjYPP6N4XGLiAOu63SOc0bhUbHlSS0bgQvOBMcYs=" crossorigin="anonymous"></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<h2 class="book-brand">
+  <a class="flex align-center" href="/cs446-S26/"><span>CS446/CS646/ECE452 1261</span>
+  </a>
+</h2>
+
+
+<div class="book-search hidden">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+<script>document.querySelector(".book-search").classList.remove("hidden")</script>
+
+
+
+
+
+
+
+  
+<ul>
+  
+  <li>
+    <a href="/cs446-S26/"  target="_blank" rel="noopener">
+        Homepage
+      </a>
+  </li>
+  
+</ul>
+
+
+
+
+
+
+
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/" class="">Project Showcase</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/big_hero_6_17/" class="">TapList</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/databaes_5/" class="">DressCode</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/snack_overflow_2/" class="">Memento</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/daniels_team_13/" class="">Steli</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/pluto_15/" class="">Pluto</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/cribcrew_7/" class="">CribCrew</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/waterl-oop_3/" class="">RoutePal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/446nerds_1/" class="">Savr</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/naan_binary_20/" class="">NaanBinary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/nostalgia_19/" class="">Memoir</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/planck_9/" class="">Planck</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/stellar_10/" class="">Stellar</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project-showcase/insertnamehere_18/" class="">Graphical Time Planner</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Content</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/slides/" class="">Lecture Slides</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/" class="">Project Workshops</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/interview/" class="">Stakeholder Interviews</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/android-toolchain/" class="">Android Toolchain</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/jetpack-compose/" class="">Jetpack Compose</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/testing/" class="">Testing</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/continuous-integration/" class="">Continuous Integration</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/workshops/release-engineering/" class="">Release Engineering</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/" class="">Architectural Styles</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/pipe-filter/" class="">Pipe-Filter</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/layered/" class="">Layered</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/repository/" class="">Repository</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/implicit-invocation/" class="">Implicit Invocation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/mvvm/" class="">MVVM (MVC, MVP)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/server-client/" class="">Server-Client (Microservices, Serverless)</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/architectural-styles/process-control/" class="">Process-Control</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/" class="">Design Patterns</a>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/structural/" class="">Structural Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/behavioral/" class="active">Behavioral Patterns</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/design-patterns/creational/" class="">Creational Patterns</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/lectures/evolution/" class="">Evolution of Software Design and Architecture</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Team Project</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/overview/" class="">Overview</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/schedule/" class="">Teams and Presentation Schedules</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/presentation-tips/" class="">Presentation Tips</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p0/" class="">P0: Team Formation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p1/" class="">P1: Project Setup</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p2/" class="">P2: Weekly Updates</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p3/" class="">P3: Project Proposal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p4/" class="">P4: Prototype Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p5/" class="">P5: Final Presentation</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/p6/" class="">P6: Final Report</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/project/bonus/" class="">Bonus Points</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <span>Individual Assessments</span>
+  
+
+          
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a1/" class="">A1: UML Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a2/" class="">A2: Decomposition Practice</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a3/" class="">A3: Architectural Style Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/a4/" class="">A4: Design Pattern Example</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="/cs446-S26/docs/individual-assessments/graduate-project/" class="">Graduate Student Project</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/cs446-S26/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <h3>Behavioral Patterns</h3>
+
+  <label for="toc-control">
+    
+    <img src="/cs446-S26/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#observer">Observer</a></li>
+    <li><a href="#strategy">Strategy</a></li>
+    <li><a href="#template-method">Template Method</a></li>
+    <li><a href="#iterator">Iterator</a></li>
+    <li><a href="#state">State</a></li>
+    <li><a href="#chain-of-responsibility">Chain of Responsibility</a></li>
+    <li><a href="#command">Command</a></li>
+    <li><a href="#mediator">Mediator</a></li>
+    <li><a href="#memento">Memento</a></li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown book-article"><h1 id="behavioral-design-patterns">
+  Behavioral Design Patterns
+  <a class="anchor" href="#behavioral-design-patterns">#</a>
+</h1>
+<p>Behavioral patterns concern the interaction and communication between objects.
+They help distribute responsibilities among objects and define how they collaborate to carry out complex tasks.</p>
+<h2 id="observer">
+  Observer
+  <a class="anchor" href="#observer">#</a>
+</h2>
+<p><strong>Motivation</strong>: When a system is partitioned into cooperating classes, a common need is to keep related objects in sync&mdash;when one object changes state, others that depend on it should be notified.
+The Observer design pattern implements the <a href="../..//architectural-styles/implicit-invocation/">Implicit Invocation</a> architectural style.</p>
+<p><strong>Intent</strong>: Define a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.</p>
+<p><img src="observer.png" alt="Observer class diagram" /></p>
+<p>The subject knows nothing about its observers other than the <code>Observer</code> interface, so new observer types can be added without modifying the subject.
+This keeps the subject and its observers loosely coupled.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">Observer</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">update</span>()
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">abstract</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Subject</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> observers = mutableListOf&lt;Observer&gt;()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">attach</span>(o: Observer) { observers.add(o) }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">detach</span>(o: Observer) { observers.remove(o) }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">notify</span>() { observers.forEach { <span style="color:#66d9ef">it</span>.update() } }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ConcreteSubject</span> : Subject() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">var</span> state: Int = <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">getState</span>(): Int = state
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">setState</span>(<span style="color:#66d9ef">value</span>: Int) {
+</span></span><span style="display:flex;"><span>        state = <span style="color:#66d9ef">value</span>
+</span></span><span style="display:flex;"><span>        notify()
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ConcreteObserver</span>(<span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> subject: ConcreteSubject) : Observer {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> state = subject.getState()
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// react to state change...
+</span></span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="strategy">
+  Strategy
+  <a class="anchor" href="#strategy">#</a>
+</h2>
+<p><strong>Motivation</strong>: A problem has multiple well-defined solutions that conform to a common interface, and the client should be able to choose or switch between them at runtime.</p>
+<p><strong>Intent</strong>: Define a family of algorithms, encapsulate each one, and make them interchangeable behind a common interface.</p>
+<p><img src="strategy.png" alt="Strategy class diagram" /></p>
+<p>Each algorithm is encapsulated in its own class, so the context doesn&rsquo;t need to know how any particular algorithm works&mdash;it just delegates through the <code>Strategy</code> interface.
+Adding a new algorithm means adding a new class, without touching the context or existing strategies.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">SortStrategy</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">sort</span>(<span style="color:#66d9ef">data</span>: MutableList&lt;Int&gt;)
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">BubbleSort</span> : SortStrategy {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">sort</span>(<span style="color:#66d9ef">data</span>: MutableList&lt;Int&gt;) { <span style="color:#75715e">/* ... */</span> }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">QuickSort</span> : SortStrategy {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">sort</span>(<span style="color:#66d9ef">data</span>: MutableList&lt;Int&gt;) { <span style="color:#75715e">/* ... */</span> }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Client code
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ReviewsViewer</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> sortStrategy: SortStrategy = BubbleSort()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">setSortStrategy</span>(strategy: SortStrategy) {
+</span></span><span style="display:flex;"><span>        sortStrategy = strategy
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">filterTopReviews</span>(reviews: MutableList&lt;Review&gt;, count: Int = <span style="color:#ae81ff">5</span>): List&lt;Review&gt; {
+</span></span><span style="display:flex;"><span>        sortStrategy.sort(reviews.map{ <span style="color:#66d9ef">it</span>.rating })
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> reviews.take(count)
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="template-method">
+  Template Method
+  <a class="anchor" href="#template-method">#</a>
+</h2>
+<p><strong>Motivation</strong>: The overall structure of an algorithm is fixed, but individual steps may vary across different use cases (e.g., parsing files in different formats follows the same open-read-parse-close sequence, but the parsing step differs).</p>
+<p><strong>Intent</strong>: Define the skeleton of an algorithm in a superclass, deferring some steps to subclasses.</p>
+<p><img src="template-method.png" alt="Template Method class diagram" /></p>
+<p>The superclass controls the algorithm&rsquo;s flow and provides optional hooks for customization, while subclasses fill in the variable steps.
+This keeps the high-level algorithm cohesive in one place, rather than duplicated across subclasses.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">abstract</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">DataProcessor</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// template method
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">process</span>(path: String) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> raw = readFile(path)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> data = parse(raw)
+</span></span><span style="display:flex;"><span>        analyze(<span style="color:#66d9ef">data</span>)
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">readFile</span>(path: String): String { <span style="color:#75715e">/* ... */</span> }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">abstract</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">parse</span>(raw: String): List&lt;Any&gt;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">open</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">analyze</span>(<span style="color:#66d9ef">data</span>: List&lt;Any&gt;) { <span style="color:#75715e">/* optional hook */</span> }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">CsvProcessor</span> : DataProcessor() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">parse</span>(raw: String): List&lt;Any&gt; { <span style="color:#75715e">/* CSV parsing */</span> }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">JsonProcessor</span> : DataProcessor() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">parse</span>(raw: String): List&lt;Any&gt; { <span style="color:#75715e">/* JSON parsing */</span> }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="iterator">
+  Iterator
+  <a class="anchor" href="#iterator">#</a>
+</h2>
+<p><strong>Motivation</strong>: A collection has an internal structure (array, tree, graph, etc.), and clients need to traverse its elements without knowing or depending on that structure.</p>
+<p><strong>Intent</strong>: Provide a way to access the elements of a collection sequentially without exposing its underlying representation.</p>
+<p><img src="iterator.png" alt="Iterator class diagram" /></p>
+<p>The collection provides an iterator object that knows how to traverse it. The client works only through the <code>Iterator</code> interface, so the same traversal code works regardless of the underlying data structure.</p>
+<p>The Iterator design pattern is supported in standard libraries (i.e., standard list/map/set collections) of many OOP languages, including:
+<a href="https://docs.oracle.com/javase/8/docs/api/java/util/Iterator.html">Java</a>,
+<a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-iterator/">Kotlin</a>,
+<a href="https://en.cppreference.com/w/cpp/iterator">C++</a>,
+<a href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator">Python</a>,
+etc.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">WordCollection</span>(<span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> words: List&lt;String&gt;) : Iterable&lt;String&gt; {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">iterator</span>() = <span style="color:#66d9ef">object</span> <span style="color:#960050;background-color:#1e0010">: </span><span style="color:#a6e22e">Iterator</span>&lt;String&gt; {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">var</span> index = <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">hasNext</span>() = index &lt; words.size
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">next</span>() = words[index<span style="color:#f92672">++</span>]
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Usage---works with any Iterable
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> (word <span style="color:#66d9ef">in</span> WordCollection(listOf(<span style="color:#e6db74">&#34;hello&#34;</span>, <span style="color:#e6db74">&#34;world&#34;</span>))) {
+</span></span><span style="display:flex;"><span>    println(word)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="state">
+  State
+  <a class="anchor" href="#state">#</a>
+</h2>
+<p><strong>Motivation</strong>: An object&rsquo;s behavior changes substantially depending on its internal state, and managing this with conditionals scattered throughout the class becomes unwieldy.</p>
+<p><strong>Intent</strong>: Allow an object to alter its behavior when its internal state changes, as if the object changed its class.</p>
+<p><img src="state.png" alt="State class diagram" /></p>
+<p>Each state is its own class implementing a common interface. The context delegates behavior to whatever state object it currently holds, and state transitions happen by swapping that object. This replaces sprawling <code>if</code>/<code>when</code> blocks with polymorphism.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">State</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">handle</span>(doc: Document)
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">DraftState</span> : State {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">handle</span>(doc: Document) { doc.state = ReviewState() }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ReviewState</span> : State {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">handle</span>(doc: Document) { doc.state = PublishedState() }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">PublishedState</span> : State {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">handle</span>(doc: Document) { <span style="color:#75715e">/* already published */</span> }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Document</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">var</span> state: State = DraftState()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">advance</span>() = state.handle(<span style="color:#66d9ef">this</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="chain-of-responsibility">
+  Chain of Responsibility
+  <a class="anchor" href="#chain-of-responsibility">#</a>
+</h2>
+<p><strong>Motivation</strong>: A request can be handled by one of several objects, and we don&rsquo;t want to hard-wire which object handles it. The handler should be determined at runtime.</p>
+<p><strong>Intent</strong>: Pass a request along a chain of potential handlers until one of them handles it.</p>
+<p><img src="chain-of-responsibility.png" alt="Chain of Responsibility class diagram" /></p>
+<p>Each handler decides whether to process the request or pass it to the next handler in the chain. The client only needs to send the request to the first handler&mdash;it doesn&rsquo;t need to know who ends up handling it.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">abstract</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Logger</span>(<span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> next: Logger? = <span style="color:#66d9ef">null</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">log</span>(level: Int, message: String) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (canHandle(level)) write(message)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span> next<span style="color:#f92672">?.</span>log(level, message)
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">abstract</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">canHandle</span>(level: Int): Boolean
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">abstract</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">write</span>(message: String)
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">InfoLogger</span>(next: Logger? = <span style="color:#66d9ef">null</span>) : Logger(next) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">canHandle</span>(level: Int) = level <span style="color:#f92672">==</span> INFO
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">write</span>(message: String) { println(<span style="color:#e6db74">&#34;INFO: </span><span style="color:#e6db74">$message</span><span style="color:#e6db74">&#34;</span>) }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ErrorLogger</span>(next: Logger? = <span style="color:#66d9ef">null</span>) : Logger(next) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">canHandle</span>(level: Int) = level <span style="color:#f92672">==</span> ERROR
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">write</span>(message: String) { println(<span style="color:#e6db74">&#34;ERROR: </span><span style="color:#e6db74">$message</span><span style="color:#e6db74">&#34;</span>) }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="command">
+  Command
+  <a class="anchor" href="#command">#</a>
+</h2>
+<p><strong>Motivation</strong>: We want to parameterize objects with operations, queue or log operations, or support undoable operations, but the invoker shouldn&rsquo;t know the details of what each operation does.</p>
+<p><strong>Intent</strong>: Encapsulate a request as an object, allowing parameterization, queuing, and undo support.</p>
+<p><img src="command.png" alt="Command class diagram" /></p>
+<p>Each operation becomes a self-contained object that can be stored, passed around, and undone. The invoker triggers commands without knowing anything about the receiver or what the command actually does.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">Command</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">execute</span>()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">undo</span>()
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Concrete command
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// TextEditor is the receiver class that provides insert/delete actions
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">InsertTextCommand</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> editor: TextEditor,
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> text: String,
+</span></span><span style="display:flex;"><span>) : Command {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">execute</span>() { editor.insert(text) }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">undo</span>() { editor.delete(text.length) }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Helper class to manage command history
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">CommandHistory</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> history = mutableListOf&lt;Command&gt;()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">execute</span>(cmd: Command) { cmd.execute(); history.add(cmd) }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">undo</span>() { history.removeLastOrNull()<span style="color:#f92672">?.</span>undo() }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="mediator">
+  Mediator
+  <a class="anchor" href="#mediator">#</a>
+</h2>
+<p><strong>Motivation</strong>: A set of objects interact in complex ways, creating a web of direct dependencies that is hard to understand and modify.
+The Mediator design pattern implements the <a href="../..//architectural-styles/implicit-invocation/#event-based">Implicit Invocation (Event-based)</a> architectural style.</p>
+<p><strong>Intent</strong>: Define an object that encapsulates how a set of objects interact, promoting loose coupling by preventing objects from referring to each other directly.</p>
+<p><img src="mediator.png" alt="Mediator class diagram" /></p>
+<p>Instead of every component knowing about every other component, they all communicate through the mediator. This reduces the number of direct connections from many-to-many down to many-to-one, making the system easier to extend and maintain.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ChatRoom</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> users = mutableListOf&lt;User&gt;()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">join</span>(user: User) { users.add(user) }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">send</span>(message: String, from: User) {
+</span></span><span style="display:flex;"><span>        users.filter { <span style="color:#66d9ef">it</span> <span style="color:#f92672">!=</span> from }.forEach { <span style="color:#66d9ef">it</span>.receive(message) }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">User</span>(<span style="color:#66d9ef">val</span> name: String, <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> room: ChatRoom) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">send</span>(message: String) = room.send(message, <span style="color:#66d9ef">this</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">receive</span>(message: String) { println(<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">$name</span><span style="color:#e6db74"> received: </span><span style="color:#e6db74">$message</span><span style="color:#e6db74">&#34;</span>) }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="memento">
+  Memento
+  <a class="anchor" href="#memento">#</a>
+</h2>
+<p><strong>Motivation</strong>: We want to capture snapshots of an object&rsquo;s state so that we can restore it to a previous state later (e.g., undo/redo functionality).</p>
+<p><strong>Intent</strong>: Capture and externalize an object&rsquo;s internal state without violating encapsulation, so the object can be restored to that state later.</p>
+<p><img src="memento.png" alt="Memento class diagram" /></p>
+<p>The <code>Originator</code> creates a <code>Memento</code> containing a snapshot of its state.
+The <code>Caretaker</code> stores mementos but never inspects or modifies their contents&mdash;this keeps the originator&rsquo;s internal state encapsulated even though it is being saved externally.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Editor</span>(<span style="color:#66d9ef">var</span> text: String) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">save</span>(): Snapshot = Snapshot(text)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">restore</span>(snapshot: Snapshot) { text = snapshot.state }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Snapshot</span>(<span style="color:#66d9ef">val</span> state: String)
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">History</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">val</span> snapshots = mutableListOf&lt;<span style="color:#a6e22e">Editor</span>.Snapshot&gt;()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">push</span>(snapshot: <span style="color:#a6e22e">Editor</span>.Snapshot) { snapshots.add(snapshot) }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fun</span> <span style="color:#a6e22e">pop</span>(): <span style="color:#a6e22e">Editor</span>.Snapshot? = snapshots.removeLastOrNull()
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div></article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+
+
+  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
+
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#observer">Observer</a></li>
+    <li><a href="#strategy">Strategy</a></li>
+    <li><a href="#template-method">Template Method</a></li>
+    <li><a href="#iterator">Iterator</a></li>
+    <li><a href="#state">State</a></li>
+    <li><a href="#chain-of-responsibility">Chain of Responsibility</a></li>
+    <li><a href="#command">Command</a></li>
+    <li><a href="#mediator">Mediator</a></li>
+    <li><a href="#memento">Memento</a></li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
